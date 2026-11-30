@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernspiele</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1d12;--muted:#7a6a58;--paper:#fffaf0;--edge:#e9d4ad;--leaf:#4f9d3a;--wood:#8a5a2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(900px 500px at 85% -10%,rgba(255,226,140,.35),transparent 60%),linear-gradient(180deg,#2c5a3c,#163222 75%)}
+main{max-width:960px;margin:0 auto;padding:28px 16px 48px}
+h1{color:#fff;font-size:34px;margin:0 0 6px}
+.sub{color:#e8f0dc;margin:0 0 22px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:3px solid var(--edge);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .15s}
+a.card:hover{transform:translateY(-3px);border-color:#b07a42}
+.ic{font-size:40px;line-height:1}
+.card b{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:#efe4cf;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.go{margin-top:auto;align-self:flex-start;background:var(--leaf);color:#fff;font-weight:700;border-radius:12px;padding:7px 14px}
+footer{color:rgba(255,255,255,.6);text-align:center;font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+ <h1>🌲 Lernspiele</h1>
+ <p class="sub">Spielerisch lernen und nachschlagen. Wähle eine Seite aus.</p>
+ <div class="grid" id="grid"><p class="sub">Lade …</p></div>
+ <footer>Die Spiele speichern Spielstände nur auf deinem Gerät und senden keine Daten.</footer>
+</main>
+<script>
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('sites.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
+  document.getElementById('grid').innerHTML=list.map(s=>`<a class="card" href="${encodeURI(s.ordner)}/">
+   <span class="ic">${esc(s.icon)}</span><b>${esc(s.titel)}</b>
+   <span class="tags">${[s.fach,s.stufe,s.thema].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
+   <p>${esc(s.beschreibung)}</p><span class="go">Öffnen ➜</span></a>`).join('');
+}).catch(()=>{document.getElementById('grid').innerHTML='<p class="sub">Die Liste konnte nicht geladen werden.</p>';});
+</script>
+</body>
+</html>

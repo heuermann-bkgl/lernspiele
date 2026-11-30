@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wicky und die Truhen des Riesenwalds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1d12;--muted:#7a6a58;--leaf:#4f9d3a;--leaf2:#357526;--wood:#8a5a2b;--wood2:#5a3519;--gold:#ffc531;--paper:#fffaf0;--ok:#2e9e4f;--bad:#e0504a;--accent:#e07b2c;
+ --fisch:#1f78d1;--vogel:#e9811c;--rept:#3b9137;--amph:#10958c;--saeug:#d24a46}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 85% -10%,#7fbf8a55,transparent 60%),linear-gradient(180deg,#1f4a33,#14301f 70%,#0f2418);background-attachment:fixed;overflow-x:hidden}
+#app{max-width:1100px;margin:0 auto;padding:12px 14px 40px;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+.top{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:12px;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.iconbtn{background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:8px 12px;font-size:16px;font-weight:600;border:1px solid rgba(255,255,255,.2)}
+.iconbtn:hover{background:rgba(255,255,255,.25)}
+.card{background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 16px 36px rgba(0,0,0,.35);border:3px solid #e9d4ad}
+.btn{background:linear-gradient(180deg,#5fb447,#3f8a2e);color:#fff;font-weight:700;font-size:19px;padding:13px 22px;border-radius:16px;box-shadow:0 6px 0 #2b6a1f,0 12px 22px rgba(0,0,0,.25);transition:transform .08s;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #2b6a1f}
+.btn.wood{background:linear-gradient(180deg,#b07a42,#8a5a2b);box-shadow:0 6px 0 #5a3519,0 12px 22px rgba(0,0,0,.25)}
+.btn.orange{background:linear-gradient(180deg,#f29a4a,#d9692a);box-shadow:0 6px 0 #9c4615,0 12px 22px rgba(0,0,0,.25)}
+.btn.ghost{background:#efe4cf;color:var(--ink);box-shadow:0 5px 0 #cdb894;text-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+h1,h2,h3{margin:0}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* Start */
+.hero{color:#fff;text-align:center}
+.hero .fig{width:200px;height:228px;margin:0 auto -6px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero h1{font-size:clamp(28px,6.4vw,50px);line-height:1.05;margin:6px 0;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;opacity:.95;margin:0 auto 16px;max-width:600px;line-height:1.4}
+.namechip{display:inline-block;background:linear-gradient(90deg,#5fb447,#e3b522);color:#fff;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:99px;font-size:15px}
+.startcard{max-width:470px;margin:0 auto;text-align:center}
+.startcard input{width:100%;font-family:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid #e2cfa9;margin:10px 0 14px;text-align:center;outline:none;background:#fff}
+.speech{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.speech .fig{width:84px;height:96px;flex:0 0 84px}
+.bubble{background:#fff;border-radius:18px;padding:12px 15px;position:relative;font-size:17px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.bubble:before{content:"";position:absolute;left:-10px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-right-color:#fff;border-left:0}
+/* Karte */
+.mapwrap{border-radius:22px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.4);border:4px solid #6b4423;background:#2f6b3c}
+.mapwrap svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node:hover circle.base{filter:brightness(1.1)}
+.lvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:12px}
+.lv{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:14px;padding:8px 10px;text-align:left;border:2px solid #e9d4ad;color:var(--ink)}
+.lv .i{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 42px}
+.lv b{display:block;font-size:15.5px}.lv small{font-size:13px;color:var(--muted)}
+.lv.locked{opacity:.55;cursor:not-allowed}
+.rankbar{background:rgba(255,255,255,.1);border-radius:14px;padding:9px 13px;color:#fff;margin:0 0 12px;border:1px solid rgba(255,255,255,.18)}
+.rankbar .lbl{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.bar{height:11px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9be15d,var(--gold));border-radius:99px;transition:width .6s}
+.mapnav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mapnav .btn{flex:1;min-width:150px}
+/* Spiel */
+.hud{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:8px;flex-wrap:wrap}
+.hud .t{font-weight:700;font-size:18px;margin-right:auto}
+.gamewrap{position:relative;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.45);border:4px solid #6b4423;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+.gamewrap canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.touch{position:absolute;left:0;right:0;bottom:10px;display:none;justify-content:space-between;padding:0 12px;pointer-events:none}
+.touch .grp{display:flex;gap:12px;pointer-events:auto}
+.tbtn{width:64px;height:64px;border-radius:50%;background:rgba(255,250,240,.35);border:3px solid rgba(255,255,255,.7);color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.tbtn.on{background:rgba(255,250,240,.65)}
+.touch.show{display:flex}
+.help{color:rgba(255,255,255,.75);font-size:14px;text-align:center;margin-top:8px}
+.qov{position:absolute;inset:0;background:rgba(20,30,15,.55);display:none;align-items:center;justify-content:center;padding:10px;z-index:5;backdrop-filter:blur(2px)}
+.qbox{background:var(--paper);border-radius:20px;border:3px solid #e9d4ad;box-shadow:0 18px 40px rgba(0,0,0,.45);width:min(760px,100%);max-height:100%;overflow:auto;padding:16px 18px}
+.fullq{position:fixed;inset:0;z-index:30}
+.qtype{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#8a5a2b;background:#f4e6c8;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.q{font-size:clamp(17px,2.6vw,22px);font-weight:600;line-height:1.3;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:2px solid #e6d6b6;border-radius:14px;padding:11px 13px;font-size:16px;text-align:left;font-weight:500;color:var(--ink);display:flex;gap:10px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--leaf)}
+.opt .k{flex:0 0 28px;height:28px;border-radius:9px;background:#f4e6c8;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#8a5a2b}
+.opt.right{background:#e7f6e9;border-color:var(--ok)}.opt.wrong{background:#fdeaea;border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tf .opt{justify-content:center;font-size:19px;font-weight:700;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:8px;border-radius:14px;background:#f6ecd8;border:2px dashed #dcc59a;margin-bottom:10px}
+.chip{background:#fff;border:2px solid #e2cfa9;border-radius:11px;padding:6px 10px;font-size:15px;font-weight:600;color:var(--ink)}
+.chip.sel{border-color:var(--leaf);background:#eaf6e3;transform:scale(1.06)}
+.chip.right{border-color:var(--ok);background:#e7f6e9}.chip.wrong{border-color:var(--bad);background:#fdeaea}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.bin{border-radius:14px;border:2px solid;padding:7px;min-height:96px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.bin .bh{font-weight:700;font-size:15px}
+.bin.hot{box-shadow:0 0 0 4px rgba(79,157,58,.3)}
+.bin .chip{font-size:13.5px;padding:4px 8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}.match .col{display:flex;flex-direction:column;gap:7px}
+.mitem{background:#fff;border:2px solid #e6d6b6;border-radius:12px;padding:9px 10px;font-size:15px;text-align:left;font-weight:500;color:var(--ink);min-height:46px}
+.mitem.sel{border-color:var(--leaf);background:#eaf6e3}.mitem.right{border-color:var(--ok);background:#e7f6e9}.mitem.wrong{border-color:var(--bad);background:#fdeaea}
+.mitem .tag{display:inline-block;min-width:21px;height:21px;border-radius:7px;color:#fff;font-size:12.5px;font-weight:700;text-align:center;line-height:21px;margin-right:6px}
+.clues{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.clue{background:#fff7dc;border:2px solid #f2d58a;border-radius:12px;padding:8px 11px;font-size:16px}
+.fb{margin-top:12px;border-radius:14px;padding:11px 13px;display:flex;gap:10px;align-items:center}
+.fb.ok{background:#e7f6e9;border:2px solid #a6dcb2}.fb.bad{background:#fdeaea;border:2px solid #f2b0ad}
+.fb .fig{width:56px;height:64px;flex:0 0 56px}
+.fb .txt{flex:1;font-size:15.5px;line-height:1.4}.fb .txt b.h{display:block;font-size:18px;margin-bottom:2px}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;flex-wrap:wrap}
+/* Ergebnis, Shop, Lexikon */
+.center{text-align:center}
+.bigstars{font-size:56px;letter-spacing:6px;margin:4px 0}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.stat{background:#f4e6c8;border-radius:14px;padding:9px 15px;min-width:110px}.stat b{display:block;font-size:23px}
+.newbadge{background:linear-gradient(135deg,#fff1c2,#ffe0c2);border-radius:14px;padding:10px;margin:8px 0;font-weight:600}
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:#fff;border-radius:16px;padding:12px;text-align:center;border:2px solid #e9d4ad}.badge .e{font-size:36px}
+.badge b{display:block;font-size:15px;margin-top:4px}.badge small{font-size:12.5px;color:var(--muted)}.badge.off{opacity:.38;filter:grayscale(1)}
+.shop{display:grid;grid-template-columns:260px 1fr;gap:16px}
+@media(max-width:720px){.shop{grid-template-columns:1fr}}
+.shop .pv{text-align:center}.shop .pv .fig{width:200px;height:228px;margin:0 auto}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px;margin:6px 0 14px}
+.item{background:#fff;border:2px solid #e9d4ad;border-radius:14px;padding:8px;text-align:center}
+.item .fig{width:76px;height:86px;margin:0 auto}
+.item b{display:block;font-size:14.5px}.item button{margin-top:6px;width:100%;padding:7px;border-radius:10px;font-weight:700;font-size:14px}
+.item .buy{background:var(--gold);color:#5a3a00}.item .eq{background:var(--leaf);color:#fff}.item .on{background:#efe4cf;color:var(--muted)}
+.item.equipped{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(79,157,58,.25)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:8px 12px;font-weight:600;font-size:15px;border:1px solid rgba(255,255,255,.22)}
+.tab.on{background:var(--paper);color:var(--ink)}
+.lex h2{font-size:24px;margin-bottom:8px;display:flex;align-items:center;gap:10px}.lex h3{font-size:18px;margin:14px 0 6px}
+.lex p,.lex li{font-size:16.5px;line-height:1.5}.lex ul{padding-left:20px;margin:6px 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.feat div{border-radius:14px;padding:12px 14px;background:#fff;border-left:6px solid var(--c,#4f9d3a)}
+.feat div b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.4px;color:var(--c);margin-bottom:4px}.feat div p{margin:0;font-size:15.5px;line-height:1.45}
+.tbl{width:100%;border-collapse:separate;border-spacing:4px;font-size:14.5px}.tbl th{color:#fff;border-radius:10px;padding:8px;font-size:15px}
+.tbl td{background:#fff;border-radius:10px;padding:8px;vertical-align:top;line-height:1.35}.tbl td.m{font-weight:700;background:#f4e6c8}
+.scroll{overflow-x:auto}
+.gloss input{width:100%;font-family:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid #e2cfa9;margin-bottom:10px;outline:none}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.gl div{background:#fff;border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.4}.gl div b{display:block;color:#357526;font-size:16.5px}
+.check li{list-style:none;margin-left:-20px;padding:6px 0 6px 34px;position:relative;cursor:pointer}
+.check li:before{content:"";position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:7px;border:2px solid #cdb894;background:#fff}
+.check li.done:before{background:var(--ok);border-color:var(--ok)}.check li.done:after{content:"✓";position:absolute;left:5px;top:4px;color:#fff;font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(10,20,10,.6);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow:auto;backdrop-filter:blur(3px)}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:50;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;border-radius:16px;padding:10px 16px;font-weight:700;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.docs{display:grid;gap:10px}.doc{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e9d4ad;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink)}.doc:hover{border-color:#b07a42}.doc .e{font-size:32px}.doc b{display:block;font-size:18px}.doc small{color:var(--muted);font-size:14px}.doc .dl{margin-left:auto;background:#5fb447;color:#fff;font-weight:700;border-radius:12px;padding:8px 12px;white-space:nowrap}
+.hintbox{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:10px;align-items:center;background:#fffaf0;border:3px solid #4fe3f0;border-radius:16px;padding:8px 12px;z-index:20;box-shadow:0 10px 26px rgba(0,0,0,.35);font-size:15px;line-height:1.35}.hintbox .fig{width:52px;height:60px;flex:none}.hintbox .iconbtn{background:#5fb447;flex:none}
+.foot{color:rgba(255,255,255,.55);text-align:center;font-size:13px;margin-top:22px}
+@media(max-width:700px){.touch{position:static;padding:10px 6px;background:#3a2a1a}.touch .tbtn{background:#6b4423;border-color:#b07a42}.touch .tbtn.on{background:#8a5a2b}.qov{position:fixed;z-index:30}.gamewrap{overflow:visible}}
+.rot{display:none;color:#ffe9b0;text-align:center;font-size:14px;margin:6px 0}
+@media(max-width:700px) and (orientation:portrait){.rot{display:block}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   Wicky und die Truhen des Riesenwalds – Wirbeltier-Jump&Run (Kl. 5)
+   Eigene Figur und Spielwelt. Läuft offline in jedem Browser.
+   Spielstand nur auf diesem Gerät (localStorage), kein Datenversand.
+   ============================================================ */
+// ---------- Figur: Wicky, Waldwesen vom Riesenwald (eigene Figur) ----------
+const HOODS={brown:{n:'Waldmütze',c:'#c0915a',d:'#8a5c2e',p:0},green:{n:'Blatt-Grün',c:'#4f9d3a',d:'#357526',p:0},autumn:{n:'Herbstlaub',c:'#e07b2c',d:'#a9551a',p:40},night:{n:'Nachtblau',c:'#3f6fd1',d:'#2a4c97',p:60},berry:{n:'Beerenlila',c:'#8e4fd6',d:'#6533a3',p:80},gold:{n:'Goldblatt',c:'#e3b522',d:'#b08510',p:150}};
+const CRYS={cyan:{n:'Eiskristall',c:'#4fe3f0',p:0},pink:{n:'Rosenquarz',c:'#ff7ac8',p:30},lime:{n:'Waldjade',c:'#9cf04f',p:30},gold:{n:'Sonnenstein',c:'#ffd23f',p:100}};
+const HATS={none:{n:'Ohne Hut',p:0},acorn:{n:'Eichel-Helm',p:50},flower:{n:'Blumenkranz',p:70},feather:{n:'Federschmuck',p:90},crown:{n:'Waldkrone',p:200}};
+function nuki(mood,eq){
+  eq=eq||{hood:'brown',crystal:'cyan',hat:'none'};
+  const h=HOODS[eq.hood]||HOODS.brown, cr=CRYS[eq.crystal]||CRYS.cyan;
+  const eyesOpen=(big)=>{const ry=big?10:8.5,rx=big?8.5:7.5;return `<ellipse cx="53" cy="71" rx="${rx}" ry="${ry}" fill="#1d120a"/><ellipse cx="79" cy="71" rx="${rx}" ry="${ry}" fill="#1d120a"/><circle cx="56" cy="67.5" r="2.8" fill="#fff"/><circle cx="82" cy="67.5" r="2.8" fill="#fff"/><circle cx="51" cy="74" r="1.2" fill="#fff"/><circle cx="77" cy="74" r="1.2" fill="#fff"/>`;};
+  const eyes={happy:eyesOpen(false),calm:eyesOpen(false),wow:eyesOpen(true),
+    sad:eyesOpen(false)+'<path d="M44 59l13 4M88 59l-13 4" stroke="#3d2410" stroke-width="3" stroke-linecap="round"/>'};
+  const mouth={happy:'<path d="M58 91q8 10 16 0z" fill="#6b2a1a"/><path d="M61 93q5 3 10 0" stroke="#e88a7a" stroke-width="2" fill="none"/>',
+    calm:'<path d="M60 92q6 4 12 0" stroke="#3d2410" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+    wow:'<ellipse cx="66" cy="94" rx="4.5" ry="5.5" fill="#6b2a1a"/>',
+    sad:'<path d="M60 96q6-5 12 0" stroke="#3d2410" stroke-width="2.6" fill="none" stroke-linecap="round"/>'};
+  let hat='';
+  if(eq.hat==='acorn') hat='<path d="M36 40Q66 0 96 40Q66 30 36 40z" fill="#8a5a2b"/><path d="M44 32l40 0M48 24l32 0M40 38q26-8 52 0" stroke="#6b4220" stroke-width="2" fill="none"/><rect x="63" y="2" width="5" height="12" rx="2" fill="#5a3519"/>';
+  if(eq.hat==='flower'){const cols=['#ff6fae','#ffd23f','#ffffff','#9b7bff','#ff8a3d'];let f='';for(let i=0;i<7;i++){const a=(-160+i*23.3)*Math.PI/180,x=66+44*Math.cos(a),y=62+44*Math.sin(a);f+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${cols[i%5]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#e3a21a"/>`;}hat=f;}
+  if(eq.hat==='feather') hat='<path d="M80 24C88 4 102-4 116-9C108 4 96 15 84 27z" fill="#e94f37"/><path d="M82 26C92 10 104 0 114-7" stroke="#8c1d10" stroke-width="1.6" fill="none"/><path d="M76 22C80 8 88 0 98-4C94 6 88 14 80 25z" fill="#ffd23f"/>';
+  if(eq.hat==='crown') hat='<path d="M42 32L46 10L57 23L66 5L75 23L86 10L90 32Z" fill="#ffd23f" stroke="#c99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="66" cy="22" r="3.2" fill="#e94f37"/><circle cx="52" cy="26" r="2.4" fill="#4fe3f0"/><circle cx="80" cy="26" r="2.4" fill="#4fe3f0"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 140 160" width="100%" height="100%" role="img" aria-label="Wicky, das Waldwesen">
+  <path d="M114 58L106 146" stroke="#6b4423" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="115" cy="47" r="15" fill="${cr.c}" opacity=".28"/>
+  <path d="M115 32l8.5 13-8.5 13-8.5-13z" fill="${cr.c}" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/>
+  <path d="M108 57q7-4 14 0" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="143" rx="13" ry="6" fill="#4a2c14"/><ellipse cx="82" cy="143" rx="13" ry="6" fill="#4a2c14"/>
+  <ellipse cx="66" cy="114" rx="33" ry="30" fill="#7a4a26"/>
+  <path d="M35 122l4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 3 8" fill="#7a4a26"/>
+  <ellipse cx="66" cy="118" rx="18" ry="17" fill="#a8723f"/>
+  <path d="M40 98L92 133" stroke="#3d2410" stroke-width="5" stroke-linecap="round"/>
+  <rect x="79" y="121" width="16" height="13" rx="3" fill="#5a3519"/><path d="M79 125h16" stroke="#3d2410" stroke-width="1.5"/>
+  <ellipse cx="34" cy="113" rx="9" ry="13" fill="#6e4220" transform="rotate(22 34 113)"/>
+  <ellipse cx="105" cy="102" rx="9" ry="11" fill="#6e4220"/>
+  <path d="M58 26C60 2 86-4 102 2C92 9 83 17 78 27Z" fill="${h.d}"/>
+  <path d="M68 22C76 11 86 5 98 3" stroke="${h.c}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="66" cy="62" r="44" fill="${h.c}"/>
+  <path d="M66 19V32M66 28l-13-7M66 28l13-7M30 64q8-3 12 4M102 64q-8-3-12 4" stroke="${h.d}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="66" cy="71" rx="31" ry="28" fill="#7a4a26"/>
+  <path d="M37 58l7 4-7 5zM95 58l-7 4 7 5zM56 44l4 6 4-6 4 6 4-6 4 6" fill="#7a4a26"/>
+  <ellipse cx="66" cy="77" rx="24" ry="20" fill="#a8723f"/>
+  <ellipse cx="66" cy="87" rx="13" ry="9" fill="#d6ad7c"/>
+  <ellipse cx="43" cy="84" rx="5.5" ry="3.4" fill="#e88a7a" opacity=".55"/><ellipse cx="89" cy="84" rx="5.5" ry="3.4" fill="#e88a7a" opacity=".55"/>
+  ${eyes[mood]||eyes.calm}
+  <path d="M61 81q5-3 10 0q-2 5-5 5q-3 0-5-5z" fill="#2a1a0e"/>
+  ${mouth[mood]||mouth.calm}
+  <path d="M42 99q-5 8 0 15M90 99q5 8 0 15" stroke="${h.d}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="42" cy="116" r="3.4" fill="#8a5a2b"/><circle cx="90" cy="116" r="3.4" fill="#8a5a2b"/>
+  ${hat}
+  </svg>`;
+}
+
+// Seitenansicht (schaut nach rechts) für das Spiel; frame: idle | w1 | w2 | jump
+function nukiSide(frame,eq){
+  eq=eq||{hood:'brown',crystal:'cyan',hat:'none'};
+  const h=HOODS[eq.hood]||HOODS.brown, cr=CRYS[eq.crystal]||CRYS.cyan;
+  const F={idle:[[54,143],[80,143],0],w1:[[42,140],[90,143],-6],w2:[[70,143],[62,139],6],jump:[[50,134],[82,132],0]}[frame]||[[54,143],[80,143],0];
+  const [bf,ff,sw]=F;
+  let hat='';
+  if(eq.hat==='acorn') hat='<path d="M30 38Q62-2 94 38Q62 28 30 38z" fill="#8a5a2b"/><path d="M40 30l40 0M44 22l32 0" stroke="#6b4220" stroke-width="2"/><rect x="60" y="0" width="5" height="12" rx="2" fill="#5a3519"/>';
+  if(eq.hat==='flower'){const cols=['#ff6fae','#ffd23f','#ffffff','#9b7bff','#ff8a3d'];let f='';for(let i=0;i<7;i++){const a=(-165+i*22)*Math.PI/180,x=64+42*Math.cos(a),y=60+42*Math.sin(a);f+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${cols[i%5]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#e3a21a"/>`;}hat=f;}
+  if(eq.hat==='feather') hat='<path d="M50 22C40 4 26-4 12-8C22 4 34 14 46 26z" fill="#e94f37"/><path d="M48 24C38 8 26 0 14-6" stroke="#8c1d10" stroke-width="1.6" fill="none"/>';
+  if(eq.hat==='crown') hat='<path d="M40 30L44 8L55 21L64 3L73 21L84 8L88 30Z" fill="#ffd23f" stroke="#c99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="64" cy="20" r="3.2" fill="#e94f37"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 140 160" width="140" height="160">
+  <ellipse cx="${bf[0]}" cy="${bf[1]}" rx="12" ry="6" fill="#3a2210"/>
+  <ellipse cx="42" cy="110" rx="9" ry="13" fill="#5e381b" transform="rotate(${20+sw} 42 110)"/>
+  <ellipse cx="62" cy="114" rx="30" ry="29" fill="#7a4a26"/>
+  <path d="M34 120l4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 8" fill="#7a4a26"/>
+  <ellipse cx="75" cy="118" rx="13" ry="16" fill="#a8723f"/>
+  <path d="M40 96L60 136" stroke="#3d2410" stroke-width="5" stroke-linecap="round"/>
+  <rect x="30" y="118" width="15" height="13" rx="3" fill="#5a3519"/>
+  <ellipse cx="${ff[0]}" cy="${ff[1]}" rx="13" ry="6" fill="#4a2c14"/>
+  <path d="M${104+sw*.3} 54L${98-sw*.3} 146" stroke="#6b4423" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="${105+sw*.3}" cy="44" r="14" fill="${cr.c}" opacity=".28"/>
+  <path d="M${105+sw*.3} 30l8 12-8 12-8-12z" fill="${cr.c}" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/>
+  <ellipse cx="96" cy="104" rx="9" ry="11" fill="#6e4220"/>
+  <path d="M46 24C38 4 18-4 4 0C14 8 24 17 32 28Z" fill="${h.d}"/>
+  <path d="M42 22C34 10 22 4 10 2" stroke="${h.c}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="64" cy="60" r="42" fill="${h.c}"/>
+  <path d="M34 40q8 6 10 16M30 66q8-2 12 6" stroke="${h.d}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="78" cy="69" rx="26" ry="27" fill="#7a4a26"/>
+  <path d="M54 54l7 4-7 5zM66 42l4 6 4-6 4 6 4-6" fill="#7a4a26"/>
+  <ellipse cx="82" cy="76" rx="20" ry="18" fill="#a8723f"/>
+  <ellipse cx="98" cy="85" rx="13" ry="8.5" fill="#d6ad7c"/>
+  <ellipse cx="80" cy="84" rx="5" ry="3.2" fill="#e88a7a" opacity=".55"/>
+  <ellipse cx="68" cy="70" rx="5" ry="8" fill="#1d120a"/><circle cx="69.5" cy="66.5" r="1.8" fill="#fff"/>
+  <ellipse cx="89" cy="69" rx="7.5" ry="8.8" fill="#1d120a"/><circle cx="92" cy="65.5" r="2.8" fill="#fff"/><circle cx="87" cy="72.5" r="1.2" fill="#fff"/>
+  <path d="M104 79q5-2 7 2q-1 4-4 4q-3-1-3-6z" fill="#2a1a0e"/>
+  <path d="M94 93q5 4 11 0" stroke="#3d2410" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M58 98q-4 8 0 14" stroke="${h.d}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="58" cy="114" r="3.2" fill="#8a5a2b"/>
+  ${hat}
+  </svg>`;
+}
+
+// ---------- Inhalte ----------
+const KL = {
+  Fische:{c:'var(--fisch)',e:'🐟'}, Amphibien:{c:'var(--amph)',e:'🐸'}, Reptilien:{c:'var(--rept)',e:'🦎'},
+  'Vögel':{c:'var(--vogel)',e:'🐦'}, 'Säugetiere':{c:'var(--saeug)',e:'🦊'}
+};
+// Jede Welt hat ihren eigenen Fragenpool. Pro Durchgang werden zufällig 8 Truhen gefüllt
+// (Nebelgipfel: 12 + 1 Höhlentruhe). Jede Frage prüft einen anderen Inhalt.
+const LEVELS = [
+ {id:'L1',q:[
+   {t:'mc',q:'Was ist das auffälligste Merkmal aller Wirbeltiere?',a:['die Wirbelsäule aus vielen einzelnen Wirbeln','ein Fell','Flügel','Kiemen'],e:'Alle Wirbeltiere haben eine Wirbelsäule aus vielen einzelnen Wirbeln. Fell, Flügel oder Kiemen haben nur manche.'},
+   {t:'mc',q:'Woraus besteht das zentrale Nervensystem der Wirbeltiere?',a:['aus Gehirn und Rückenmark','aus Herz und Lunge','aus Wirbeln und Rippen','aus Kiemen und Flossen'],e:'Zentrales Nervensystem = Gehirn + Rückenmark.'},
+   {t:'match',q:'Verbinde jedes Körperteil mit der passenden Beschreibung!',pairs:[['Wirbelsäule','aus vielen einzelnen Wirbeln'],['Innenskelett','stützt den ganzen Körper'],['Gehirn','liegt geschützt im Schädel'],['Rückenmark','verläuft geschützt in der Wirbelsäule'],['Herz','Pumpe im geschlossenen Blutkreislauf']],e:'Das sind die Kennzeichen der Wirbeltiere aus dem Informationstext.'},
+   {t:'tf',q:'Das Innenskelett heißt auch Endoskelett und besteht aus Knochen und Knorpeln.',c:true,e:'Richtig: Innenskelett = Endoskelett, aus Knochen und Knorpeln.'},
+   {t:'mc',q:'Was transportiert das Blut im geschlossenen Blutkreislauf?',a:['Sauerstoff und Nährstoffe','nur Wasser','Luft aus den Knochen','Knorpel'],e:'Das Herz pumpt das Blut durch die Gefäße. Es bringt Sauerstoff und Nährstoffe in den ganzen Körper.'},
+   {t:'mc',q:'Warum sind Wirbeltiere meist größer und komplexer gebaut als Wirbellose?',a:['Sie haben spezialisierte Organe für Atmung, Blutkreislauf und Bewegung.','Sie fressen mehr Insekten.','Sie haben ein Außenskelett aus Chitin.','Sie leben alle im Wasser.'],e:'So steht es im Informationstext: spezialisierte Organe für Atmung, Blutkreislauf und Bewegung.'},
+   {t:'sort',q:'Wirbeltier oder Wirbellos? Sortiere!',bins:['Wirbeltier','Wirbellos'],items:[['Giraffe',0],['Schlange',0],['Buntbarsch',0],['Salamander',0],['Käfer',1],['Schnecke',1],['Regenwurm',1],['Spinne',1]],e:'Insekten wie Käfer, Spinnen, Schnecken und Würmer haben keine Wirbelsäule. Sie sind wirbellos.'},
+   {t:'mc',q:'In wie viele Klassen teilt die Biologie die Wirbeltiere ein?',a:['5','3','4','7'],e:'Fünf Klassen: Fische, Amphibien, Reptilien, Vögel und Säugetiere.'},
+   {t:'sort',q:'Ordne jedes Tier seiner Wirbeltierklasse zu!',bins:['Fische','Amphibien','Reptilien','Vögel','Säugetiere'],items:[['Clownfisch',0],['Frosch',1],['Molch',1],['Eidechse',2],['Schildkröte',2],['Weißkopfseeadler',3],['Delfin',4],['Mensch',4]],e:'Achtung beim Delfin: Er lebt im Wasser, ist aber ein Säugetier!'},
+   {t:'mc',q:'Wo lebten die urzeitlichen Vorfahren aller Wirbeltiere?',a:['im Wasser','in der Wüste','in der Luft','in Höhlen'],e:'Alle Wirbeltiere stammen von Vorfahren ab, die im Wasser lebten. Später eroberten sie neue Lebensräume – bis hoch in die Luft.'},
+   {t:'riddle',clues:['Ich habe ein hartes Außenskelett aus Chitin.','Ich bewege mich mit zwei Flügelpaaren fort.','Ich atme über feine Tracheen am Hinterleib.'],q:'Wer bin ich?',a:['Heidelibelle (wirbellos)','Fledermaus (Säugetier)','Amsel (Vogel)','Frosch (Amphibie)'],e:'Die Heidelibelle ist ein Insekt. Sie hat keine Wirbelsäule und ist deshalb kein Wirbeltier.'},
+   {t:'tf',q:'Fast alle Wirbeltiere atmen entweder mit Lungen oder mit Kiemen.',c:true,e:'Genau! Das ist ein weiteres Kennzeichen der Wirbeltiere.'},
+   {t:'mc',q:'Womit bewegen sich die meisten Wirbeltiere fort?',a:['mit Gliedmaßen wie Beinen, Flügeln oder Flossen','mit Saugnäpfen','mit Wimpern','mit einem Schleimfuß'],e:'Gliedmaßen sind Beine, Flügel oder Flossen.'}
+ ]},
+ {id:'L2',q:[
+   {t:'match',q:'Verbinde jede Klasse mit ihrer Körperbedeckung!',pairs:[['Fische','Knochenschuppen und Schleimschicht'],['Vögel','Federkleid'],['Reptilien','trockene Hornschuppen'],['Amphibien','nackte, feuchte Haut'],['Säugetiere','Haarkleid (Fell)']],e:'So gehört es in die Zeile „Haut & Körperbedeckung“ deines Forscherpasses.'},
+   {t:'mc',q:'Wozu dient das Fett aus der Bürzeldrüse der Vögel?',a:['Es macht das Gefieder weich, biegsam und wasserdicht.','Es lässt neue Federn wachsen.','Es wärmt die Eier.','Mit ihm atmet der Vogel.'],e:'Mit dem Schnabel verteilt der Vogel das Fett auf den Federn. So bleibt er auch im Wasser trocken.'},
+   {t:'mc',q:'Wo liegt die Bürzeldrüse?',a:['hinten auf dem Rücken, direkt bei der Schwanzwirbelsäule','am Schnabel','unter den Flügeln','an den Füßen'],e:'Die Bürzeldrüse liegt hinten auf dem Rücken bei der Schwanzwirbelsäule.'},
+   {t:'mc',q:'Wozu dienen die mehr als 1000 Deckfedern eines Vogels?',a:['Sie schützen vor Wind und geben dem Vogel seine Form.','Sie bilden die Tragfläche beim Fliegen.','Sie dienen zum Lenken.','Sie speichern Wasser.'],e:'Deckfedern liegen wie Dachziegel übereinander, schützen vor Wind und geben dem Vogel seine Form.'},
+   {t:'mc',q:'Warum häuten sich Reptilien?',a:['Ihre Schuppenhaut wächst nicht mit und wird zu klein.','Sie wollen im Winter ein Fell bekommen.','Die alte Haut ist zu nass geworden.','Sie brauchen neue Federn.'],e:'Die Schuppenhaut wächst nicht mit. Wird sie zu klein, streifen Reptilien sie ab: die Häutung.'},
+   {t:'tf',q:'Die meisten Reptilien häuten sich in Fetzen, Schlangen streifen ihre Haut an einem Stück ab.',c:true,e:'Stimmt! Schlangen streifen ihre Haut ab wie einen umgekrempelten Strumpf.'},
+   {t:'mc',q:'Was schützt Reptilien davor, durch Verdunstung Wasser zu verlieren?',a:['feste, trockene Hornschuppen','eine Schleimschicht','Daunen','eine Bürzeldrüse'],e:'Die trockene Schuppenhaut schützt vor Verdunstung. Darum können viele Reptilien sogar in der Wüste leben.'},
+   {t:'tf',q:'Die Schleimschicht der Fische verringert den Wasserwiderstand.',c:true,e:'Richtig! So gleiten Fische leicht durchs Wasser, sparen Energie und werden schnell.'},
+   {t:'mc',q:'Wie liegen die Knochenschuppen eines Fisches?',a:['flach wie Dachziegel übereinander','lose wie Haare','als ein einziger harter Panzer','nur am Kopf'],e:'Flache Knochenschuppen liegen wie Dachziegel übereinander. Darüber liegt eine dünne Schleimschicht.'},
+   {t:'mc',q:'Warum leben die meisten Amphibien an feuchten oder schattigen Orten?',a:['Ihre nackte Haut darf nicht austrocknen.','Sie mögen keine Sonne, weil ihr Fell zu warm ist.','Dort gibt es mehr Federn.','Weil sie Kiemen auf dem Rücken haben.'],e:'Amphibienhaut ist dünn und nackt. Sie muss durch Schleim feucht bleiben.'},
+   {t:'tf',q:'Amphibien haben eine Haut ohne Schuppen, Haare oder Federn.',c:true,e:'Richtig: Die Haut der Amphibien ist dünn und nackt.'},
+   {t:'mc',q:'Wozu dient das Fell der Säugetiere vor allem?',a:['Es isoliert, damit wenig Wärme verloren geht.','Es macht den Körper wasserdicht wie Federn.','Damit atmen Säugetiere.','Es verringert den Wasserwiderstand.'],e:'Das isolierende Fell hilft, die Körpertemperatur bei etwa 37 °C zu halten.'},
+   {t:'mc',q:'Stundenfrage: Warum kann die Eidechse stundenlang in der Sonne liegen, der Frosch aber nicht?',a:['Hornschuppen schützen die Eidechse vor Wasserverlust, die nackte Froschhaut trocknet aus.','Die Eidechse schwitzt mehr als der Frosch.','Der Frosch hat ein zu dickes Fell.','Frösche können nicht sehen, wo Schatten ist.'],e:'Trockene Hornschuppen ↔ dünne, feuchte Haut. Das ist die Antwort auf die Stundenfrage.'}
+ ]},
+ {id:'L3',q:[
+   {t:'mc',q:'Welchen Sauerstoff nehmen Fische mit ihren Kiemen auf?',a:['den im Wasser gelösten Sauerstoff','Luft aus einer Luftblase','Sauerstoff aus der Nahrung','gar keinen'],e:'Fische brauchen keine Taucherflasche: Sie nehmen den im Wasser gelösten Sauerstoff auf.'},
+   {t:'mc',q:'Wie strömt ständig frisches Wasser an den Kiemen vorbei?',a:['durch das Öffnen und Schließen von Maul und Kiemendeckeln','durch Schwanzwedeln allein','durch die Schwimmblase','durch die Nase'],e:'Maul und Kiemendeckel öffnen und schließen sich abwechselnd. So strömt frisches Wasser an den Kiemen vorbei.'},
+   {t:'mc',q:'Warum bestehen Kiemen aus so vielen feinen Kiemenblättchen?',a:['So entsteht eine sehr große Oberfläche.','Damit der Fisch schöner aussieht.','Damit der Fisch besser hört.','Damit kein Wasser hineinkommt.'],e:'Große Oberfläche → Sauerstoff geht schnell ins gut durchblutete Kiemengewebe über.'},
+   {t:'mc',q:'Stundenfrage: Warum muss ein Delfin auftauchen, ein Fisch aber nicht?',a:['Der Delfin atmet mit Lungen und hat keine Kiemen.','Der Delfin muss sich in der Sonne aufwärmen.','Der Delfin muss Eier ablegen.','Der Delfin braucht Licht zum Sehen.'],e:'Säugetiere wie Delfine und Wale atmen mit Lungen. Unter Wasser würden sie ertrinken.'},
+   {t:'mc',q:'Was ist der besondere Trick der Vogellunge?',a:['Die Luft strömt beim Ein- und Ausatmen immer in derselben Richtung.','Die Luft bleibt stundenlang in der Lunge.','Vögel atmen nur beim Fliegen.','Vögel haben Kiemen und Lungen.'],e:'Darum vermischt sich die frische Luft nicht mit der verbrauchten – ein Vorteil beim anstrengenden Fliegen.'},
+   {t:'mc',q:'Wo liegen die Luftsäcke der Vögel?',a:['zwischen den inneren Organen, sogar bis in die Arm- und Beinknochen','im Schnabel','unter den Federn außen am Körper','im Ei'],e:'Die Luftsäcke reichen bis in die Knochen und sind mit der Lunge verbunden.'},
+   {t:'tf',q:'Die Lunge der Vögel ist kleiner als die der Säugetiere, leistet aber mehr.',c:true,e:'Genau – das ist beim anstrengenden Fliegen wichtig.'},
+   {t:'mc',q:'Wie ist die Lunge der Reptilien aufgebaut?',a:['wie ein einfacher Sack mit Falten an der Innenwand','aus Millionen Lungenbläschen','aus Kiemenblättchen','mit Luftsäcken bis in die Knochen'],e:'Einfache Sacklunge mit Falten – die Oberfläche ist eher klein.'},
+   {t:'mc',q:'Warum reicht Reptilien ihre einfache Lunge aus?',a:['Sie bewegen sich oft langsam und brauchen wenig Energie.','Sie atmen zusätzlich über die Haut.','Sie halten nie die Luft an.','Sie haben zusätzlich Kiemen.'],e:'Reptilien atmen nur über Lungen. Weil sie sich oft langsam bewegen, reicht die einfache Lunge.'},
+   {t:'mc',q:'Woraus besteht die Lunge der Säugetiere?',a:['aus Millionen winziger Lungenbläschen','aus einem einfachen Sack','aus Kiemen','aus zwei kleinen glatten Luftballons'],e:'Viele Lungenbläschen → sehr große Oberfläche → viel Sauerstoff ins Blut.'},
+   {t:'mc',q:'Wie sind die Lungen ausgewachsener Amphibien gebaut?',a:['zwei einfache Lungen wie kleine glatte Luftballons','Millionen Lungenbläschen','eine Lunge mit Luftsäcken','gar keine Lungen, nur Kiemen'],e:'Die Oberfläche dieser Lungen ist klein. Darum brauchen Amphibien zusätzlich die Hautatmung.'},
+   {t:'mc',q:'Wie überleben Frösche den Winter am Grund eines Teiches?',a:['Sie verbrauchen kaum Energie, die Hautatmung reicht aus.','Sie tauchen jede Minute zum Atmen auf.','Sie haben eine Taucherflasche aus Schleim.','Sie atmen mit Kiemen wie Fische.'],e:'Im kalten Wasser verbrauchen sie kaum Energie. Die Hautatmung schützt sie vor dem Ersticken.'},
+   {t:'tf',q:'Die Hautatmung funktioniert nur, wenn die Haut feucht bleibt.',c:true,e:'Richtig! Darum muss die Haut der Amphibien immer feucht sein.'},
+   {t:'tf',q:'Reptilien atmen ausschließlich über Lungen.',c:true,e:'Richtig, Reptilien haben keine Hautatmung – ihre Hornschuppen sind trocken.'},
+   {t:'match',q:'Verbinde jede Klasse mit ihrer Atmung!',pairs:[['Fische','Kiemen'],['Vögel','kleine Lunge mit Luftsäcken'],['Reptilien','einfache Sacklunge mit Falten'],['Amphibien','einfache Lungen und Hautatmung'],['Säugetiere','Lunge mit Lungenbläschen']],e:'So gehört es in die Zeile „Atmung“ deines Forscherpasses.'}
+ ]},
+ {id:'L4',q:[
+   {t:'mc',q:'Was bedeutet „wechselwarm“?',a:['Die Körpertemperatur folgt der Umgebungstemperatur.','Die Körpertemperatur ist immer 37 °C.','Das Tier wechselt jeden Tag das Fell.','Das Tier ist mal Fisch, mal Frosch.'],e:'Wechselwarme Tiere sind warm, wenn es warm ist, und kalt, wenn es kalt ist.'},
+   {t:'sort',q:'Wechselwarm oder gleichwarm? Sortiere!',bins:['wechselwarm','gleichwarm'],items:[['Forelle',0],['Grasfrosch',0],['Zauneidechse',0],['Schlange',0],['Amsel',1],['Katze',1],['Mensch',1],['Delfin',1]],e:'Fische, Amphibien und Reptilien sind wechselwarm. Vögel und Säugetiere sind gleichwarm.'},
+   {t:'match',q:'Wie warm ist der Körper?',pairs:[['Vogel','konstant etwa 40 °C'],['Säugetier','fast immer etwa 37 °C'],['Eidechse in Kältestarre','bis nahe an den Gefrierpunkt'],['Fisch im Winter','sinkt mit dem Wasser ab']],e:'Vögel und Säugetiere sind gleichwarm, Eidechsen und Fische wechselwarm.'},
+   {t:'match',q:'Welche Feder hat welche Aufgabe?',pairs:[['Schwungfedern','bilden die Tragfläche am Flügel'],['Steuerfedern','dienen am Schwanz zum Lenken'],['Deckfedern','bedecken den Körper wie Dachziegel'],['Daunen','lockere, luftgefüllte „Unterwäsche“']],e:'Daunen isolieren gut, weil sie mit Luft gefüllt sind.'},
+   {t:'mc',q:'Wozu dienen die Federn der Vögel – außer zum Fliegen?',a:['zum Wärmen, Schmücken und Tarnen','zum Atmen und Schwimmen','zum Graben','zum Fressen'],e:'Weil Federn so unterschiedliche Aufgaben haben, sehen sie nicht alle gleich aus.'},
+   {t:'tf',q:'Eidechsen können ihre Körpertemperatur durch ihr Verhalten beeinflussen.',c:true,e:'Ja! Sie legen sich zum Aufwärmen in die Sonne und suchen bei Mittagshitze ein kühles Versteck.'},
+   {t:'mc',q:'Wie nennt man den Zustand, in dem wechselwarme Tiere den Winter bewegungsunfähig verbringen?',a:['Kältestarre','Häutung','Laichzeit','Sonnenbad'],e:'Kältestarre: Alle Vorgänge im Körper sind stark verlangsamt.'},
+   {t:'mc',q:'Wie oft schlägt das Herz einer Eidechse in der Kältestarre?',a:['nur ein- bis zweimal pro Minute','100-mal pro Minute','gar nicht mehr','schneller als im Sommer'],e:'Alles ist stark verlangsamt – so braucht sie kaum Energie.'},
+   {t:'tf',q:'Je kühler es wird, desto mehr Energie braucht eine Eidechse.',c:false,e:'Umgekehrt: Je kühler es wird, desto weniger Energie benötigt die Eidechse.'},
+   {t:'mc',q:'Wo verbringen Amphibien ihre Kältestarre?',a:['am Grund eines Teiches oder in einem frostfreien Versteck','in einem Nest im Baum','in der Sonne','in einer Eischale'],e:'Sie bewegen sich kaum, verbrauchen wenig Sauerstoff und die Hautatmung reicht aus.'},
+   {t:'mc',q:'Stundenfrage: Warum ist eine Eidechse am kühlen Morgen noch träge, die Katze aber flink?',a:['Die Eidechse ist wechselwarm und muss sich erst aufwärmen, die Katze ist gleichwarm.','Die Eidechse hat zu wenig geschlafen.','Das Fell der Eidechse ist noch nass.','Die Katze hat mehr Beine.'],e:'Erst nach dem Sonnenbad wird die Eidechse blitzschnell. Die Katze ist immer etwa 37 °C warm.'},
+   {t:'mc',q:'Wie erzeugen Säugetiere ihre Körperwärme?',a:['durch die Verwertung der Nahrung im Körper – wie ein Kachelofen','nur durch Sonnenbaden','durch Reiben des Fells','durch ihre Kiemen'],e:'Wie ein Kachelofen Holz verbrennt, „verheizen“ Säugetiere ihre Nahrung.'},
+   {t:'tf',q:'Ein Säugetier muss etwa zehnmal mehr fressen als ein gleich großes wechselwarmes Tier.',c:true,e:'Stimmt! Die 37 °C zu halten kostet viel Energie.'},
+   {t:'mc',q:'Welche besonderen Merkmale helfen Säugetieren, ihre hohe Körpertemperatur zu halten?',a:['Fell, verschiedenartige Zähne und verschließbare Lippen','Kiemen, Flossen und Schuppen','Federn und ein Schnabel','eine nackte, feuchte Haut'],e:'Das Fell verringert den Wärmeverlust. Zähne und Lippen helfen, viel Nahrung zu verwerten.'}
+ ]},
+ {id:'L5',q:[
+   {t:'mc',q:'Was bedeutet „äußere Befruchtung“?',a:['Eizellen und Spermienzellen verschmelzen außerhalb des Körpers im Wasser.','Das Junge wächst außen auf dem Rücken der Mutter.','Das Ei wird in ein Erdloch gelegt.','Die Befruchtung passiert im Körper des Weibchens.'],e:'Äußere Befruchtung gibt es bei Fischen und Amphibien.'},
+   {t:'sort',q:'Äußere oder innere Befruchtung? Sortiere!',bins:['äußere Befruchtung','innere Befruchtung'],items:[['Forelle',0],['Clownfisch',0],['Grasfrosch',0],['Zauneidechse',1],['Huhn',1],['Pferd',1],['Delfin',1]],e:'Fische und Amphibien: außen im Wasser. Reptilien, Vögel und Säugetiere: innen im Körper des Weibchens.'},
+   {t:'mc',q:'Wie entsteht ein Vogelei? Welche Reihenfolge stimmt?',a:['Eizelle wird befruchtet → nimmt Dotter auf → Eiklar und Schale werden gebildet','Schale wird gebildet → Dotter → Befruchtung','Eiklar → Befruchtung → Dotter','Befruchtung im Nest → Schale → Dotter'],e:'Die befruchtete Eizelle entwickelt sich noch im Muttertier, nimmt Dotter auf und bekommt dann Eiklar und Schale.'},
+   {t:'mc',q:'Wozu dient der Dotter im Vogelei?',a:['als Nährstoffvorrat für das Junge','als Schutzschale','zum Atmen','zum Festkleben am Nest'],e:'Der Dotter ist der Nährstoffvorrat. Das Ei schützt und ernährt das Vogeljunge.'},
+   {t:'tf',q:'Das Vogelei ist dasselbe wie die Eizelle.',c:false,e:'Nicht verwechseln! Die Eizelle ist nur ein Teil. Um sie herum liegen Dotter, Eiklar und Schale.'},
+   {t:'mc',q:'Wann ist ein Vogelei fertig und wird gelegt?',a:['etwa einen Tag nach der Befruchtung','nach neun Monaten','sofort bei der Paarung','nach zwei Monaten'],e:'Einen Tag nach der Befruchtung ist das Ei fertig und wird gelegt.'},
+   {t:'mc',q:'Wo wächst bei Säugetieren der Nachkomme heran?',a:['in der Gebärmutter des Weibchens','in einem Ei im Nest','in einem Laichballen im Wasser','in einem Erdloch'],e:'Aus der befruchteten Eizelle wächst in der Gebärmutter ein Nachkomme heran, der dann geboren wird.'},
+   {t:'mc',q:'Wohin legt das Zauneidechsen-Weibchen seine bis zu 14 Eier?',a:['in selbst gegrabene Löcher an warmen, sonnigen Stellen','ins Wasser','in ein Nest im Baum','in den Bauch des Männchens'],e:'Im späten Frühjahr gräbt das Weibchen Löcher an einer warmen, sonnigen Stelle.'},
+   {t:'tf',q:'Wenn es kühler als 20 °C ist, schlüpfen junge Zauneidechsen schneller.',c:false,e:'Umgekehrt: Über 20 °C schlüpfen sie nach etwa zwei Monaten. Ist es kühler, dauert es länger.'},
+   {t:'mc',q:'Was ist ein Laichballen?',a:['zusammenklebende Eier von Grasfröschen im Wasser','ein Nest aus Zweigen','ein Fellknäuel','eine harte Eischale'],e:'Die Eier kleben zusammen, dann gibt das Männchen die Spermienzellen darauf ab.'},
+   {t:'mc',q:'Was machen Grasfrosch-Männchen bei der Paarung?',a:['Sie umklammern das Weibchen mit den Vorderbeinen.','Sie bauen ein Nest.','Sie brüten die Eier aus.','Sie legen die Eier ab.'],e:'Die Männchen umklammern die Weibchen, die Weibchen legen die Eier ins Wasser.'},
+   {t:'mc',q:'Wann wandern viele Amphibien zu ihren Laichgewässern?',a:['im März, wenn sich die Kältestarre löst','im Hochsommer bei großer Hitze','im Dezember bei Schnee','nie – sie bleiben immer im Wasser'],e:'Mit steigenden Temperaturen verlassen sie ihre Winterverstecke.'},
+   {t:'tf',q:'Viele Amphibien kehren zum Laichen genau zu dem Tümpel zurück, in dem sie sich selbst entwickelt haben.',c:true,e:'Stimmt – sie finden ihren Heimat-Tümpel wieder.'},
+   {t:'match',q:'Wie kommen die Nachkommen zur Welt?',pairs:[['Fische','Eier und Spermienzellen frei ins Wasser'],['Amphibien','Laichballen im Wasser'],['Reptilien','Eier in warmen Erdlöchern'],['Vögel','Ei mit Kalkschale'],['Säugetiere','Junge wachsen in der Gebärmutter']],e:'So gehört es in die Zeile „Fortpflanzung & Nachkommen“ deines Forscherpasses.'},
+   {t:'riddle',clues:['Ich lege im späten Frühjahr Eier.','Ich bin wechselwarm und habe Hornschuppen.','Meine Jungen sind beim Schlüpfen nur etwa 5 cm lang und sehen aus wie ich.'],q:'Wer bin ich?',a:['Zauneidechse','Grasfrosch','Amsel','Forelle'],e:'Die Zauneidechse ist ein Reptil.'}
+ ]},
+ {id:'L6',q:[
+   {t:'mc',q:'Stundenfrage: Welche Grundbausteine hat das Skelett aller Wirbeltiere?',a:['Wirbelsäule, Schädel und Knochen','Panzer, Fühler und Flügel','Kiemen, Schuppen und Federn','ein Außenskelett aus Chitin'],e:'Dazu kommen meist vier Gliedmaßen (bei Fischen Flossen).'},
+   {t:'mc',q:'Wie nennt man die feinen Rippenknochen der Fische?',a:['Gräten','Knorpel','Schwimmblase','Kiemenblättchen'],e:'Gräten – wer schon mal Fisch gegessen hat, kennt sie!'},
+   {t:'match',q:'Welche Flosse (oder welches Organ) hat welche Aufgabe?',pairs:[['Schwanzflosse','erzeugt den Vortrieb'],['Brust- und Bauchflossen','Lenken und Bremsen'],['Rücken- und Afterflosse','verhindern das Schaukeln'],['Schwimmblase','aufsteigen, absinken, schweben']],e:'So wird der Fisch zum Schwimm-Profi.'},
+   {t:'mc',q:'Warum sind die größeren Knochen der Vögel innen hohl?',a:['Sie sind dadurch leicht – Knochenbälkchen machen sie stabil.','Darin wird Futter gespeichert.','Darin liegen die Eier.','Damit der Vogel besser hört.'],e:'Leicht und trotzdem stabil – perfekt zum Fliegen.'},
+   {t:'mc',q:'Wo sitzen die kräftigen Flugmuskeln der Vögel?',a:['am Brustbeinkamm','am Schnabel','an der Schwanzspitze','an den Zehen'],e:'Der Brustbeinkamm ist ein hoher Knochenkamm am Brustbein.'},
+   {t:'mc',q:'Wie sparen Vögel am Kopf Gewicht?',a:['dünne Schädelknochen und ein Schnabel aus Horn statt Zähnen','ein schwerer Kiefer mit vielen Zähnen','gar nicht','ein Kopf aus Knorpel'],e:'Vögel haben keine Zähne. Der leichte Hornschnabel spart Gewicht.'},
+   {t:'tf',q:'Bei Vögeln sind die meisten Wirbel fest miteinander verwachsen.',c:true,e:'So verformt sich der Körper beim Fliegen nicht.'},
+   {t:'mc',q:'Warum ist der Hals der Vögel so beweglich?',a:['So erreicht der Vogel mit dem Schnabel fast alle Körperteile zur Gefiederpflege.','Damit er besser atmen kann.','Damit er schneller fliegt.','Damit die Eier hineinpassen.'],e:'Der Rumpf bleibt starr, Hals und kurze Schwanzwirbelsäule sind sehr beweglich.'},
+   {t:'mc',q:'Wie bewegen sich Schlangen ohne Beine fort?',a:['mit ihrer sehr beweglichen Wirbelsäule und den Bauchschuppen','mit Flossen','mit Saugnäpfen','gar nicht'],e:'Bewegliche Wirbelsäule + Bauchschuppen = geschmeidige Fortbewegung.'},
+   {t:'mc',q:'Warum bewegen sich Eidechsen beim Laufen leicht schlängelnd?',a:['Ihre Beine stehen seitlich vom Körper ab.','Sie haben keine Knochen.','Sie haben nur zwei Beine.','Sie schwimmen dabei.'],e:'Die Beine stehen seitlich ab, der Bauch gleitet nah über den Boden.'},
+   {t:'mc',q:'Was ist das Besondere am Skelett der Schildkröte?',a:['Rippen und Wirbel sind mit dem Rückenschild zu einem Panzer verwachsen.','Sie hat gar keine Knochen.','Ihr Panzer ist ein Außenskelett aus Chitin.','Sie hat hohle Knochen wie Vögel.'],e:'Der Panzer gehört zum Skelett! Viele Arten ziehen sich darin zum Schutz zurück.'},
+   {t:'mc',q:'Wozu haben viele Frösche lange Hinterbeine und Schwimmhäute?',a:['zum weiten Springen an Land und schnellen Schwimmen im Wasser','zum Graben','zum Klettern auf Bäume','zum Fliegen'],e:'Frösche sind an Wasser und Land angepasst.'},
+   {t:'tf',q:'Molche und Salamander haben einen langen Schwanz und eher kurze Beine.',c:true,e:'Richtig – an Land schreiten und schlängeln sie, im Wasser schlängeln sie mit dem Schwanz.'},
+   {t:'sort',q:'Säugetiere: Welche Gliedmaßen hat welches Tier?',bins:['Pfoten oder Hufe','Flossen','Flughäute'],items:[['Hund',0],['Pferd',0],['Wal',1],['Delfin',1],['Fledermaus',2]],e:'Der Bau der Gliedmaßen ist an den Lebensraum angepasst.'},
+   {t:'riddle',clues:['Ich bin ein Säugetier.','Ich habe sehr lange Fingerknochen.','Zwischen ihnen sind Flughäute gespannt, mit denen ich aktiv fliege.'],q:'Wer bin ich?',a:['Fledermaus','Heidelibelle','Adler','Fliegender Fisch'],e:'Die Fledermaus ist ein Säugetier – trotz Flügeln.'}
+ ]},
+ {id:'L7',q:[
+   {t:'mc',q:'Wicky hat den Forscherpass ausgefüllt. Welche Eintragung ist falsch?',a:['Fische: innere Befruchtung','Vögel: gleichwarm','Amphibien: äußere Befruchtung','Reptilien: trockene Hornschuppen'],e:'Fische haben eine äußere Befruchtung im Wasser.'},
+   {t:'mc',q:'Noch ein Fehler im Forscherpass! Welche Eintragung ist falsch?',a:['Vögel: Junge wachsen im Bauch der Mutter','Säugetiere: Lunge mit Lungenbläschen','Fische: Kiemen','Amphibien: Hautatmung'],e:'Vögel legen Eier mit Kalkschale. Im Bauch der Mutter wachsen Säugetiere heran.'},
+   {t:'mc',q:'Welche Eintragung im Forscherpass ist falsch?',a:['Reptilien: Hautatmung über die feuchte Haut','Fische: Gräten und Schwimmblase','Vögel: hohle Knochen','Säugetiere: Haarkleid'],e:'Reptilien atmen nur über Lungen. Hautatmung haben die Amphibien.'},
+   {t:'mc',q:'Welche Kombination passt genau zu den Amphibien?',a:['nackte, feuchte Haut · Lungen + Hautatmung · wechselwarm · äußere Befruchtung','Hornschuppen · Sacklunge · wechselwarm · Eier im Erdloch','Fell · Lungenbläschen · gleichwarm · Gebärmutter','Federn · Luftsäcke · gleichwarm · Kalkschale'],e:'So sieht die Spalte „Amphibien“ im Forscherpass aus.'},
+   {t:'mc',q:'Welche Kombination passt genau zu den Vögeln?',a:['Federkleid · Lunge mit Luftsäcken · gleichwarm (40 °C) · Ei mit Kalkschale','Fell · Lunge mit Lungenbläschen · gleichwarm (37 °C) · Gebärmutter','Knochenschuppen · Kiemen · wechselwarm · äußere Befruchtung','Hornschuppen · Sacklunge · wechselwarm · Erdloch'],e:'So sieht die Spalte „Vögel“ im Forscherpass aus.'},
+   {t:'sort',q:'Was haben ALLE Wirbeltiere – und was nur manche?',bins:['alle Wirbeltiere','nur manche'],items:[['Wirbelsäule',0],['Schädel',0],['Innenskelett',0],['Gehirn und Rückenmark',0],['Federn',1],['Kiemen',1],['Fell',1],['Schwimmblase',1]],e:'Wirbelsäule, Schädel, Innenskelett und zentrales Nervensystem haben alle. Federn, Kiemen, Fell oder Schwimmblase nur einzelne Klassen.'},
+   {t:'sort',q:'Zu welcher Klasse gehört das Merkmal?',bins:['Fische','Amphibien','Reptilien','Vögel','Säugetiere'],items:[['Kiemenblättchen',0],['Schwimmblase',0],['Laichballen',1],['Hautatmung',1],['Häutung',2],['Sacklunge',2],['Bürzeldrüse',3],['Brustbeinkamm',3],['Lungenbläschen',4],['Gebärmutter',4]],e:'Jedes Merkmal gehört zu genau einer Spalte im Forscherpass.'},
+   {t:'riddle',clues:['Ich habe Federn und bin gleichwarm.','Ich lege Eier mit Kalkschale.','Ich kann nicht fliegen, schwimme aber sehr gut im eiskalten Meer.'],q:'Zu welcher Klasse gehöre ich?',a:['Vögel (Pinguin)','Säugetiere','Fische','Amphibien'],e:'Der Pinguin ist ein Vogel: Federn, gleichwarm, Eier mit Kalkschale – auch wenn er nicht fliegt.'},
+   {t:'riddle',clues:['Ich habe trockene Hornschuppen und bin wechselwarm.','Ich lebe oft im Wasser, lege meine Eier aber an Land.','Ich atme nur mit Lungen.'],q:'Zu welcher Klasse gehöre ich?',a:['Reptilien (Krokodil)','Amphibien','Fische','Säugetiere'],e:'Das Krokodil ist ein Reptil – Hornschuppen, Lunge, Eier an Land.'},
+   {t:'riddle',clues:['Ich lebe im Meer und habe Flossen.','Ich habe keine Kiemen und muss zum Atmen auftauchen.','Mein Junges wächst in der Gebärmutter heran.'],q:'Zu welcher Klasse gehöre ich?',a:['Säugetiere (Wal)','Fische','Amphibien','Reptilien'],e:'Wale sind Säugetiere: Lunge, gleichwarm, Junge wachsen im Bauch heran.'},
+   {t:'tf',q:'Fledermaus und Amsel können fliegen – deshalb gehören sie zur selben Klasse.',c:false,e:'Nein: Die Fledermaus hat Fell und Flughäute (Säugetier), die Amsel Federn (Vogel).'},
+   {t:'tf',q:'Delfin und Forelle leben beide im Wasser, aber nur die Forelle hat Kiemen.',c:true,e:'Richtig! Der Delfin ist ein Säugetier und atmet mit Lungen.'},
+   {t:'mc',q:'Vier gleich große Tiere: Wer muss am meisten fressen?',a:['die Maus (gleichwarm)','die Eidechse (wechselwarm)','der Frosch (wechselwarm)','der Fisch (wechselwarm)'],e:'Gleichwarme Tiere brauchen etwa zehnmal mehr Nahrung, um ihre Körpertemperatur zu halten.'},
+   {t:'mc',q:'Ideenblatt: Dein Fantasietier lebt in einer Eiswüste auf Bio-5. Was hilft ihm am meisten?',a:['gleichwarm mit dichtem Fell oder Daunen','nackte, feuchte Haut','wechselwarm ohne Isolierung','Kiemen'],e:'Fell oder Daunen isolieren. Ein gleichwarmes Tier bleibt auch in der Kälte aktiv.'},
+   {t:'mc',q:'Ideenblatt: Dein Fantasietier lebt in einer heißen, trockenen Vulkanwüste. Welche Haut passt?',a:['trockene Hornschuppen','nackte, feuchte Haut mit Hautatmung','Schleimschicht wie ein Fisch','gar keine Haut'],e:'Hornschuppen schützen vor Verdunstung – wie bei Reptilien in der Wüste.'},
+   {t:'mc',q:'Ideenblatt: Dein Fantasietier lebt tief in einem See und taucht nie auf. Welches Atmungsorgan braucht es?',a:['Kiemen','eine Sacklunge','Lungenbläschen','Luftsäcke'],e:'Nur Kiemen nehmen den im Wasser gelösten Sauerstoff auf.'},
+   {t:'mc',q:'Ideenblatt: Dein Fantasietier soll fliegen. Welche Merkmale helfen ihm?',a:['hohle Knochen, Brustbeinkamm und Luftsäcke','schwere Knochen und ein Panzer','Kiemen und eine Schwimmblase','kurze Beine und ein langer Schwanz'],e:'Leicht, stabil und mit viel Sauerstoff – so sind Vögel ans Fliegen angepasst.'},
+   {t:'match',q:'Stundenfragen-Detektiv: Welches Schlüsselwort löst welche Frage?',pairs:[['Eidechse liegt in der Sonne','Hornschuppen'],['Delfin muss auftauchen','Lunge, keine Kiemen'],['Eidechse am Morgen träge','wechselwarm'],['Fisch und Frosch','äußere Befruchtung'],['Skelett aller Wirbeltiere','Wirbelsäule, Schädel, Knochen']],e:'Mit diesen Schlüsselwörtern kannst du alle fünf Stundenfragen beantworten.'}
+ ]}
+];
+
+// ---------- Lexikon ----------
+const LEX_CLASSES={
+ Fische:{bsp:'Forelle, Clownfisch, Buntbarsch, Dornauge',
+  f:{Haut:'Flache Knochenschuppen wie Dachziegel, darüber eine Schleimschicht. Mit der Körperform verringert sie den Wasserwiderstand.',
+     Atmung:'Kiemen mit vielen Kiemenblättchen (große Oberfläche). Sie nehmen den im Wasser gelösten Sauerstoff auf. Maul und Kiemendeckel öffnen und schließen sich.',
+     'Körperwärme':'Wechselwarm. Im Winter Kältestarre am Grund von Teich oder See, im Frühling wieder aktiv.',
+     Fortpflanzung:'Äußere Befruchtung: Weibchen und Männchen geben Eizellen und Spermienzellen gleichzeitig ins Wasser ab.',
+     Skelett:'Biegsame Wirbelsäule, Schädel, Gräten (Rippenknochen). Schwanzflosse = Vortrieb, Brust- und Bauchflossen = Lenken und Bremsen, Rücken- und Afterflosse = kein Schaukeln. Schwimmblase zum Schweben, Stromlinienform.'}},
+ Amphibien:{bsp:'Grasfrosch, Kröte, Molch, Salamander',
+  f:{Haut:'Dünne, nackte Haut ohne Schuppen, Haare oder Federn. Muss durch Schleim feucht bleiben. Hautatmung möglich.',
+     Atmung:'Zwei einfache Lungen (wie kleine Luftballons) reichen allein nicht aus – dazu Hautatmung über die feuchte Haut, auch unter Wasser.',
+     'Körperwärme':'Wechselwarm. Kältestarre am Teichgrund oder in frostfreien Verstecken, die Hautatmung reicht dann aus.',
+     Fortpflanzung:'Im März Wanderung zu den Laichgewässern. Männchen umklammert das Weibchen, Weibchen legt Eier ins Wasser (Laichballen), Männchen gibt Spermienzellen darauf: äußere Befruchtung.',
+     Skelett:'Gegliederte Wirbelsäule, Schädel, meist vier Gliedmaßen. Frösche: lange, kräftige Hinterbeine zum Springen, Schwimmhäute. Molche/Salamander: langer Schwanz, kurze Beine.'}},
+ Reptilien:{bsp:'Zauneidechse, Schlange, Schildkröte',
+  f:{Haut:'Trockene Schuppenhaut aus festen Hornschuppen. Schützt vor Verdunstung (Leben in der Wüste möglich). Wächst nicht mit → Häutung.',
+     Atmung:'Nur über Lungen. Einfache Sacklunge mit Falten, eher kleine Oberfläche – reicht, weil sie sich oft langsam bewegen.',
+     'Körperwärme':'Wechselwarm. Steuern ihre Temperatur durch Verhalten (Sonnenbad, kühles Versteck). Winter: Kältestarre im Boden, Herz schlägt 1–2-mal pro Minute.',
+     Fortpflanzung:'Innere Befruchtung. Zauneidechse legt im späten Frühjahr bis zu 14 Eier in Erdlöcher. Über 20 °C schlüpfen die Jungen nach etwa zwei Monaten.',
+     Skelett:'Stabile Knochen, gegliederte Wirbelsäule, meist vier Gliedmaßen mit fünf Zehen, Beine stehen seitlich ab (schlängelnd). Schlangen: bewegliche Wirbelsäule + Bauchschuppen. Schildkröten: Panzer.'}},
+ 'Vögel':{bsp:'Amsel, Weißkopfseeadler, Huhn',
+  f:{Haut:'Federkleid aus mehr als 1000 Deckfedern (wie Dachziegel). Gefiederpflege mit Fett aus der Bürzeldrüse → wasserdicht.',
+     Atmung:'Kleine, aber sehr leistungsfähige Lunge mit Luftsäcken (bis in die Knochen). Die Luft strömt beim Ein- und Ausatmen immer in derselben Richtung.',
+     'Körperwärme':'Gleichwarm, etwa 40 °C. Daunen = luftgefüllte, wärmende „Unterwäsche“. Schwungfedern, Steuerfedern, Deckfedern.',
+     Fortpflanzung:'Innere Befruchtung. Die Eizelle nimmt Dotter auf, dann bilden sich Eiklar und Kalkschale. Einen Tag nach der Befruchtung wird das Ei gelegt.',
+     Skelett:'Leicht und stabil: hohle Knochen mit Knochenbälkchen, dünne Schädelknochen, Hornschnabel statt Zähnen. Wirbel verwachsen, Brustbeinkamm mit Flugmuskeln, beweglicher Hals.'}},
+ 'Säugetiere':{bsp:'Mensch, Katze, Delfin, Wal, Fledermaus, Giraffe',
+  f:{Haut:'Haarkleid (Fell) als isolierende Schutzschicht – wenig Wärmeverlust.',
+     Atmung:'Sehr leistungsfähige Lunge mit Millionen Lungenbläschen. Keine Kiemen: Wale und Delfine müssen zum Luftholen auftauchen.',
+     'Körperwärme':'Gleichwarm, etwa 37 °C. Wärme aus der Nahrung („Kachelofen“), Fell isoliert. Brauchen etwa zehnmal mehr Nahrung als gleich große wechselwarme Tiere.',
+     Fortpflanzung:'Innere Befruchtung nach der Paarung. Der Nachkomme wächst in der Gebärmutter (im Bauch der Mutter) heran und wird geboren.',
+     Skelett:'Stabile Knochen, Schädel, gegliederte, oft sehr bewegliche Wirbelsäule, meist vier Gliedmaßen: Pfoten, Hufe, Flossen (Wal, Delfin) oder Flughäute (Fledermaus).'}}
+};
+const FEAT_ICON={Haut:'🧥',Atmung:'💨','Körperwärme':'🌡️',Fortpflanzung:'🥚',Skelett:'🦴'};
+const GLOSS=[
+ ['Wirbelsäule','Aus vielen einzelnen Wirbeln aufgebaut; wichtigstes Kennzeichen aller Wirbeltiere.'],
+ ['Innenskelett (Endoskelett)','Skelett aus Knochen und Knorpeln im Inneren des Körpers; stützt den ganzen Körper.'],
+ ['Außenskelett','Harte Hülle außen am Körper, z. B. aus Chitin bei Insekten. Gibt es bei Wirbellosen.'],
+ ['Zentrales Nervensystem','Gehirn (im Schädel) und Rückenmark (in der Wirbelsäule).'],
+ ['Geschlossener Blutkreislauf','Blut fließt in Gefäßen, das Herz pumpt; transportiert Sauerstoff und Nährstoffe.'],
+ ['Wirbellose','Tiere ohne Wirbelsäule, z. B. Insekten, Spinnen, Schnecken, Würmer.'],
+ ['Kiemen','Atmungsorgan der Fische; viele Kiemenblättchen nehmen gelösten Sauerstoff aus dem Wasser auf.'],
+ ['Lungenbläschen','Millionen winzige Bläschen in der Säugetierlunge; sehr große Oberfläche.'],
+ ['Luftsäcke','Bei Vögeln zwischen den Organen und in den Knochen; Luft strömt immer in eine Richtung durch die Lunge.'],
+ ['Hautatmung','Sauerstoffaufnahme über die feuchte Haut (Amphibien), auch unter Wasser.'],
+ ['Hornschuppen','Feste, trockene Schuppen der Reptilien; Schutz vor Verdunstung.'],
+ ['Knochenschuppen','Flache Schuppen der Fische, liegen wie Dachziegel übereinander.'],
+ ['Schleimschicht','Bei Fischen über den Schuppen: weniger Wasserwiderstand. Bei Amphibien: hält die Haut feucht.'],
+ ['Häutung','Abstreifen der zu klein gewordenen Haut bei Reptilien.'],
+ ['Bürzeldrüse','Drüse am Vogelrücken; liefert Fett für ein wasserdichtes Gefieder.'],
+ ['Deckfedern','Bedecken den Vogelkörper wie Dachziegel (mehr als 1000).'],
+ ['Daunen','Lockere, luftgefüllte Federn unter den Deckfedern; isolieren und wärmen.'],
+ ['Schwungfedern / Steuerfedern','Schwungfedern bilden die Tragfläche der Flügel, Steuerfedern am Schwanz lenken.'],
+ ['wechselwarm','Körpertemperatur folgt der Umgebung: Fische, Amphibien, Reptilien.'],
+ ['gleichwarm','Körpertemperatur bleibt gleich hoch: Vögel (ca. 40 °C), Säugetiere (ca. 37 °C).'],
+ ['Kältestarre','Bewegungsunfähiger Winterzustand wechselwarmer Tiere; alles im Körper ist verlangsamt.'],
+ ['Äußere Befruchtung','Eizelle und Spermienzelle verschmelzen außerhalb des Körpers im Wasser (Fische, Amphibien).'],
+ ['Innere Befruchtung','Befruchtung im Körper des Weibchens (Reptilien, Vögel, Säugetiere).'],
+ ['Laichen / Laichballen','Fortpflanzung im Wasser; Laichballen = zusammenklebende Froscheier.'],
+ ['Dotter','Nährstoffvorrat im Vogelei.'],
+ ['Eiklar','Eiweiß; wird im Vogelei um Dotter und Eizelle gebildet, außen folgt die Kalkschale.'],
+ ['Gebärmutter','Ort im Körper des Säugetier-Weibchens, in dem der Nachkomme heranwächst.'],
+ ['Gräten','Feine Rippenknochen der Fische.'],
+ ['Schwimmblase','Gasgefülltes Organ der Fische zum Aufsteigen, Absinken und Schweben.'],
+ ['Brustbeinkamm','Hoher Knochenkamm am Brustbein der Vögel; dort sitzen die Flugmuskeln.'],
+ ['Knochenbälkchen','Feine Stützen in den hohlen Vogelknochen; machen sie stabil.'],
+ ['Chitin','Harter Stoff, aus dem das Außenskelett von Insekten besteht (z. B. Heidelibelle).'],
+ ['Tracheen','Feine Atemröhren der Insekten, z. B. am Hinterleib der Heidelibelle.'],
+ ['Kiemendeckel','Deckel über den Kiemen der Fische; öffnet und schließt sich beim Atmen.'],
+ ['Bauchschuppen','Breite Schuppen am Bauch der Schlangen; helfen bei der Fortbewegung.'],
+ ['Schwimmhäute','Häute zwischen den Zehen, z. B. an den Hinterfüßen der Frösche.'],
+ ['Flughäute','Häute zwischen den verlängerten Fingerknochen der Fledermaus.'],
+ ['Eizelle / Spermienzelle','Weibliche und männliche Keimzelle. Verschmelzen sie, ist die Eizelle befruchtet.'],
+ ['Stromlinienform','Schlanke Körperform, die den Wasser- oder Luftwiderstand verringert.']
+];
+const CHECK=[
+ 'Ich kann die Kennzeichen der Wirbeltiere nennen.',
+ 'Ich kann begründen, warum die Heidelibelle kein Wirbeltier ist.',
+ 'Ich kann die fünf Wirbeltierklassen nennen und Tiere zuordnen.',
+ 'Ich kann für jede Klasse die Körperbedeckung beschreiben.',
+ 'Ich kann erklären, wie Fische, Vögel, Reptilien, Amphibien und Säugetiere atmen.',
+ 'Ich kann wechselwarm und gleichwarm erklären und Beispiele nennen.',
+ 'Ich kann äußere und innere Befruchtung unterscheiden.',
+ 'Ich kann den Aufbau des Vogeleis beschreiben (Dotter, Eiklar, Schale).',
+ 'Ich kann die gemeinsamen Bausteine des Wirbeltierskeletts nennen.',
+ 'Ich kann Angepasstheiten an die Fortbewegung erklären (Flossen, hohle Knochen, Schwimmhäute …).',
+ 'Ich kann die fünf Stundenfragen beantworten.'
+];
+const STUNDENFRAGEN=[
+ ['Warum kann die Eidechse stundenlang in der Sonne liegen, während der Frosch vertrocknen würde?','Die trockenen Hornschuppen der Eidechse schützen vor Verdunstung. Die dünne, nackte Haut des Frosches muss feucht bleiben (auch für die Hautatmung) und trocknet in der Sonne aus.'],
+ ['Warum muss ein Delfin auftauchen, ein Fisch aber nicht?','Der Delfin ist ein Säugetier und atmet mit Lungen, er hat keine Kiemen. Der Fisch nimmt mit seinen Kiemen den im Wasser gelösten Sauerstoff auf.'],
+ ['Warum ist die Eidechse am Morgen träge, die Katze aber flink?','Die Eidechse ist wechselwarm: Am kühlen Morgen ist ihr Körper kalt, sie muss sich erst in der Sonne aufwärmen. Die Katze ist gleichwarm: Sie erzeugt Wärme aus der Nahrung, ihr Fell isoliert – sie ist immer etwa 37 °C warm.'],
+ ['Wie unterscheidet sich die Fortpflanzung von Fischen und Amphibien von der der anderen Klassen?','Fische und Amphibien haben eine äußere Befruchtung im Wasser. Reptilien, Vögel und Säugetiere haben eine innere Befruchtung im Körper des Weibchens.'],
+ ['Welche gemeinsamen Grundbausteine hat das Skelett aller Wirbeltiere?','Wirbelsäule, Schädel und Knochen (Innenskelett), dazu Rippen und meist vier Gliedmaßen (bei Fischen Flossen).']
+];
+
+
+const DOCS=[
+ {f:'Bio_Klasse5_Forscherwerkstatt_Wirbeltiere_Tippkarten_Profiaufgaben.pdf',e:'💡',n:'Tippkarten und Profi-Aufgaben',d:'Hilfen, wenn du nicht weiterkommst, und Extra-Aufgaben für Schnelle'},
+ {f:'Bio_Klasse5_Forscherwerkstatt_Wirbeltiere_Loesung_Kontrollstation.pdf',e:'✅',n:'Kontrollstation (Lösungen)',d:'Ausgefüllte Übersicht, Forscherpass und Musterlösungen'}
+];
+
+
+// ---------- Welt & Level-Daten ----------
+const META={
+ L1:{name:'Baumdorf-Lichtung',sub:'Was ist ein Wirbeltier?',icon:'🏡',col:'#5fb447',intro:'Willkommen im Riesenwald von Bio-5! Ich bin Wicky. Hier im Baumdorf lernst du, woran man ein Wirbeltier erkennt. Lauf zu den Wissens-Truhen – jede richtige Antwort bringt Münzen!',pal:{sky1:'#a8dcc8',sky2:'#eef7d8',far:'#8fb9a2',far2:'#7aa892',mid:'#7a4a2e',mid2:'#5a3420',fog:'rgba(235,248,225,.55)',ground:'#5fae4a'}},
+ L2:{name:'Farnschlucht',sub:'Haut & Körperbedeckung',icon:'🌿',col:'#3b9137',intro:'In der Farnschlucht leben Tiere mit Schuppen, Federn, Fell – und ganz nackter Haut. Weißt du, wer was trägt?',pal:{sky1:'#8fcfb0',sky2:'#dff0c8',far:'#7fae8c',far2:'#6a9a78',mid:'#6e4a2a',mid2:'#4e321c',fog:'rgba(220,240,210,.55)',ground:'#4e9e3c'}},
+ L3:{name:'Nebelsee',sub:'Atmung',icon:'🌊',col:'#1f78d1',intro:'Am Nebelsee wird’s feucht! Kiemen, Lungen, Hautatmung – finde heraus, wer wie atmet.',pal:{sky1:'#9cc9dc',sky2:'#e6f1ef',far:'#8fb1bd',far2:'#7c9fac',mid:'#6a4a34',mid2:'#4a3424',fog:'rgba(230,242,248,.65)',ground:'#55a46a'}},
+ L4:{name:'Sonnenhang',sub:'Körperwärme',icon:'☀️',col:'#e9811c',intro:'Am Sonnenhang wärmen sich die Eidechsen auf. Ich nicht – ich habe ein dickes Fell und bin gleichwarm! Wechselwarm oder gleichwarm – das ist hier die Frage.',pal:{sky1:'#ffd59a',sky2:'#fff3d6',far:'#c9b38a',far2:'#b89f74',mid:'#7e4a26',mid2:'#5a3218',fog:'rgba(255,240,210,.5)',ground:'#86b443'}},
+ L5:{name:'Brutmoor',sub:'Fortpflanzung',icon:'🥚',col:'#d24a8a',intro:'Im Brutmoor wird gelaicht, gebrütet und geschlüpft! Innere oder äußere Befruchtung? Ei oder Bauch?',pal:{sky1:'#c6b6dc',sky2:'#f0e9f2',far:'#a69cb8',far2:'#958aa8',mid:'#5e4434',mid2:'#433024',fog:'rgba(240,232,245,.6)',ground:'#6a9e4a'}},
+ L6:{name:'Wurzel-Canyon',sub:'Skelett & Fortbewegung',icon:'🦴',col:'#10958c',intro:'Tief zwischen den Riesenwurzeln liegen uralte Knochen. Lass uns herausfinden, wie Skelette gebaut sind!',pal:{sky1:'#e7c3a0',sky2:'#f7e8d6',far:'#bf9e84',far2:'#ad8a70',mid:'#6e3e22',mid2:'#4e2a16',fog:'rgba(250,235,220,.5)',ground:'#7aa648'}},
+ L7:{name:'Nebelgipfel',sub:'Die große Prüfung',icon:'🏔️',col:'#7a5cc4',intro:'Ganz oben auf dem Nebelgipfel wartet die große Prüfung: neue, knifflige Truhen, in denen du alles verbinden musst – ohne Lexikon. Und eine Truhe ist irgendwo unter der Erde versteckt … Halt die Augen offen!',pal:{sky1:'#7d7fb8',sky2:'#cfd3ea',far:'#8a8cb4',far2:'#7a7ca6',mid:'#4e3a3a',mid2:'#382828',fog:'rgba(225,228,245,.6)',ground:'#5b8f5a'}},
+ MIX:{name:'Freies Training',sub:'Gemischte Truhen',icon:'🎲',col:'#8a5a2b',intro:'',pal:null}
+};
+META.MIX.pal=META.L1.pal;
+const IDS=['L1','L2','L3','L4','L5','L6'];
+const RANKS2=[[0,'Waldneuling 🌱'],[60,'Pfadfinder/in 🧭'],[160,'Baumkletterer/in 🌲'],[320,'Waldläufer/in 🍃'],[520,'Hüter/in des Riesenwalds 👑']];
+const BADGES2=[
+ {id:'first',e:'🎯',n:'Erste Mission',d:'Schließe ein Gebiet ab.'},
+ {id:'combo5',e:'🔥',n:'Feuer-Serie',d:'5 richtige Truhen in Folge.'},
+ {id:'perfect',e:'💎',n:'Perfekt!',d:'Hol in einem Gebiet 3 Sterne.'},
+ {id:'riddler',e:'🕵️',n:'Meister-Detektiv',d:'Löse ein Rätsel mit nur einem Hinweis.'},
+ {id:'reader',e:'📚',n:'Bücherwurm',d:'Öffne 6 Lexikon-Seiten.'},
+ {id:'shopper',e:'🛍️',n:'Modeprofi',d:'Kauf dein erstes Outfit.'},
+ {id:'rich',e:'💰',n:'Schatzsucher/in',d:'Verdiene insgesamt 300 Münzen.'},
+ {id:'all',e:'🗺️',n:'Wald-Entdecker/in',d:'Schließe alle 6 Gebiete ab.'},
+ {id:'stars18',e:'🌟',n:'Sternensammler/in',d:'Sammle 18 Sterne.'},
+ {id:'boss',e:'🏆',n:'Gipfelstürmer/in',d:'Besteh die große Prüfung.'}
+];
+
+// ---------- Speicher ----------
+const KEY='nuki-riesenwald-wirbeltiere-v1';
+let S={name:'',coins:0,earned:0,stars:{},badges:[],lex:[],sound:true,check:[],owned:['hood:brown','hood:green','crystal:cyan','hat:none'],eq:{hood:'brown',crystal:'cyan',hat:'none'}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+if(!S.owned.includes('hood:brown'))S.owned.push('hood:brown');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+// ---------- Helfer ----------
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function rng(seed){let s=seed>>>0;return()=>{s+=0x6D2B79F5;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function starsOf(id){return S.stars[id]||0;}
+function totalStars(){return IDS.reduce((s,id)=>s+starsOf(id),0);}
+function unlocked(id){const i=IDS.indexOf(id);if(id==='L7')return IDS.every(x=>starsOf(x)>0);return i<=0||starsOf(IDS[i-1])>0;}
+function starStr(n,max=3){return '⭐'.repeat(n)+'<span style="opacity:.25">'+'⭐'.repeat(max-n)+'</span>';}
+function rank(){let r=RANKS2[0],next=null;for(let i=0;i<RANKS2.length;i++){if(S.earned>=RANKS2[i][0]){r=RANKS2[i];next=RANKS2[i+1]||null;}}return{name:r[1],min:r[0],next};}
+function lvl(id){return LEVELS.find(l=>l.id===id);}
+function allQuestions(){return LEVELS.flatMap(l=>l.q.map(q=>Object.assign({lvl:l.id},q)));}
+const fig=(m)=>nuki(m,S.eq);
+
+// ---------- Sound ----------
+let AC=null;
+function beep(type){
+  if(!S.sound)return;
+  try{if(!AC||AC.state==='closed')AC=new(window.AudioContext||window.webkitAudioContext)();
+   if(AC.state!=='running'&&AC.resume)AC.resume();
+   const seq={ok:[[660,.08],[880,.12]],bad:[[220,.16],[180,.18]],win:[[523,.1],[659,.1],[784,.1],[1046,.25]],click:[[520,.04]],badge:[[784,.08],[988,.08],[1318,.2]],coin:[[988,.05],[1318,.09]],jump:[[300,.05],[460,.07]],chest:[[392,.07],[523,.1]],boing:[[260,.06],[520,.08],[780,.1]],splash:[[180,.06],[140,.1]],cave:[[330,.12],[247,.12],[392,.2]]}[type]||[[440,.1]];
+   let t=AC.currentTime;
+   seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type==='bad'?'sawtooth':(type==='jump'?'sine':'triangle');o.frequency.value=f;g.gain.setValueAtTime(type==='jump'?.06:.11,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d;});
+  }catch(e){}
+}
+function unlockAudio(){if(!S.sound)return;try{if(!AC||AC.state==='closed')AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();}catch(e){}}
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudio();});
+function confetti(n=70){const cols=['#ffc531','#5fb447','#e07b2c','#4fe3f0','#ff7ac8','#fff'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800);}}
+function toast(html){const t=document.createElement('div');t.className='toast';t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function giveBadge(id){if(S.badges.includes(id))return null;S.badges.push(id);save();beep('badge');const b=BADGES2.find(x=>x.id===id);toast(`${b.e} Neues Abzeichen: ${b.n}!`);return b;}
+
+function topbar(extra=''){
+  return `<div class="top"><div class="brand"><span style="width:36px;height:41px;display:inline-block">${fig('happy')}</span>Riesenwald</div>
+   <span class="pill">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}/18</span>${extra}
+   <button class="iconbtn" onclick="S.sound=!S.sound;save();route(current,currentArg)">${S.sound?'🔊':'🔇'}</button></div>`;
+}
+
+// ---------- Router ----------
+let current='start',currentArg=null;
+function route(name,arg){stopGame();current=name;currentArg=arg;window.scrollTo(0,0);({docs:viewDocs,start:viewStart,map:viewMap,intro:viewIntro,game:viewGame,lex:viewLex,badges:viewBadges,result:viewResult,shop:viewShop}[name]||viewStart)(arg);}
+
+// ---------- Start ----------
+function viewStart(){
+  app.innerHTML=`<div class="hero"><div class="fig">${fig('happy')}</div>
+   <span class="namechip">🍃 WICKY 🍃</span>
+   <h1>Wicky und die Truhen des <span>Riesenwalds</span></h1>
+   <p>Hallo, ich bin <b>Wicky</b>! Ich wohne in den Baumdörfern des Riesenwalds auf Planet Bio-5. Mit meinem dicken Fell bin ich übrigens ein Säugetier – also ein Wirbeltier! Lauf und spring mit mir durch den Wald, öffne die Wissens-Truhen und sammle Münzen. <b>Keine Eile:</b> Es zählt nur, dass du richtig antwortest!</p></div>
+  <div class="card startcard">
+   <h2 style="font-size:22px">${S.name?'Schön, dass du wieder da bist, '+esc(S.name)+'!':'Wie heißt du als Waldforscher/in?'}</h2>
+   ${S.name?`<p class="muted" style="margin:8px 0 14px">${rank().name} · 🪙 ${S.coins} Münzen · ⭐ ${totalStars()} Sterne</p>`:`<input id="nm" maxlength="18" placeholder="z. B. Moosfuchs" autocomplete="off">`}
+   <div class="row"><button class="btn" onclick="startGame()">🌲 ${S.name?'Weiterspielen':'Abenteuer starten'}</button><button class="btn wood" onclick="route('lex')">📖 Lexikon</button><button class="btn ghost" onclick="route('docs')">📄 Unterlagen</button></div>
+   <p class="muted" style="font-size:13px;margin:12px 0 0">Nimm einen Spitznamen, nicht deinen echten Namen. Dein Spielstand bleibt nur auf diesem Gerät.</p></div>
+  <div class="foot">Forscherwerkstatt Wirbeltiere · Klasse 5</div>`;
+  const nm=$('#nm');if(nm){nm.focus();nm.addEventListener('keydown',e=>{if(e.key==='Enter')startGame();});}
+}
+function startGame(){const nm=$('#nm');if(nm){S.name=nm.value.trim()||'Moosfuchs';save();}beep('click');route('map');}
+
+// ---------- Karte ----------
+const NODES={L1:[110,470],L2:[270,365],L3:[440,455],L4:[585,315],L5:[745,420],L6:[880,265],L7:[700,110]};
+function mapSVG(){
+  const r=rng(77);let trees='';
+  for(let i=0;i<120;i++){const x=r()*1000,y=r()*600;let near=false;for(const k in NODES){const[nx,ny]=NODES[k];if(Math.hypot(nx-x,ny-y)<70)near=true;}if(near)continue;const s=16+r()*26;const c=['#2f6b3c','#357a42','#3f8a4a','#28603a','#4a9150'][Math.floor(r()*5)];trees+=`<circle cx="${x.toFixed(0)}" cy="${(y+s*.5).toFixed(0)}" r="${(s*.9).toFixed(0)}" fill="#1d4a2b" opacity=".5"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${s.toFixed(0)}" fill="${c}"/><circle cx="${(x-s*.3).toFixed(0)}" cy="${(y-s*.3).toFixed(0)}" r="${(s*.35).toFixed(0)}" fill="#ffffff" opacity=".08"/>`;}
+  const order=['L1','L2','L3','L4','L5','L6','L7'];
+  let path='M'+NODES.L1.join(' ');for(let i=1;i<order.length;i++){const[a,b]=NODES[order[i-1]],[c,d]=NODES[order[i]];path+=` Q${(a+c)/2+(i%2?40:-40)} ${(b+d)/2+(i%2?-40:40)} ${c} ${d}`;}
+  let cur=order.find(id=>unlocked(id)&&starsOf(id)===0)||'L7';if(!unlocked(cur))cur='L1';
+  let nodes='';
+  order.forEach((id,i)=>{const[x,y]=NODES[id],m=META[id],u=unlocked(id),st=starsOf(id);
+    nodes+=`<g class="node" onclick="${u?`route('intro','${id}')`:`toast('🔒 Erst das Gebiet davor schaffen!')`}">
+     <ellipse cx="${x}" cy="${y+34}" rx="40" ry="10" fill="#000" opacity=".25"/>
+     <circle class="base" cx="${x}" cy="${y}" r="${id==='L7'?46:40}" fill="${u?m.col:'#7d8a7a'}" stroke="#fff8e1" stroke-width="6"/>
+     <text x="${x}" y="${y+12}" text-anchor="middle" font-size="34">${u?m.icon:'🔒'}</text>
+     <rect x="${x-78}" y="${y+48}" width="156" height="26" rx="13" fill="#fffaf0" stroke="#6b4423" stroke-width="2"/>
+     <text x="${x}" y="${y+66}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#2b1d12">${m.name}</text>
+     <text x="${x}" y="${y+93}" text-anchor="middle" font-size="16">${'⭐'.repeat(st)}<tspan opacity=".3">${'⭐'.repeat(3-st)}</tspan></text></g>`;});
+  const[cx,cy]=NODES[cur];
+  return `<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+   <defs><linearGradient id="gmap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a4a"/><stop offset="1" stop-color="#2a6a38"/></linearGradient>
+   <radialGradient id="mist" cx=".75" cy=".15" r=".5"><stop offset="0" stop-color="#e8ecff" stop-opacity=".7"/><stop offset="1" stop-color="#e8ecff" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1000" height="600" fill="url(#gmap)"/>
+   <path d="M-20 560C150 520 220 590 380 560S620 470 760 520 940 600 1020 560V620H-20Z" fill="#3f86b8"/>
+   <path d="M-20 560C150 520 220 590 380 560S620 470 760 520 940 600 1020 560" stroke="#9fd2ef" stroke-width="4" fill="none" opacity=".7"/>
+   <path d="M560 0L700 60 840 0Z" fill="#8f93b8"/><path d="M600 0L700 45 800 0" fill="#c9cde6"/>
+   ${trees}
+   <rect width="1000" height="600" fill="url(#mist)"/>
+   <path d="${path}" stroke="#6b4423" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <path d="${path}" stroke="#e9cf9a" stroke-width="7" fill="none" stroke-dasharray="14 12" stroke-linecap="round"/>
+   ${nodes}
+   <svg x="${cx-36}" y="${cy-128}" width="72" height="82"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="1.6s" repeatCount="indefinite"/>${fig('happy').replace('<svg ','<svg x="0" y="0" width="72" height="82" ')}</g></svg>
+  </svg>`;
+}
+function viewMap(){
+  const r=rank();const pct=r.next?Math.round((S.earned-r.min)/(r.next[0]-r.min)*100):100;
+  const done=IDS.filter(id=>starsOf(id)>0).length;
+  const msg=done===0?`Hallo ${esc(S.name)}! Unser Abenteuer beginnt an der <b>Baumdorf-Lichtung</b>. Für jedes Gebiet brauchst du mindestens einen Stern, dann öffnet sich der Weg.`
+   :done<6?`Super, ${esc(S.name)}! ${done} von 6 Gebieten geschafft. Im Shop kannst du mir mit deinen Münzen neue Outfits kaufen!`
+   :starsOf('L7')>0?`Du hast den Nebelgipfel bezwungen, ${esc(S.name)}! Hol dir jetzt überall 3 Sterne.`:`Alle Gebiete geschafft! Jetzt ruft der <b>Nebelgipfel</b> – die große Prüfung.`;
+  app.innerHTML=topbar(`<button class="iconbtn" onclick="route('start')">🏠</button>`)+`
+   <div class="speech"><div class="fig">${fig(done?'happy':'calm')}</div><div class="bubble">${msg}</div></div>
+   <div class="rankbar"><div class="lbl"><span>${r.name}</span><span>${r.next?'noch '+(r.next[0]-S.earned)+' Münzen bis '+r.next[1]:'Höchster Rang!'}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+   <div class="mapwrap">${mapSVG()}</div>
+   <div class="lvlist">${['L1','L2','L3','L4','L5','L6','L7'].map((id,i)=>{const m=META[id],u=unlocked(id);return `<button class="lv ${u?'':'locked'}" ${u?`onclick="route('intro','${id}')"`:''}><span class="i" style="background:${u?m.col:'#9aa39a'}">${u?m.icon:'🔒'}</span><span><b>${i+1}. ${m.name}</b><small>${m.sub} · ${'⭐'.repeat(starsOf(id))||'noch keine Sterne'}</small></span></button>`;}).join('')}</div>
+   <div class="mapnav"><button class="btn orange" onclick="route('shop')">🛍️ Shop (🪙 ${S.coins})</button><button class="btn wood" onclick="route('lex')">📖 Lexikon</button><button class="btn ghost" onclick="route('badges')">🏅 Abzeichen ${S.badges.length}/${BADGES2.length}</button><button class="btn ghost" onclick="route('intro','MIX')">🎲 Freies Training</button><button class="btn ghost" onclick="route('docs')">📄 Unterlagen</button></div>
+   <div class="foot">Forscherwerkstatt Wirbeltiere · Klasse 5 · <a href="#" style="color:inherit" onclick="resetAll();return false">Spielstand löschen</a></div>`;
+}
+function resetAll(){if(confirm('Willst du deinen ganzen Spielstand löschen?')){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}}
+
+// ---------- Intro ----------
+function viewIntro(id){
+  const m=META[id],boss=id==='L7',mix=id==='MIX';
+  const n=boss?13:8;
+  app.innerHTML=topbar(`<button class="iconbtn" onclick="route('map')">🗺️ Karte</button>`)+`
+  <div class="card center" style="max-width:720px;margin:0 auto">
+   <div style="font-size:56px">${m.icon}</div><h2 style="font-size:28px">${m.name}</h2>
+   <p class="muted" style="font-size:17px;margin:2px 0 14px">${m.sub}</p>
+   ${m.intro?`<div class="speech" style="text-align:left;justify-content:center"><div class="fig">${fig(boss?'wow':'happy')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">${m.intro}</div></div>`:''}
+   <div class="stats"><div class="stat"><b>🧰 ${n}</b>Wissens-Truhen${boss?' (1 versteckt)':''}</div><div class="stat"><b>🪙 5</b>pro richtige Antwort</div>${mix?'':`<div class="stat"><b>${starStr(starsOf(id))}</b>Bestwert</div>`}</div>
+   <p style="font-size:16px;margin:6px 0 14px">⌨️ <b>← →</b> laufen · <b>Leertaste</b> oder <b>↑</b> springen &nbsp;|&nbsp; 📱 Tasten unten im Bild<br><span class="muted">Fällst du runter, macht das nichts: Du startest an der letzten Truhe neu.</span></p>
+   <div class="row"><button class="btn" onclick="route('game','${id}')">▶ Los geht’s!</button>${boss?'':`<button class="btn wood" onclick="openLexOverlay()">📖 Erst nachlesen</button>`}</div>
+  </div>`;
+}
+
+// ============================================================
+//                       JUMP & RUN ENGINE
+// ============================================================
+const W=960,H=540,GROUND=430,TILE=1600;
+let G=null,KEYS={left:false,right:false,jump:false},rafId=0;
+let WICKY={};
+function makeWicky(){const o={};['idle','w1','w2','jump'].forEach(f=>{const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(nukiSide(f,S.eq));o[f]=img;});return o;}
+
+function stopGame(){if(G){G.running=false;cancelAnimationFrame(rafId);}G=null;}
+
+// ============================================================
+//          WELTEN: Landschaften der sieben Gebiete
+// ============================================================
+const THEMES={
+ forest:{sky:['#fbe8a8','#d6dc98','#7d9a62'],sun:[0.72,50,'rgba(255,236,170,1)'],ray:'255,226,140',rays:8,rayA:.34,fog:'rgba(222,226,170,.55)',water:null,amb:'dust',fg:'fern'},
+ farn:{sky:['#dcefc4','#a6cf9e','#5d8a5c'],sun:[0.3,30,'rgba(245,255,220,.8)'],ray:'240,255,215',rays:4,rayA:.16,fog:'rgba(196,228,186,.55)',water:'#4f8f86',amb:'dust',fg:'bigfern'},
+ lake:{sky:['#bcd9e8','#eaf3f2','#dfeceb'],sun:[0.62,60,'rgba(255,255,245,.9)'],ray:'255,255,240',rays:3,rayA:.12,fog:'rgba(240,246,247,.7)',water:'#5f9fb0',amb:'mist',fg:'reed'},
+ sun:{sky:['#ffc56a','#ffe3a6','#fff2d2'],sun:[0.8,70,'rgba(255,250,210,1)'],ray:'255,215,130',rays:5,rayA:.18,fog:'rgba(255,232,186,.45)',water:null,amb:'pollen',fg:'flowers'},
+ moor:{sky:['#4e416d','#9a7fa3','#d9b9ae'],sun:[0.25,40,'rgba(255,215,200,.75)'],ray:'255,205,225',rays:2,rayA:.09,fog:'rgba(196,186,214,.62)',water:'#3b5546',amb:'firefly',fg:'reed'},
+ canyon:{sky:['#f2b170','#f6d1a2','#f9e4c6'],sun:[0.55,45,'rgba(255,240,210,.9)'],ray:'255,220,170',rays:3,rayA:.14,fog:'rgba(236,196,156,.45)',water:null,amb:'dust',fg:'roots'},
+ cave:{sky:['#0c1018','#172030','#222838'],sun:[0.5,20,'rgba(120,220,255,.35)'],ray:'150,230,255',rays:3,rayA:.06,fog:'rgba(30,70,90,.45)',water:null,amb:'drip',fg:'stal'},
+ peak:{sky:['#566398','#a2acd4','#e8eaf5'],sun:[0.2,36,'rgba(255,255,255,.85)'],ray:'255,255,255',rays:2,rayA:.08,fog:'rgba(236,239,250,.65)',water:null,amb:'snow',fg:'rocks'}
+};
+const THEME_OF={L1:'forest',L2:'farn',L3:'lake',L4:'sun',L5:'moor',L6:'canyon',L7:'peak',MIX:'forest'};
+const GSTYLE={
+ forest:{top:'#5c9c44',top2:'#3d7430',soil:'#4a2f1c',soil2:'#38220f'},
+ farn:{top:'#4e9842',top2:'#2e6a2a',soil:'#47483a',soil2:'#34352a'},
+ lake:{top:'#6aa65a',top2:'#4a8644',soil:'#6e5c40',soil2:'#c8b388'},
+ sun:{top:'#acc24c',top2:'#87a43a',soil:'#a8743e',soil2:'#8a5a2e'},
+ moor:{top:'#6d7a3c',top2:'#4d5a2a',soil:'#2f2519',soil2:'#1f1910'},
+ canyon:{top:'#8f9b4a',top2:'#6b7a36',soil:'#a4542f',soil2:'#7e3c20'},
+ peak:{top:'#f5f7fc',top2:'#d4daea',soil:'#6e6f7d',soil2:'#55566a'},
+ cave:{top:'#5a6274',top2:'#3e4556',soil:'#262b38',soil2:'#1c1f28'}
+};
+
+function newCanvas(){const c=document.createElement('canvas');c.width=TILE;c.height=H;return [c,c.getContext('2d')];}
+function tileDraw(cmds){[-TILE,0,TILE].forEach(o=>cmds.forEach(f=>f(o)));}
+function fogOver(x,col,from){const g=x.createLinearGradient(0,H*(from||.35),0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,col);x.fillStyle=g;x.fillRect(0,0,TILE,H);}
+function blob(x,cx,cy,rx,ry,col){x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);x.fill();}
+
+// ---- Baumteile ----
+function redwood(x,tx,w,r,dark){
+  const c1=dark?'#7a3d24':'#a9b08a',c2=dark?'#3e1c0e':'#929c7a';
+  const g=x.createLinearGradient(tx,0,tx+w,0);g.addColorStop(0,c2);g.addColorStop(.35,c1);g.addColorStop(.7,dark?'#6a3220':c1);g.addColorStop(1,c2);
+  x.fillStyle=g;x.beginPath();x.moveTo(tx+w*.08,-10);x.lineTo(tx+w*.92,-10);x.lineTo(tx+w,H-130);x.quadraticCurveTo(tx+w+12,H-40,tx+w+52,H);x.lineTo(tx-52,H);x.quadraticCurveTo(tx-12,H-40,tx,H-130);x.closePath();x.fill();
+  if(!dark)return;
+  for(let i=0;i<w/5;i++){const lx=tx+4+r()*(w-8);x.strokeStyle=r()<.5?'rgba(255,190,150,.13)':'rgba(0,0,0,.18)';x.lineWidth=1+r()*2.5;x.beginPath();x.moveTo(lx,-10);for(let y=0;y<H;y+=40)x.lineTo(lx+Math.sin(y*.03+i)*2.5,y);x.stroke();}
+  for(let i=0;i<7;i++){const my=60+r()*(H-160);blob(x,tx+6+r()*w*.3,my,8+r()*14,20+r()*40,'rgba(96,140,60,.55)');}
+  blob(x,tx-20,H-12,60,16,'rgba(70,110,45,.6)');blob(x,tx+w+20,H-10,50,14,'rgba(70,110,45,.6)');
+  x.strokeStyle='#4a2414';x.lineWidth=7;for(let i=0;i<2;i++){const by=80+r()*200,dir=r()<.5?-1:1,bx=dir<0?tx+6:tx+w-6;x.beginPath();x.moveTo(bx,by);x.quadraticCurveTo(bx+dir*30,by-10,bx+dir*60,by-30);x.stroke();blob(x,bx+dir*70,by-36,30,16,'rgba(46,78,34,.85)');}
+}
+function canopy(x,r,col,y0,n){for(let i=0;i<n;i++){const cx=r()*TILE,cy=y0+r()*50;for(let k=0;k<4;k++)blob(x,cx+(r()-.5)*120,cy+(r()-.5)*30,60+r()*50,30+r()*22,col);}}
+function hut(x,cx,y,r){
+  x.fillStyle='#5a3a22';x.fillRect(cx-85,y,170,10);
+  x.strokeStyle='#5a3a22';x.lineWidth=3;x.beginPath();x.moveTo(cx-85,y-18);x.lineTo(cx+85,y-18);x.stroke();
+  for(let i=-85;i<=85;i+=17){x.beginPath();x.moveTo(cx+i,y);x.lineTo(cx+i,y-18);x.stroke();}
+  x.strokeStyle='#3a2414';x.lineWidth=4;x.beginPath();x.moveTo(cx-70,y+10);x.lineTo(cx-20,y+60);x.moveTo(cx+70,y+10);x.lineTo(cx+20,y+60);x.stroke();
+  const hx=cx-30+(r()*24-12);
+  x.fillStyle='#8a6038';x.beginPath();x.ellipse(hx,y-28,30,28,0,Math.PI,0);x.lineTo(hx+30,y);x.lineTo(hx-30,y);x.fill();
+  x.fillStyle='#b8925a';x.beginPath();x.moveTo(hx-42,y-32);x.lineTo(hx,y-88);x.lineTo(hx+42,y-32);x.closePath();x.fill();
+  x.strokeStyle='rgba(90,60,20,.45)';x.lineWidth=1.5;for(let i=-34;i<=34;i+=8){x.beginPath();x.moveTo(hx,y-86);x.lineTo(hx+i,y-34);x.stroke();}
+  x.fillStyle='rgba(236,214,160,.92)';x.beginPath();x.moveTo(hx+20,y-50);x.quadraticCurveTo(hx+60,y-40,hx+80,y-18);x.lineTo(hx+30,y-18);x.closePath();x.fill();
+  const lg=x.createRadialGradient(hx,y-18,2,hx,y-18,28);lg.addColorStop(0,'rgba(255,214,120,.95)');lg.addColorStop(1,'rgba(255,214,120,0)');x.fillStyle=lg;x.fillRect(hx-30,y-48,60,58);
+  x.fillStyle='#ffd27a';x.beginPath();x.ellipse(hx,y-18,7,9,0,0,7);x.fill();
+}
+function rope(x,x1,x2,y){
+  if(x2<=x1)return;const sag=30;x.strokeStyle='#4a3020';x.lineWidth=2;
+  for(const off of[0,-22]){x.beginPath();x.moveTo(x1,y+off);x.quadraticCurveTo((x1+x2)/2,y+sag+off,x2,y+off);x.stroke();}
+  for(let t=.04;t<.97;t+=.04){const px=x1+(x2-x1)*t,py=y+sag*2*t*(1-t)*2*.5*2;x.fillStyle='#7a5232';x.fillRect(px-5,py,10,5);}
+  x.fillStyle='rgba(236,214,160,.85)';const m=(x1+x2)/2;x.beginPath();x.moveTo(m-60,y-22+20);x.quadraticCurveTo(m,y+10,m+60,y-22+20);x.lineTo(m+60,y-14);x.quadraticCurveTo(m,y+2,m-60,y-14);x.fill();
+}
+function frond(x,bx,by,ang,len,col,leaf){
+  x.save();x.translate(bx,by);x.rotate(ang);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=Math.max(1.5,len/45);
+  x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*.5,-len*.25,len,0);x.stroke();
+  for(let t=.12;t<.98;t+=.075){const px=len*t,py=-len*.25*4*t*(1-t)*.5*2*.5,l=(leaf||len*.16)*(1-t*.75);
+    x.beginPath();x.ellipse(px,py-l*.45,l*.22,l*.6,-.5,0,7);x.fill();x.beginPath();x.ellipse(px,py+l*.45,l*.22,l*.6,.5,0,7);x.fill();}
+  x.restore();
+}
+function fernClump(x,cx,by,s,col){for(let k=0;k<7;k++){const a=-Math.PI+.25+k*(Math.PI-.5)/6;frond(x,cx,by,a,(70+((k*37)%30))*s,col);}}
+function treeFern(x,tx,h,r){
+  const bend=(r()-.5)*60;x.strokeStyle='#4a3a24';x.lineWidth=11;x.beginPath();x.moveTo(tx,H);x.quadraticCurveTo(tx+bend*.3,H-h*.5,tx+bend,H-h);x.stroke();
+  x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=2;for(let y=H-10;y>H-h;y-=14){x.beginPath();x.moveTo(tx-5+bend*(H-y)/h,y);x.lineTo(tx+5+bend*(H-y)/h,y-4);x.stroke();}
+  for(let k=0;k<10;k++){const a=-Math.PI+k*Math.PI/9+(r()-.5)*.2;frond(x,tx+bend,H-h,a+(a<-Math.PI/2?-.15:.15),110+r()*50,k%2?'#2f6a2e':'#3b7a36');}
+}
+function pine(x,cx,by,h,col,snow){
+  x.fillStyle='#4a3a2a';x.fillRect(cx-3,by-h*.2,6,h*.2);
+  for(let i=0;i<4;i++){const y=by-h*.15-i*h*.2,w=h*.32*(1-i*.18);x.fillStyle=col;x.beginPath();x.moveTo(cx-w,y);x.lineTo(cx,y-h*.32);x.lineTo(cx+w,y);x.closePath();x.fill();
+    if(snow){x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.moveTo(cx-w*.5,y-h*.16);x.lineTo(cx,y-h*.32);x.lineTo(cx+w*.5,y-h*.16);x.closePath();x.fill();}}
+}
+function oak(x,cx,by,h,r){x.fillStyle='#5a3a22';x.fillRect(cx-7,by-h*.5,14,h*.5);for(let k=0;k<6;k++)blob(x,cx+(r()-.5)*h*.6,by-h*.62+(r()-.5)*h*.25,h*.22+r()*h*.1,h*.18,k%2?'#6f9a3a':'#86b04a');}
+function deadTree(x,cx,by,h,col,r){
+  const br=(x0,y0,a,l,d)=>{if(d>4||l<8)return;const x1=x0+Math.cos(a)*l,y1=y0+Math.sin(a)*l;x.strokeStyle=col;x.lineWidth=Math.max(1.2,9-d*2);x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();
+    br(x1,y1,a-.4-r()*.4,l*.7,d+1);if(r()<.8)br(x1,y1,a+.35+r()*.4,l*.65,d+1);};
+  br(cx,by,-Math.PI/2+(r()-.5)*.3,h*.45,0);
+}
+function nest(x,cx,cy){blob(x,cx,cy,22,9,'#6a4a2a');x.strokeStyle='#4a3218';x.lineWidth=1.5;for(let i=-18;i<18;i+=5){x.beginPath();x.moveTo(cx+i,cy-6);x.lineTo(cx+i+8,cy+6);x.stroke();}
+  [['#bfe0ea',-8],['#f4ead2',0],['#bfe0ea',8]].forEach(([c,d])=>blob(x,cx+d,cy-8,5,6.5,c));}
+function cattails(x,cx,by,n,r){for(let i=0;i<n;i++){const px=cx+(r()-.5)*40,h=50+r()*50;x.strokeStyle='#5a6a34';x.lineWidth=2;x.beginPath();x.moveTo(px,by);x.quadraticCurveTo(px+4,by-h*.5,px+(r()-.5)*8,by-h);x.stroke();if(r()<.6){x.fillStyle='#6a3e22';x.beginPath();x.ellipse(px+(r()-.5)*4,by-h+8,3.5,10,0,0,7);x.fill();}}}
+function skeleton(x,cx,cy,s,kind){
+  x.save();x.translate(cx,cy);x.scale(s,s);x.strokeStyle='rgba(244,232,206,.85)';x.fillStyle='rgba(244,232,206,.85)';x.lineWidth=4;x.lineCap='round';
+  if(kind==='fish'){x.beginPath();x.moveTo(-60,0);x.lineTo(50,0);x.stroke();for(let i=-45;i<40;i+=11){x.beginPath();x.moveTo(i,0);x.quadraticCurveTo(i+4,-14,i-2,-24+Math.abs(i)*.15);x.moveTo(i,0);x.quadraticCurveTo(i+4,14,i-2,24-Math.abs(i)*.15);x.stroke();}
+    x.beginPath();x.moveTo(50,0);x.lineTo(78,-16);x.lineTo(84,8);x.closePath();x.fill();x.beginPath();x.moveTo(-60,0);x.lineTo(-80,-16);x.moveTo(-60,0);x.lineTo(-80,16);x.stroke();}
+  else{x.beginPath();x.moveTo(-70,-10);x.quadraticCurveTo(0,-26,60,-12);x.stroke();for(let i=-30;i<40;i+=10){x.beginPath();x.moveTo(i,-18);x.quadraticCurveTo(i+6,2,i,16);x.stroke();}
+    x.beginPath();x.moveTo(-50,-12);x.lineTo(-56,20);x.lineTo(-62,44);x.moveTo(-36,-14);x.lineTo(-30,20);x.lineTo(-36,44);x.moveTo(40,-14);x.lineTo(34,18);x.lineTo(40,44);x.moveTo(52,-12);x.lineTo(58,20);x.lineTo(52,44);x.stroke();
+    x.beginPath();x.moveTo(-70,-10);x.lineTo(-110,10);x.stroke();x.beginPath();x.ellipse(78,-18,22,12,-.2,0,7);x.fill();x.fillStyle='rgba(90,40,20,.8)';x.beginPath();x.arc(84,-21,3.5,0,7);x.fill();}
+  x.restore();
+}
+
+// ---- Hintergrund-Ebenen je Thema ----
+function buildLayers(th,seed){
+  const r=rng(seed);const [far,a]=newCanvas();const [mid,b]=newCanvas();const T=THEMES[th];const fc=[],mc=[];
+  if(th==='forest'){
+    fc.push(o=>{});const ftr=[];for(let i=0;i<13;i++)ftr.push([r()*TILE,34+r()*50]);
+    ftr.forEach(([tx,w])=>fc.push(o=>redwood(a,tx+o,w,r,false)));
+    const ts=[];for(let i=0;i<5;i++)ts.push({tx:i*TILE/5+r()*120,w:110+r()*60});
+    ts.forEach(t=>mc.push(o=>redwood(b,t.tx+o,t.w,rng(Math.floor(t.tx)),true)));
+    ts.forEach((t,i)=>{const n=ts[(i+1)%5];const nx=n.tx+(i===4?TILE:0);if(r()<.7){const y=150+r()*80;mc.push(o=>rope(b,t.tx+t.w+o,nx+o,y));}});
+    ts.forEach(t=>{if(r()<.75){const y=120+r()*120,rr=rng(Math.floor(t.tx*3));mc.push(o=>hut(b,t.tx+t.w/2+o,y,rr));}});
+    mc.push(o=>{if(o!==0)return;const rr=rng(seed+9);for(let i=0;i<22;i++)fernClump(b,rr()*TILE,H,.6+rr()*.5,i%2?'#2f5a26':'#3a6a2e');});
+  }
+  if(th==='farn'){
+    const cl=[];for(let k=0;k<4;k++)cl.push({x:k*400+r()*120,w:240+r()*140,wf:r()<.6});
+    cl.forEach(c=>fc.push(o=>{const x0=c.x+o;a.fillStyle='#7f9180';a.beginPath();a.moveTo(x0,-10);for(let y=0;y<=H;y+=40)a.lineTo(x0+((y*7+c.x)%37)-18,y);a.lineTo(x0+c.w+((c.x*3)%30),H);for(let y=H;y>=0;y-=40)a.lineTo(x0+c.w+((y*11+c.x)%41)-20,y);a.closePath();a.fill();
+      a.strokeStyle='rgba(50,70,55,.35)';a.lineWidth=3;for(let i=1;i<5;i++){a.beginPath();a.moveTo(x0+c.w*i/5,0);a.lineTo(x0+c.w*i/5+((i*13)%20)-10,H);a.stroke();}
+      for(let i=0;i<9;i++)blob(a,x0+((i*53+c.x)%c.w),40+((i*97)%400),26,10,'rgba(80,130,70,.6)');
+      if(c.wf){const wx=x0+c.w*.5;const g=a.createLinearGradient(wx-14,0,wx+14,0);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(.5,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,.2)');a.fillStyle=g;a.fillRect(wx-14,60,28,H-60);blob(a,wx,H-20,60,22,'rgba(255,255,255,.55)');}}));
+    for(let i=0;i<7;i++){const tx=i*TILE/7+r()*120,h=230+r()*130,rr=rng(Math.floor(tx));mc.push(o=>treeFern(b,tx+o,h,rr));}
+    mc.push(o=>{if(o!==0)return;const rr=rng(seed+5);for(let i=0;i<30;i++)fernClump(b,rr()*TILE,H,.7+rr()*.7,i%3?'#2e6a2c':'#438a3a');for(let i=0;i<8;i++)blob(b,rr()*TILE,H-10,40+rr()*30,24,'#5f6e58');});
+  }
+  if(th==='lake'){
+    fc.push(o=>{a.fillStyle='#9fadb8';a.beginPath();a.moveTo(o,300);for(let x=0;x<=TILE;x+=80)a.lineTo(o+x,190+Math.sin(x*.004+1)*50+Math.sin(x*.013)*25);a.lineTo(o+TILE,300);a.closePath();a.fill();
+      for(let x=0;x<TILE;x+=14)pine(a,o+x,312,24+((x*7)%20),'#6a7e84',false);
+      const g=a.createLinearGradient(0,310,0,H);g.addColorStop(0,'#c6dde2');g.addColorStop(1,'#8fbac4');a.fillStyle=g;a.fillRect(o,310,TILE,H-310);
+      a.strokeStyle='rgba(255,255,255,.35)';a.lineWidth=1.5;for(let y=320;y<H;y+=12){for(let x=(y*13)%90;x<TILE;x+=140){a.beginPath();a.moveTo(o+x,y);a.lineTo(o+x+40+(y%30),y);a.stroke();}}});
+    const isl=[];for(let i=0;i<4;i++)isl.push({x:i*400+r()*160,w:150+r()*130,n:2+Math.floor(r()*3)});
+    isl.forEach(s=>mc.push(o=>{const cx=s.x+o;blob(b,cx,372,s.w/2,12,'#56694a');for(let k=0;k<s.n;k++){const px=cx-s.w/3+k*(s.w/(s.n+.5)),h=70+((k*31+s.x)%60);pine(b,px,370,h,'#3d5a46',false);b.save();b.globalAlpha=.18;b.translate(0,744);b.scale(1,-1);pine(b,px,370,h,'#3d5a46',false);b.restore();}cattails(b,cx+s.w/2-10,372,6,rng(Math.floor(s.x)));}));
+  }
+  if(th==='sun'){
+    fc.push(o=>{[['#e2cc82',300,.003,60],['#cdb86c',350,.005,40],['#b7a85a',400,.004,30]].forEach(([c,y,f,amp])=>{a.fillStyle=c;a.beginPath();a.moveTo(o,H);for(let x=0;x<=TILE;x+=40)a.lineTo(o+x,y+Math.sin(x*f*Math.PI*2/ (TILE*f)*3+y)*amp);a.lineTo(o+TILE,H);a.closePath();a.fill();});
+      for(let i=0;i<40;i++){const x=(i*173)%TILE,y=330+((i*61)%60);blob(a,o+x,y,6,5,'#8a9a4a');}});
+    for(let i=0;i<6;i++){const tx=i*TILE/6+r()*150,h=150+r()*120,k=r(),rr=rng(Math.floor(tx));mc.push(o=>{if(k<.5)oak(b,tx+o,H-20,h,rr);else pine(b,tx+o,H-20,h*1.2,'#4e7a3a',false);});}
+    for(let i=0;i<5;i++){const tx=r()*TILE,w=60+r()*80;mc.push(o=>{blob(b,tx+o,H-14,w,w*.45,'#b9a27a');blob(b,tx+o-w*.2,H-24,w*.5,w*.25,'#d2bd94');});}
+    mc.push(o=>{if(o!==0)return;const rr=rng(seed+3);for(let i=0;i<160;i++){const c=['#ff8fb1','#ffd23f','#ffffff','#b48aff','#ff9a3d'][i%5];blob(b,rr()*TILE,H-4-rr()*36,3,3,c);}});
+  }
+  if(th==='moor'){
+    fc.push(o=>{const g=a.createLinearGradient(0,320,0,H);g.addColorStop(0,'#b7a2b6');g.addColorStop(1,'#8a7c92');a.fillStyle=g;a.fillRect(o,320,TILE,H-320);
+      a.strokeStyle='rgba(255,230,240,.3)';a.lineWidth=1.5;for(let y=330;y<H;y+=14){for(let x=(y*7)%120;x<TILE;x+=170){a.beginPath();a.moveTo(o+x,y);a.lineTo(o+x+50,y);a.stroke();}}
+      const rr=rng(seed+1);for(let i=0;i<12;i++)deadTree(a,o+rr()*TILE,322,80+rr()*80,'#6e5f82',rr);});
+    for(let i=0;i<5;i++){const tx=i*TILE/5+r()*120,h=260+r()*120,rr=rng(Math.floor(tx)),hasNest=r()<.7;mc.push(o=>{deadTree(b,tx+o,H,h,'#3a2e30',rng(Math.floor(tx)));if(hasNest)nest(b,tx+o+(tx%2?-26:24),H-h*.62);});}
+    mc.push(o=>{if(o!==0)return;const rr=rng(seed+4);for(let i=0;i<9;i++)blob(b,rr()*TILE,H-12,60+rr()*50,12,'rgba(40,60,52,.85)');for(let i=0;i<18;i++)cattails(b,rr()*TILE,H,7,rr);});
+  }
+  if(th==='canyon'){
+    fc.push(o=>{const cols=['#e3a06a','#cf8752','#e8b47e','#c0703f','#d99662','#b8653a'];let y=70;let i=0;while(y<H){const hh=40+((i*37)%40);a.fillStyle=cols[i%cols.length];a.beginPath();a.moveTo(o,y);for(let x=0;x<=TILE;x+=50)a.lineTo(o+x,y+Math.sin(x*.01+i)*8);a.lineTo(o+TILE,H);a.lineTo(o,H);a.closePath();a.fill();y+=hh;i++;}
+      a.fillStyle=THEMES.canyon.sky[1];a.beginPath();a.moveTo(o,-10);for(let x=0;x<=TILE;x+=60)a.lineTo(o+x,70+Math.sin(x*.02)*30+((x*13)%40));a.lineTo(o+TILE,-10);a.closePath();a.fill();});
+    const ws=[];for(let i=0;i<3;i++)ws.push({x:i*TILE/3+r()*150,w:300+r()*140,f:r()<.5?'fish':'quad'});
+    ws.forEach(wl=>mc.push(o=>{const x0=wl.x+o;b.fillStyle='#8c4a2a';b.beginPath();b.moveTo(x0,H);for(let k=0;k<=8;k++)b.lineTo(x0+wl.w*k/8,210+((k*37+wl.x)%60));b.lineTo(x0+wl.w,H);b.closePath();b.fill();
+      b.strokeStyle='rgba(60,25,10,.25)';b.lineWidth=3;for(let y=280;y<H;y+=36){b.beginPath();b.moveTo(x0,y);b.lineTo(x0+wl.w,y+((y*3)%14)-7);b.stroke();}
+      skeleton(b,x0+wl.w*.5,H-150,.9,wl.f);}));
+    for(let i=0;i<4;i++){const rx=i*TILE/4+r()*200,span=220+r()*160;mc.push(o=>{const x0=rx+o;for(const [lw,c] of [[30,'#4a2a14'],[20,'#5e3618'],[8,'#7a4a26']]){b.strokeStyle=c;b.lineWidth=lw;b.beginPath();b.moveTo(x0-span/2,-20);b.bezierCurveTo(x0-span/3,180,x0+span/3,180,x0+span/2,-20);b.stroke();}
+      b.strokeStyle='#5e3618';b.lineWidth=2;for(let k=0;k<8;k++){const px=x0-span/3+k*span/12;b.beginPath();b.moveTo(px,120+Math.sin(k)*14);b.quadraticCurveTo(px+6,170,px-4,200+k*6);b.stroke();}});}
+    mc.push(o=>{if(o!==0)return;const rr=rng(seed+8);for(let i=0;i<10;i++){const cx=rr()*TILE;const g=b.createRadialGradient(cx,H-20,2,cx,H-20,44);g.addColorStop(0,'rgba(120,240,255,.6)');g.addColorStop(1,'rgba(120,240,255,0)');b.fillStyle=g;b.fillRect(cx-46,H-66,92,66);for(let k=0;k<3;k++){const mx=cx-14+k*14,mh=12+k*6;b.fillStyle='#e8dcc4';b.fillRect(mx-2,H-mh,4,mh);b.fillStyle='#5fe3f0';b.beginPath();b.ellipse(mx,H-mh,9,5,0,Math.PI,0);b.fill();}}});
+  }
+  if(th==='peak'){
+    fc.push(o=>{a.fillStyle='#8790b8';a.beginPath();a.moveTo(o,H);let pts=[];for(let x=0;x<=TILE;x+=100){const y=150+((x*37)%130);pts.push([x,y]);a.lineTo(o+x,y);}a.lineTo(o+TILE,H);a.closePath();a.fill();
+      a.fillStyle='rgba(255,255,255,.92)';pts.forEach(([x,y],i)=>{if(i===0)return;const[px,py]=pts[i-1];if(y<py){a.beginPath();a.moveTo(o+x,y);a.lineTo(o+x-26,y+34);a.lineTo(o+x+26,y+34);a.closePath();a.fill();}});
+      for(let i=0;i<30;i++)blob(a,o+((i*131)%TILE),390+((i*53)%80),90,26,'rgba(255,255,255,.85)');});
+    for(let i=0;i<6;i++){const tx=i*TILE/6+r()*140,h=130+r()*120,k=r();mc.push(o=>{if(k<.55){b.fillStyle='#5d6070';b.beginPath();b.moveTo(tx+o-60,H);b.lineTo(tx+o-20,H-h);b.lineTo(tx+o+10,H-h+20);b.lineTo(tx+o+60,H);b.closePath();b.fill();b.fillStyle='#fff';b.beginPath();b.moveTo(tx+o-28,H-h+24);b.lineTo(tx+o-20,H-h);b.lineTo(tx+o+10,H-h+20);b.lineTo(tx+o-4,H-h+30);b.closePath();b.fill();}else pine(b,tx+o,H,h,'#3e5a52',true);});}
+  }
+  if(th==='cave'){
+    fc.push(o=>{const g=a.createLinearGradient(0,0,0,H);g.addColorStop(0,'#141a26');g.addColorStop(1,'#232a3a');a.fillStyle=g;a.fillRect(o,0,TILE,H);
+      for(let i=0;i<9;i++){const px=o+i*180+((i*71)%90);a.fillStyle='#1b2130';a.beginPath();a.moveTo(px-50,H);a.lineTo(px-14,0);a.lineTo(px+20,0);a.lineTo(px+60,H);a.closePath();a.fill();}
+      for(let i=0;i<14;i++){const cx=o+((i*137)%TILE),cy=120+((i*89)%280);const g2=a.createRadialGradient(cx,cy,2,cx,cy,50);g2.addColorStop(0,i%3?'rgba(95,227,240,.45)':'rgba(200,140,255,.4)');g2.addColorStop(1,'rgba(95,227,240,0)');a.fillStyle=g2;a.fillRect(cx-50,cy-50,100,100);
+        a.fillStyle=i%3?'#5fe3f0':'#c08cff';for(let k=0;k<3;k++){a.beginPath();a.moveTo(cx-8+k*8,cy+10);a.lineTo(cx-4+k*8,cy-12-k*4);a.lineTo(cx+k*8,cy+10);a.closePath();a.fill();}}});
+    for(let i=0;i<10;i++){const tx=i*TILE/10+r()*80,h=60+r()*110,w=18+r()*24;mc.push(o=>{b.fillStyle='#2c3344';b.beginPath();b.moveTo(tx+o-w,-5);b.lineTo(tx+o,h);b.lineTo(tx+o+w,-5);b.closePath();b.fill();b.fillStyle='rgba(255,255,255,.06)';b.beginPath();b.moveTo(tx+o-w*.4,-5);b.lineTo(tx+o,h*.8);b.lineTo(tx+o-w*.1,-5);b.fill();});}
+    for(let i=0;i<7;i++){const tx=i*TILE/7+r()*120,h=50+r()*90,w=20+r()*20;mc.push(o=>{b.fillStyle='#30384a';b.beginPath();b.moveTo(tx+o-w,H);b.lineTo(tx+o,H-h);b.lineTo(tx+o+w,H);b.closePath();b.fill();});}
+  }
+  tileDraw(fc);tileDraw(mc);
+  fogOver(a,T.fog,.25);fogOver(b,T.fog,.55);
+  return {far,mid};
+}
+
+// ---- Bodenstücke und Plattformen (je Thema) ----
+function drawPlat(x,p){
+  if(drawPlat2(x,p))return;
+  const th=G.theme,S2=GSTYLE[th];
+  if(p.t==='ground'){
+    x.fillStyle=S2.soil;x.fillRect(p.x,p.y+8,p.w,p.h);
+    if(th==='lake'){x.fillStyle=S2.soil2;x.fillRect(p.x,p.y+22,p.w,14);}
+    if(th==='canyon'){x.strokeStyle='rgba(60,20,8,.25)';x.lineWidth=3;for(let y=p.y+30;y<p.y+p.h;y+=22){x.beginPath();x.moveTo(p.x,y);x.lineTo(p.x+p.w,y+4);x.stroke();}
+      for(let i=p.x+80;i<p.x+p.w-60;i+=210){x.strokeStyle='rgba(244,232,206,.8)';x.lineWidth=3;x.beginPath();x.moveTo(i,p.y+60);x.lineTo(i+26,p.y+56);x.moveTo(i+4,p.y+54);x.lineTo(i+4,p.y+66);x.moveTo(i+22,p.y+50);x.lineTo(i+22,p.y+62);x.stroke();}}
+    if(th==='peak'){x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=2;for(let i=p.x+40;i<p.x+p.w;i+=90){x.beginPath();x.moveTo(i,p.y+12);x.lineTo(i+12,p.y+40);x.lineTo(i+4,p.y+70);x.stroke();}}
+    if(th==='forest'||th==='farn'||th==='moor'){x.strokeStyle='rgba(120,80,50,.6)';x.lineWidth=3;for(let i=p.x+30;i<p.x+p.w-30;i+=120){x.beginPath();x.moveTo(i,p.y+12);x.quadraticCurveTo(i+20,p.y+50,i+5,p.y+80);x.stroke();}}
+    x.fillStyle=S2.soil2;for(let i=p.x+20;i<p.x+p.w-10;i+=46){const hh=(i*13)%37;x.beginPath();x.ellipse(i,p.y+48+hh,6,4,0,0,7);x.fill();}
+    x.fillStyle=S2.top;x.beginPath();x.moveTo(p.x,p.y+14);for(let i=p.x;i<=p.x+p.w;i+=12)x.lineTo(i,p.y+12+Math.sin(i*.21)*3+(th==='peak'?Math.sin(i*.07)*4:0));x.lineTo(p.x+p.w,p.y-2);x.lineTo(p.x,p.y-2);x.closePath();x.fill();
+    x.fillStyle='rgba(255,255,255,.18)';x.fillRect(p.x,p.y-2,p.w,3);
+    if(th!=='peak'){x.strokeStyle=S2.top2;x.lineWidth=2;for(let i=p.x+8;i<p.x+p.w-6;i+=16){const s=(i*7)%9;x.beginPath();x.moveTo(i,p.y);x.lineTo(i-3,p.y-6-s*.6);x.moveTo(i+2,p.y);x.lineTo(i+5,p.y-5-s*.5);x.stroke();}}
+    else{x.fillStyle='#fff';for(let i=p.x+30;i<p.x+p.w-10;i+=70){x.beginPath();x.ellipse(i,p.y+14,8,5,0,0,7);x.fill();}}
+    if(th==='forest'){x.fillStyle='#d98a3a';for(let i=p.x+15;i<p.x+p.w;i+=37){if((i*17)%5<2){x.beginPath();x.ellipse(i,p.y+2,3,1.6,(i%3)-1,0,7);x.fill();}}}
+  } else if(p.t==='log'){
+    if(th==='lake'||th==='moor'){
+      x.fillStyle='#6b4e34';x.fillRect(p.x+16,p.y+10,8,H);x.fillRect(p.x+p.w-24,p.y+10,8,H);x.fillRect(p.x+p.w/2-4,p.y+10,8,H);
+      for(let i=p.x;i<p.x+p.w;i+=21){x.fillStyle=(i/21|0)%2?'#9a6f45':'#8a6038';rr(x,i,p.y,19,13,3);x.fill();}
+    } else if(th==='canyon'){
+      x.strokeStyle='#4a2a14';x.lineWidth=26;x.lineCap='round';x.beginPath();x.moveTo(p.x+10,p.y+13);x.quadraticCurveTo(p.x+p.w/2,p.y+4,p.x+p.w-10,p.y+13);x.stroke();
+      x.strokeStyle='#6e4220';x.lineWidth=10;x.beginPath();x.moveTo(p.x+14,p.y+8);x.quadraticCurveTo(p.x+p.w/2,p.y,p.x+p.w-14,p.y+8);x.stroke();x.lineCap='butt';
+      x.strokeStyle='#5e3618';x.lineWidth=2;for(let i=p.x+20;i<p.x+p.w;i+=26){x.beginPath();x.moveTo(i,p.y+20);x.quadraticCurveTo(i+5,p.y+40,i-3,p.y+58);x.stroke();}
+    } else if(th==='peak'||th==='sun'){
+      x.fillStyle=th==='peak'?'#6e6f7d':'#b89a6e';rr(x,p.x,p.y,p.w,22,8);x.fill();x.fillStyle='rgba(0,0,0,.18)';x.fillRect(p.x+6,p.y+14,p.w-12,6);
+      x.fillStyle=th==='peak'?'#5b5c6a':'#a2845a';x.beginPath();x.moveTo(p.x+p.w*.3,p.y+20);x.lineTo(p.x+p.w*.7,p.y+20);x.lineTo(p.x+p.w*.6,H);x.lineTo(p.x+p.w*.4,H);x.closePath();x.fill();
+      if(th==='peak'){x.fillStyle='#fff';rr(x,p.x+2,p.y-4,p.w-4,9,4);x.fill();}
+    } else {
+      x.strokeStyle='#4a2e1a';x.lineWidth=2;x.beginPath();x.moveTo(p.x+30,p.y-300);x.lineTo(p.x+30,p.y+4);x.moveTo(p.x+p.w-30,p.y-300);x.lineTo(p.x+p.w-30,p.y+4);x.stroke();
+      x.fillStyle='#7a4a2a';rr(x,p.x,p.y,p.w,p.h,13);x.fill();
+      x.strokeStyle='#5a3418';x.lineWidth=2;for(let i=p.x+20;i<p.x+p.w-14;i+=28){x.beginPath();x.moveTo(i,p.y+6);x.lineTo(i+14,p.y+6);x.stroke();x.beginPath();x.moveTo(i+8,p.y+17);x.lineTo(i+24,p.y+17);x.stroke();}
+      x.fillStyle='#c8945a';x.beginPath();x.ellipse(p.x+p.w-6,p.y+13,8,13,0,0,7);x.fill();
+      x.fillStyle='#5c9c44';x.beginPath();x.ellipse(p.x+p.w*.4,p.y+1,p.w*.28,5,0,Math.PI,0);x.fill();
+    }
+  } else if(p.t==='shroom'){
+    if(th==='lake'||th==='moor'){
+      if(th==='moor'){x.fillStyle='#4d5a2a';x.fillRect(p.x+p.w/2-8,p.y+8,16,40);}
+      if(th==='lake'){x.fillStyle='#4f9a5a';x.beginPath();x.ellipse(p.x+p.w/2,p.y+6,p.w/2+6,11,0,0,7);x.fill();x.fillStyle='#3f7a48';x.beginPath();x.moveTo(p.x+p.w/2,p.y+6);x.lineTo(p.x+p.w,p.y);x.lineTo(p.x+p.w,p.y+10);x.closePath();x.fill();x.fillStyle='#ff9ac0';x.beginPath();x.arc(p.x+p.w*.3,p.y,5,0,7);x.fill();}
+      else{x.fillStyle='#5a4a2e';x.beginPath();x.ellipse(p.x+p.w/2,p.y+8,p.w/2,14,0,0,7);x.fill();x.fillStyle='#6d7a3c';x.beginPath();x.ellipse(p.x+p.w/2,p.y+2,p.w/2-4,9,0,0,7);x.fill();cattails(x,p.x+p.w/2,p.y,3,rng(Math.floor(p.x)));}
+    } else if(th==='sun'||th==='peak'){
+      x.fillStyle=th==='peak'?'#6a6b7a':'#b0926a';x.beginPath();x.moveTo(p.x+8,p.y+8);x.lineTo(p.x+p.w-8,p.y+8);x.lineTo(p.x+p.w-22,H);x.lineTo(p.x+22,H);x.closePath();x.fill();
+      x.fillStyle=th==='peak'?'#f5f7fc':'#acc24c';rr(x,p.x,p.y-2,p.w,14,6);x.fill();
+    } else {
+      const glow=th==='canyon';
+      if(glow){const g=x.createRadialGradient(p.x+p.w/2,p.y,4,p.x+p.w/2,p.y,90);g.addColorStop(0,'rgba(110,235,255,.45)');g.addColorStop(1,'rgba(110,235,255,0)');x.fillStyle=g;x.fillRect(p.x-40,p.y-90,p.w+80,180);}
+      x.fillStyle='#e8dcc4';rr(x,p.x+p.w/2-14,p.y+8,28,H-p.y,10);x.fill();
+      x.fillStyle=glow?'#3fc9e0':'#a8622e';x.beginPath();x.moveTo(p.x-6,p.y+16);x.quadraticCurveTo(p.x+p.w/2,p.y-26,p.x+p.w+6,p.y+16);x.closePath();x.fill();
+      x.fillStyle=glow?'#bff6ff':'#f3d9a8';[[.25,2],[.55,-6],[.78,4]].forEach(([fx,dy])=>{x.beginPath();x.ellipse(p.x+p.w*fx,p.y+4+dy,7,4,0,0,7);x.fill();});
+    }
+  } else if(p.t==='bridge'){
+    if(th==='lake'||th==='moor'){
+      for(let i=p.x+10;i<p.x+p.w;i+=60){x.fillStyle='#5a4028';x.fillRect(i,p.y+8,8,H);}
+      for(let i=p.x;i<p.x+p.w;i+=20){x.fillStyle=(i/20|0)%2?'#a07448':'#8f6640';rr(x,i,p.y,18,12,2);x.fill();}
+      x.strokeStyle='#5a4028';x.lineWidth=3;x.beginPath();x.moveTo(p.x,p.y-26);x.lineTo(p.x+p.w,p.y-26);x.stroke();for(let i=p.x;i<=p.x+p.w;i+=60){x.beginPath();x.moveTo(i,p.y);x.lineTo(i,p.y-26);x.stroke();}
+    } else {
+      x.strokeStyle='#4a3020';x.lineWidth=3;x.beginPath();x.moveTo(p.x,p.y-34);x.quadraticCurveTo(p.x+p.w/2,p.y-14,p.x+p.w,p.y-34);x.stroke();
+      for(let i=p.x+6;i<p.x+p.w-6;i+=19){x.fillStyle=(i/19|0)%2?'#9a6a3e':'#8a5a33';rr(x,i,p.y,16,12,3);x.fill();x.strokeStyle='rgba(74,48,32,.7)';x.lineWidth=1.5;x.beginPath();x.moveTo(i+8,p.y);x.lineTo(i+8,p.y-24+Math.sin((i-p.x)/p.w*Math.PI)*-8);x.stroke();}
+      x.fillStyle='#5a3a22';x.fillRect(p.x-6,p.y-44,10,60);x.fillRect(p.x+p.w-4,p.y-44,10,60);
+    }
+  }
+}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+
+// ---- Deko am Boden ----
+function makeProps(L,r){
+  const props=[];
+  for(const p of L.plats){if(p.t!=='ground')continue;const th=L.CX&&p.x>=L.CX?'cave':L.theme;
+    for(let px=p.x+40;px<p.x+p.w-40;px+=90+r()*120){
+      if(L.chests.some(c=>Math.abs(c.x-px)<60)||Math.abs(L.gate.x-px)<140||Math.abs(px-150)<100)continue;
+      if(L.solids&&L.plats.some(b=>b.solid&&px>b.x-30&&px<b.x+b.w+30))continue;
+      if(L.exit&&Math.abs(px-L.exit.x)<90)continue;
+      const k=r();let t=null;
+      if(th==='forest')t=k<.45?'fern':k<.7?'shroom':k<.85?'stump':null;
+      if(th==='farn')t=k<.75?'fernL':k<.9?'rock':null;
+      if(th==='lake')t=k<.5?'reed':k<.7?'rock':null;
+      if(th==='sun')t=k<.5?'flowers':k<.75?'stone':k<.85?'bush':null;
+      if(th==='moor')t=k<.55?'cattail':k<.75?'tussock':k<.85?'egg':null;
+      if(th==='canyon')t=k<.35?'bone':k<.6?'glow':k<.8?'rock':null;
+      if(th==='peak')t=k<.45?'rock':k<.7?'snowpine':null;
+      if(th==='cave')t=k<.45?'crystal':k<.75?'stalag':null;
+      if(t)props.push({x:px,y:p.y,t,s:.8+r()*.5,seed:Math.floor(r()*99999)});
+    }}
+  return props;
+}
+function drawProp(x,o){
+  const px=o.x,py=o.y,s=o.s;
+  if(o.t==='fern'||o.t==='fernL'){x.save();x.translate(px,py);x.scale(s*(o.t==='fernL'?.85:.55),s*(o.t==='fernL'?.85:.55));fernClump(x,0,0,1,o.t==='fernL'?'#2f7a2e':'#3d7a30');x.restore();}
+  else if(o.t==='shroom'){for(let k=0;k<3;k++){const mx=px-10+k*10,mh=(8+k*5)*s;x.fillStyle='#efe2c8';x.fillRect(mx-2,py-mh,4,mh);x.fillStyle=k%2?'#c0583a':'#d98a3a';x.beginPath();x.ellipse(mx,py-mh,7*s,4.5*s,0,Math.PI,0);x.fill();}}
+  else if(o.t==='stump'){x.fillStyle='#6b4224';rr(x,px-16*s,py-22*s,32*s,22*s,4);x.fill();x.fillStyle='#c8945a';x.beginPath();x.ellipse(px,py-22*s,16*s,5*s,0,0,7);x.fill();x.fillStyle='#5c9c44';x.beginPath();x.ellipse(px-8*s,py-23*s,8*s,3,0,0,7);x.fill();}
+  else if(o.t==='rock'){x.fillStyle=G.theme==='peak'?'#6e6f7d':G.theme==='canyon'?'#9a5a3a':'#7a7f72';x.beginPath();x.ellipse(px,py-6*s,20*s,12*s,0,Math.PI,0);x.lineTo(px+20*s,py);x.lineTo(px-20*s,py);x.fill();if(G.theme==='peak'){x.fillStyle='#fff';x.beginPath();x.ellipse(px-2,py-15*s,12*s,4*s,0,0,7);x.fill();}else{x.fillStyle='rgba(95,150,70,.7)';x.beginPath();x.ellipse(px-6,py-14*s,9*s,3.5*s,0,0,7);x.fill();}}
+  else if(o.t==='reed'||o.t==='cattail'){cattails(x,px,py,o.t==='reed'?5:7,rng(o.seed));}
+  else if(o.t==='flowers'){const cols=['#ff8fb1','#ffd23f','#fff','#b48aff','#ff9a3d'];for(let k=0;k<5;k++){const fx=px-14+k*7,fh=(10+(k*7)%9)*s;x.strokeStyle='#5f8a36';x.lineWidth=1.5;x.beginPath();x.moveTo(fx,py);x.lineTo(fx,py-fh);x.stroke();x.fillStyle=cols[(k+o.seed)%5];x.beginPath();x.arc(fx,py-fh,3.6,0,7);x.fill();}}
+  else if(o.t==='stone'){x.fillStyle='#c2ab84';x.beginPath();x.ellipse(px,py-5*s,12*s,7*s,0,Math.PI,0);x.fill();}
+  else if(o.t==='bush'){blob(x,px,py-12*s,24*s,14*s,'#7a9a3a');blob(x,px-10,py-18*s,14*s,10*s,'#8fb04a');}
+  else if(o.t==='tussock'){blob(x,px,py-6,22*s,9*s,'#4d5a2a');x.strokeStyle='#7a8a44';x.lineWidth=1.5;for(let k=-14;k<15;k+=4){x.beginPath();x.moveTo(px+k,py-8);x.lineTo(px+k*1.4,py-22*s);x.stroke();}}
+  else if(o.t==='egg'){nest(x,px,py-4);}
+  else if(o.t==='bone'){x.strokeStyle='#f1e6cc';x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(px-12*s,py-4);x.lineTo(px+12*s,py-8);x.stroke();x.fillStyle='#f1e6cc';[[-12,-4],[12,-8]].forEach(([dx,dy])=>{x.beginPath();x.arc(px+dx*s-2,py+dy-2,3,0,7);x.arc(px+dx*s+2,py+dy+2,3,0,7);x.fill();});x.lineCap='butt';}
+  else if(o.t==='glow'){const g=x.createRadialGradient(px,py-10,2,px,py-10,30);g.addColorStop(0,'rgba(120,240,255,.55)');g.addColorStop(1,'rgba(120,240,255,0)');x.fillStyle=g;x.fillRect(px-32,py-42,64,44);for(let k=0;k<3;k++){const mx=px-9+k*9,mh=8+k*5;x.fillStyle='#e8dcc4';x.fillRect(mx-1.5,py-mh,3,mh);x.fillStyle='#5fe3f0';x.beginPath();x.ellipse(mx,py-mh,6,3.5,0,Math.PI,0);x.fill();}}
+  else if(o.t==='snowpine'){pine(x,px,py,60*s,'#3e5a52',true);}
+  else if(o.t==='crystal'){const c=o.seed%3?'#5fe3f0':'#c08cff';const g=x.createRadialGradient(px,py-12,2,px,py-12,34);g.addColorStop(0,o.seed%3?'rgba(95,227,240,.5)':'rgba(192,140,255,.5)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-36,py-48,72,50);x.fillStyle=c;[[-9,18],[0,30],[9,20]].forEach(([dx,hh])=>{x.beginPath();x.moveTo(px+dx-5,py);x.lineTo(px+dx,py-hh*s);x.lineTo(px+dx+5,py);x.closePath();x.fill();});}
+  else if(o.t==='stalag'){x.fillStyle='#3c4352';x.beginPath();x.moveTo(px-14*s,py);x.lineTo(px,py-40*s);x.lineTo(px+14*s,py);x.closePath();x.fill();}
+}
+// ---- Vordergrund ----
+function drawFG(x,f,th){
+  const fx=f.x,s=f.s;
+  if(th==='fern'||th==='bigfern'){x.save();x.translate(fx,H+10);x.scale(s*(th==='bigfern'?1.15:.9),s*(th==='bigfern'?1.15:.9));fernClump(x,0,0,1.2,'rgba(18,52,22,.92)');x.restore();}
+  else if(th==='reed'){x.save();x.globalAlpha=.9;cattails(x,fx,H+4,9,rng(f.seed||1));x.restore();}
+  else if(th==='stal'){const k=(f.seed||1)%40;x.fillStyle='rgba(14,16,24,.95)';x.beginPath();x.moveTo(fx-46*s,-5);x.lineTo(fx-8*s,(80+k)*s);x.lineTo(fx+30*s,-5);x.closePath();x.fill();x.beginPath();x.moveTo(fx+50*s,H+5);x.lineTo(fx+70*s,H-(50+k)*s);x.lineTo(fx+92*s,H+5);x.closePath();x.fill();}
+  else if(th==='flowers'){x.fillStyle='rgba(70,100,30,.85)';for(let k=0;k<14;k++){x.beginPath();x.moveTo(fx-30+k*5,H);x.quadraticCurveTo(fx-28+k*5,H-40*s,fx-34+k*6,H-70*s+(k%3)*10);x.lineTo(fx-31+k*5,H);x.fill();}x.fillStyle='#ffd23f';x.beginPath();x.arc(fx,H-66*s,5,0,7);x.fill();}
+  else if(th==='roots'){x.strokeStyle='rgba(50,26,10,.9)';x.lineWidth=14*s;x.beginPath();x.moveTo(fx-60,-10);x.quadraticCurveTo(fx,70*s,fx+20,150*s);x.stroke();x.lineWidth=4;x.beginPath();x.moveTo(fx-10,60*s);x.quadraticCurveTo(fx+20,100*s,fx+10,190*s);x.stroke();}
+  else if(th==='rocks'){x.fillStyle='rgba(60,62,80,.92)';x.beginPath();x.moveTo(fx-70*s,H);x.lineTo(fx-30*s,H-60*s);x.lineTo(fx+10*s,H-40*s);x.lineTo(fx+60*s,H);x.closePath();x.fill();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.moveTo(fx-40*s,H-48*s);x.lineTo(fx-30*s,H-60*s);x.lineTo(fx-10*s,H-50*s);x.closePath();x.fill();}
+}
+
+// ---- Ambiente (Staub im Licht, Glühwürmchen, Nebel, Pollen, Schnee) ----
+function makeAmb(th){const a=[];const n=th==='mist'?7:th==='snow'?70:40;for(let i=0;i<n;i++)a.push({x:Math.random()*W,y:Math.random()*H,p:Math.random()*6.3,v:.2+Math.random()*.6,s:1+Math.random()*2});return a;}
+function drawAmb(x,t){
+  const T=THEMES[G.theme],k=T.amb;
+  G.amb.forEach(m=>{
+    if(k==='dust'){m.y-=m.v*.25;m.x+=Math.sin(t/90+m.p)*.3;if(m.y<-5){m.y=H;m.x=Math.random()*W;}x.fillStyle=`rgba(255,240,190,${.35+.35*Math.sin(t/40+m.p)})`;x.beginPath();x.arc(m.x,m.y,m.s*.9,0,7);x.fill();}
+    if(k==='pollen'){m.x+=m.v*.6;m.y+=Math.sin(t/60+m.p)*.4;if(m.x>W+5){m.x=-5;m.y=Math.random()*H;}x.fillStyle='rgba(255,250,210,.75)';x.beginPath();x.arc(m.x,m.y,m.s,0,7);x.fill();}
+    if(k==='firefly'){m.x+=Math.sin(t/70+m.p)*.6;m.y+=Math.cos(t/90+m.p)*.4;const al=Math.max(0,Math.sin(t/30+m.p));const g=x.createRadialGradient(m.x,m.y,0,m.x,m.y,9);g.addColorStop(0,`rgba(230,255,140,${al})`);g.addColorStop(1,'rgba(230,255,140,0)');x.fillStyle=g;x.fillRect(m.x-9,m.y-9,18,18);}
+    if(k==='drip')drawAmbCave(x,t,m);
+    if(k==='snow'){m.y+=m.v*1.4;m.x+=Math.sin(t/50+m.p)*.6-.4;if(m.y>H){m.y=-5;m.x=Math.random()*W;}x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(m.x,m.y,m.s,0,7);x.fill();}
+  });
+}
+function drawMist(x,t,front){
+  const T=THEMES[G.theme];if(!(G.theme==='lake'||G.theme==='moor'||G.theme==='peak'||G.theme==='farn'))return;
+  const n=front?3:4;
+  for(let i=0;i<n;i++){const y=(front?GROUND+10:300)+i*(front?18:28);const sp=front?.5:.25;const xo=((t*sp*(i%2?1:-1)+i*400)-G.cam*(front?1.1:.5))%(W+800);
+    const cx=(xo<0?xo+W+800:xo)-400;const g=x.createRadialGradient(cx,y,10,cx,y,380);g.addColorStop(0,`rgba(255,255,255,${front?.38:.3})`);g.addColorStop(1,'rgba(255,255,255,0)');
+    x.save();x.translate(cx,y);x.scale(1,.12);x.translate(-cx,-y);x.fillStyle=g;x.fillRect(cx-400,y-400,800,800);x.restore();}
+}
+
+// ---- Gesamtbild ----
+function render(){
+  const x=G.ctx,cam=G.cam,T=THEMES[G.theme],t=G.t;
+  const sg=x.createLinearGradient(0,0,0,H);sg.addColorStop(0,T.sky[0]);sg.addColorStop(.55,T.sky[1]);sg.addColorStop(1,T.sky[2]);x.fillStyle=sg;x.fillRect(0,0,W,H);
+  const[sx,sr,sc]=T.sun;const sun=x.createRadialGradient(W*sx,70,4,W*sx,70,sr*4);sun.addColorStop(0,sc);sun.addColorStop(.25,sc.replace(/[\d.]+\)$/,'.35)'));sun.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sun;x.fillRect(0,0,W,H);
+  if(G.theme==='sun'){x.fillStyle='#fff6d0';x.beginPath();x.arc(W*sx,70,sr*.7,0,7);x.fill();}
+  if(G.theme==='moor'){x.fillStyle='rgba(255,236,230,.9)';x.beginPath();x.arc(W*sx,80,22,0,7);x.fill();}
+  drawLayer(G.layers.far,cam*.18,0);
+  drawMist(x,t,false);
+  drawLayer(G.layers.mid,cam*.45,0);
+  // Lichtstrahlen
+  for(let i=0;i<T.rays;i++){const rx=((i*233+120)-cam*.3)%(W+400);const bx=rx<0?rx+W+400:rx;const w=50+(i*37)%70;const al=T.rayA*(.75+.25*Math.sin(t/80+i));
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${T.ray},${al})`);g.addColorStop(.7,`rgba(${T.ray},${al*.5})`);g.addColorStop(1,`rgba(${T.ray},0)`);
+    x.fillStyle=g;x.beginPath();x.moveTo(bx-200,0);x.lineTo(bx-200+w,0);x.lineTo(bx+40+w*1.8,H);x.lineTo(bx+40,H);x.closePath();x.fill();}
+  x.save();x.translate(-Math.round(cam),0);
+  if(!G.inCave)drawHole(x,t);
+  for(const pl of G.plats){if(pl.x+pl.w<cam-60||pl.x>cam+W+60)continue;drawPlat(x,pl);}
+  for(const o of G.props){if(o.x<cam-60||o.x>cam+W+60)continue;drawProp(x,o);}
+  for(const s of G.signs)drawSign(x,s);
+  if(G.inCave)drawCaveParts(x,t);else drawGate(x,G.gate,G.chests);
+  for(const c of G.coins){if(!c.taken&&c.x>cam-30&&c.x<cam+W+30)drawCoin(x,c.x,c.y+Math.sin(t/20+c.x)*3,t);}
+  for(const c of G.chests)drawChest(x,c,t);
+  drawPlayer(x);
+  G.parts.forEach(q=>{x.globalAlpha=Math.min(1,q.life/14);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill();});x.globalAlpha=1;
+  if(T.water){const wy=GROUND+36;const g=x.createLinearGradient(0,wy,0,H);g.addColorStop(0,T.water+'dd');g.addColorStop(1,T.water);x.fillStyle=g;x.fillRect(cam-10,wy,W+20,H-wy);
+    x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(let y=wy+6;y<H;y+=14){for(let k=-1;k<9;k++){const lx=cam+k*130+((t*.6+y*7)%130);x.beginPath();x.moveTo(lx,y);x.lineTo(lx+40,y);x.stroke();}}}
+  G.texts.forEach(q=>{x.globalAlpha=Math.min(1,q.life/25);x.font='700 22px Fredoka, sans-serif';x.textAlign='center';x.lineWidth=5;x.strokeStyle='rgba(40,25,10,.75)';x.strokeText(q.s,q.x,q.y);x.fillStyle=q.c;x.fillText(q.s,q.x,q.y);});x.globalAlpha=1;
+  x.restore();
+  drawMist(x,t,true);
+  for(const f of (G.inCave?G.caveFG:G.ferns)){const fx=f.x-cam*1.25;if(fx<-160||fx>W+160)continue;drawFG(x,{x:fx,s:f.s,seed:f.seed},T.fg);}
+  drawAmb(x,t);
+  const fg=x.createLinearGradient(0,H-90,0,H);fg.addColorStop(0,'rgba(255,255,255,0)');fg.addColorStop(1,T.fog);x.fillStyle=fg;x.fillRect(0,H-90,W,90);
+  const vg=x.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,12,0,.28)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+  if(G.fade>0){x.fillStyle=`rgba(0,0,0,${G.fade/50})`;x.fillRect(0,0,W,H);}
+}
+function drawLayer(c,off,dy){const o=-(off%TILE);G.ctx.drawImage(c,o,dy,TILE,H);G.ctx.drawImage(c,o+TILE,dy,TILE,H);}
+function drawSign(x,s){
+  x.fillStyle='#5a3a22';x.fillRect(s.x-4,GROUND-70,8,70);
+  x.fillStyle='#b07a42';rr(x,s.x-82,GROUND-120,164,56,8);x.fill();x.strokeStyle='#7a4e24';x.lineWidth=3;x.stroke();
+  x.fillStyle='#3a2414';x.font='600 16px Fredoka, sans-serif';x.textAlign='center';s.text.forEach((l,i)=>x.fillText(l,s.x,GROUND-97+i*21));
+}
+function drawCoin(x,cx,cy,t){const sx=Math.abs(Math.cos(t/14+cx*.01));x.save();x.translate(cx,cy);x.scale(Math.max(.15,sx),1);
+  x.fillStyle='#c98a00';x.beginPath();x.arc(0,0,11,0,7);x.fill();x.fillStyle='#ffd23f';x.beginPath();x.arc(0,0,9,0,7);x.fill();
+  x.fillStyle='#e8a800';x.beginPath();x.moveTo(0,-5);x.quadraticCurveTo(5,0,0,6);x.quadraticCurveTo(-5,0,0,-5);x.fill();x.restore();}
+function drawChest(x,c,t){
+  const cx=c.x,by=c.y;
+  if(c.state==='closed'){const a=.25+.12*Math.sin(t/18);const g=x.createRadialGradient(cx,by-20,4,cx,by-20,56);g.addColorStop(0,`rgba(255,220,120,${a+.2})`);g.addColorStop(1,'rgba(255,220,120,0)');x.fillStyle=g;x.fillRect(cx-60,by-80,120,90);}
+  x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(cx,by,30,5,0,0,7);x.fill();
+  x.fillStyle='#8a5a2b';rr(x,cx-26,by-26,52,26,4);x.fill();x.fillStyle='#e0b324';x.fillRect(cx-20,by-26,5,26);x.fillRect(cx+15,by-26,5,26);
+  if(c.state==='closed'){x.fillStyle='#9c6a36';x.beginPath();x.moveTo(cx-27,by-26);x.quadraticCurveTo(cx,by-48,cx+27,by-26);x.closePath();x.fill();x.fillStyle='#e0b324';x.fillRect(cx-4,by-30,8,10);
+    const bob=Math.sin(t/12)*4;x.fillStyle='#fff';x.beginPath();x.arc(cx,by-72+bob,15,0,7);x.fill();x.strokeStyle='#8a5a2b';x.lineWidth=3;x.stroke();x.fillStyle='#8a5a2b';x.font='700 20px Fredoka, sans-serif';x.textAlign='center';x.fillText('?',cx,by-65+bob);}
+  else{x.fillStyle='#6b4220';x.beginPath();x.moveTo(cx-27,by-26);x.lineTo(cx-22,by-54);x.lineTo(cx+22,by-54);x.lineTo(cx+27,by-26);x.closePath();x.fill();x.fillStyle='#3a2414';x.fillRect(cx-23,by-28,46,4);
+    const ok=c.state==='right';x.fillStyle=ok?'#2e9e4f':'#c9a26a';x.beginPath();x.arc(cx,by-72,13,0,7);x.fill();x.fillStyle='#fff';x.font='700 17px Fredoka, sans-serif';x.textAlign='center';x.fillText(ok?'✓':'•',cx,by-66);}
+}
+function drawGate(x,g,chests){
+  const done=chests.every(c=>c.state!=='closed'),n=chests.filter(c=>c.state!=='closed').length;const gx=g.x,top=GROUND-270;
+  const tg=x.createLinearGradient(gx-90,0,gx+90,0);tg.addColorStop(0,'#4a2414');tg.addColorStop(.5,'#7a3d24');tg.addColorStop(1,'#4a2414');
+  x.fillStyle=tg;x.beginPath();x.moveTo(gx-80,top-60);x.lineTo(gx+80,top-60);x.lineTo(gx+80,GROUND-60);x.quadraticCurveTo(gx+90,GROUND-10,gx+120,GROUND);x.lineTo(gx-120,GROUND);x.quadraticCurveTo(gx-90,GROUND-10,gx-80,GROUND-60);x.closePath();x.fill();
+  x.fillStyle='#5a3a22';x.fillRect(gx-110,top-40,220,12);x.fillStyle='#b8925a';x.beginPath();x.moveTo(gx-100,top-36);x.lineTo(gx,top-120);x.lineTo(gx+100,top-36);x.closePath();x.fill();
+  x.fillStyle=done?'#ffcf6a':'#2a1a0e';x.beginPath();x.moveTo(gx-34,GROUND);x.lineTo(gx-34,GROUND-70);x.arc(gx,GROUND-70,34,Math.PI,0);x.lineTo(gx+34,GROUND);x.closePath();x.fill();
+  if(done){const lg=x.createRadialGradient(gx,GROUND-50,5,gx,GROUND-50,90);lg.addColorStop(0,'rgba(255,214,120,.7)');lg.addColorStop(1,'rgba(255,214,120,0)');x.fillStyle=lg;x.fillRect(gx-100,GROUND-150,200,150);}
+  else{x.strokeStyle='#8a5a33';x.lineWidth=6;for(let i=-24;i<=24;i+=12){x.beginPath();x.moveTo(gx+i,GROUND);x.lineTo(gx+i,GROUND-96+Math.abs(i)*.5);x.stroke();}}
+  x.fillStyle='#fffaf0';rr(x,gx-60,top+10,120,40,10);x.fill();x.strokeStyle='#6b4423';x.lineWidth=3;x.stroke();
+  x.fillStyle='#2b1d12';x.font='700 18px Fredoka, sans-serif';x.textAlign='center';x.fillText(done?'🏁 ZIEL':`🧰 ${n}/${chests.length}`,gx,top+37);
+  x.fillStyle='#ffd27a';x.beginPath();x.arc(gx-56,GROUND-110,7,0,7);x.arc(gx+56,GROUND-110,7,0,7);x.fill();
+}
+function drawPlayer(x){
+  const p=G.p;const moving=p.on&&Math.abs(p.vx)>.4;
+  const fr=!p.on?'jump':moving?((Math.floor(p.anim/1.6)%2)?'w1':'w2'):'idle';
+  const img=WICKY[fr];if(!img||!img.complete)return;
+  const w=76,h=87;const bob=moving?Math.abs(Math.sin(p.anim*.6))*-3:Math.sin(G.t/30)*.8;
+  const sq=p.squash>0?1-p.squash*.015:1;
+  if(p.on){x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(p.x,p.y,22,5,0,0,7);x.fill();}
+  x.save();x.translate(p.x,p.y+bob);x.scale(p.face*(2-sq),sq);if(!p.on)x.rotate(p.vy*.006);
+  x.drawImage(img,-w/2,-h+3,w,h);x.restore();
+}
+
+// ============================================================
+//      LEVELBAU: jede Welt hat eigene Abschnitte und Münzmuster
+// ============================================================
+function mkBuilder(){
+  const L={plats:[],chests:[],coins:[],signs:[],ceil:[]};
+  L.ground=(x,w)=>{L.plats.push({t:'ground',x,y:GROUND,w,h:H-GROUND+60});};
+  L.plat=(t,x,y,w,h,extra)=>{const p=Object.assign({t,x,y,w,h:h||22},extra||{});L.plats.push(p);return p;};
+  L.block=(x,w,h)=>L.plat('block',x,GROUND-h,w,h,{solid:true});
+  L.chest=(x,y,q)=>{const c={x,y,q,state:'closed',pop:0};L.chests.push(c);return c;};
+  L.coin=(x,y)=>L.coins.push({x,y,taken:false});
+  L.arc=(x0,x1,y,n,hg=30)=>{for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);L.coin(x0+(x1-x0)*t,y-Math.sin(t*Math.PI)*hg);}};
+  L.line=(x0,x1,y0,y1,n)=>{for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);L.coin(x0+(x1-x0)*t,y0+(y1-y0)*t);}};
+  L.column=(x,yTop,n,gap=36)=>{for(let i=0;i<n;i++)L.coin(x,yTop+i*gap);};
+  L.wave=(x0,x1,y,n,amp=24)=>{for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);L.coin(x0+(x1-x0)*t,y+Math.sin(t*Math.PI*4)*amp);}};
+  L.ring=(cx,cy,rad,n)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2;L.coin(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad);}};
+  L.zig=(x0,x1,y,n,amp=26)=>{for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1);L.coin(x0+(x1-x0)*t,y+(i%2?amp:-amp)/2);}};
+  return L;
+}
+const G0=()=>GROUND;
+// Abschnitte je Welt. Jeder Abschnitt legt genau eine Truhe ab und gibt das neue x zurück.
+const SEGS={
+ forest:[
+  // Baumhaus-Treppe
+  (L,x,q)=>{const g=G0();L.ground(x,780);L.plat('log',x+170,g-100,190);L.plat('log',x+420,g-200,230);L.arc(x+190,x+340,g-150,4,30);L.chest(x+540,g-200,q);return x+780;},
+  // Hängebrücke hoch oben zwischen den Bäumen
+  (L,x,q)=>{const g=G0();L.ground(x,1000);L.plat('log',x+160,g-100,130);L.plat('log',x+330,g-195,110);L.plat('bridge',x+470,g-195,380,14);L.line(x+500,x+820,g-235,g-235,7);L.chest(x+790,g-195,q);return x+1000;},
+  // Baumstümpfe als Hindernisse
+  (L,x,q)=>{const g=G0();L.ground(x,820);L.block(x+200,70,50);L.block(x+380,80,85);L.block(x+560,70,50);L.arc(x+190,x+280,g-100,3,25);L.arc(x+370,x+470,g-140,3,25);L.arc(x+550,x+640,g-100,3,25);L.chest(x+740,g,q);return x+820;},
+  // Pilzstufen über eine Lücke
+  (L,x,q)=>{const g=G0();L.ground(x,170);L.plat('shroom',x+230,g-55,110,20);L.plat('shroom',x+400,g-100,110,20);L.ground(x+580,330);L.arc(x+240,x+500,g-160,5,25);L.chest(x+770,g,q);return x+910;}
+ ],
+ farn:[
+  // Trittsteine im Bach, Münzen wie Wassertropfen in Säulen
+  (L,x,q)=>{const g=G0();L.ground(x,240);for(let i=0;i<4;i++){const sx=x+300+i*130;L.plat('stone',sx,g+12-(i%2?10:0),70,20);L.column(sx+32,g-110+(i%2?-10:0),3);}L.ground(x+820,340);L.chest(x+1000,g,q);return x+1160;},
+  // Felsstufen an der Schluchtwand
+  (L,x,q)=>{const g=G0();L.ground(x,900);L.plat('ledge',x+200,g-90,140);L.plat('ledge',x+390,g-180,140);L.plat('ledge',x+580,g-270,170);L.column(x+270,g-200,2);L.column(x+460,g-290,2);L.chest(x+690,g-270,q);return x+900;},
+  // Umgestürzter Stamm als Brücke über den Bach
+  (L,x,q)=>{const g=G0();L.ground(x,220);L.plat('trunk',x+220,g-4,300,24);L.ground(x+520,380);L.wave(x+240,x+500,g-60,7,18);L.block(x+640,90,60);L.column(x+685,g-150,2);L.chest(x+820,g,q);return x+900;},
+  // Bemooste Felsbrocken
+  (L,x,q)=>{const g=G0();L.ground(x,820);L.block(x+180,90,60);L.block(x+330,80,60);L.block(x+410,90,120);L.column(x+455,g-210,3);L.chest(x+700,g,q);return x+820;}
+ ],
+ lake:[
+  // Seerosen-Kette, Münzen als Welle
+  (L,x,q)=>{const g=G0();L.ground(x,240);for(let i=0;i<5;i++)L.plat('shroom',x+300+i*120,g+24-(i%2?12:0),70,16);L.wave(x+300,x+850,g-60,10,22);L.ground(x+900,320);L.chest(x+1080,g,q);return x+1220;},
+  // Langer Holzsteg
+  (L,x,q)=>{const g=G0();L.ground(x,200);L.plat('bridge',x+200,g,560,14);L.line(x+240,x+520,g-60,g-60,6);L.chest(x+640,g,q);L.ground(x+760,240);return x+1000;},
+  // Floß, das zwischen zwei Inseln hin- und herfährt
+  (L,x,q)=>{const g=G0();L.ground(x,240);L.plat('raft',x+260,g+20,150,16,{mv:{x0:x+260,range:290,sp:.017}});L.arc(x+320,x+680,g-60,6,22);L.ground(x+730,340);L.chest(x+910,g,q);return x+1070;},
+  // Insel mit Felsen und Hochsteg
+  (L,x,q)=>{const g=G0();L.ground(x,660);L.block(x+150,80,55);L.arc(x+140,x+240,g-110,3,20);L.plat('log',x+320,g-100,180);L.line(x+340,x+480,g-150,g-150,4);L.chest(x+440,g-100,q);return x+660;}
+ ],
+ sun:[
+  // Steinterrassen hinauf und hinunter
+  (L,x,q)=>{const g=G0();L.ground(x,1000);L.plat('log',x+150,g-80,130);L.plat('log',x+320,g-160,130);L.plat('log',x+490,g-240,150);L.plat('log',x+680,g-160,130);L.plat('log',x+850,g-80,110);L.line(x+190,x+540,g-130,g-290,6);L.line(x+720,x+900,g-210,g-130,4);L.chest(x+600,g-240,q);return x+1000;},
+  // Felsbrocken am Hang
+  (L,x,q)=>{const g=G0();L.ground(x,880);L.block(x+200,60,40);L.block(x+330,90,75);L.block(x+520,70,45);L.line(x+205,x+255,g-90,g-90,2);L.line(x+340,x+410,g-125,g-125,3);L.line(x+525,x+585,g-95,g-95,2);L.chest(x+770,g,q);return x+880;},
+  // Hügelkuppe mit Truhe oben
+  (L,x,q)=>{const g=G0();L.ground(x,900);L.block(x+220,80,50);L.block(x+300,320,100);L.line(x+340,x+580,g-150,g-150,6);L.chest(x+470,g-100,q);return x+900;},
+  // Spalte im Hang
+  (L,x,q)=>{const g=G0();L.ground(x,300);L.ground(x+430,400);L.arc(x+270,x+460,g-100,5,45);L.chest(x+660,g,q);return x+830;}
+ ],
+ moor:[
+  // Bohlenweg mit einer Lücke, Münzen als Ringe
+  (L,x,q)=>{const g=G0();L.ground(x,200);L.plat('bridge',x+200,g,300,14);L.plat('bridge',x+610,g,300,14);L.ring(x+350,g-80,34,6);L.ring(x+760,g-80,34,6);L.ground(x+910,260);L.chest(x+1080,g,q);return x+1170;},
+  // Nest im toten Baum
+  (L,x,q)=>{const g=G0();L.ground(x,780);L.plat('branch',x+180,g-110,160);L.plat('branch',x+400,g-215,190);L.ring(x+260,g-170,30,6);L.chest(x+500,g-215,q);return x+780;},
+  // Grasbulten im Moorwasser
+  (L,x,q)=>{const g=G0();L.ground(x,220);const hs=[0,18,6,22];for(let i=0;i<4;i++){const bx=x+280+i*125;L.plat('shroom',bx,g+16-hs[i],66,16);L.ring(bx+33,g-60-hs[i],18,4);}L.ground(x+790,300);L.chest(x+960,g,q);return x+1090;},
+  // Wurzelstümpfe
+  (L,x,q)=>{const g=G0();L.ground(x,820);L.block(x+200,70,60);L.block(x+420,100,90);L.ring(x+235,g-120,22,5);L.column(x+470,g-200,3);L.chest(x+690,g,q);return x+820;}
+ ],
+ canyon:[
+  // Sprungpilz hinauf auf eine hohe Wurzel
+  (L,x,q)=>{const g=G0();L.ground(x,780);L.plat('bounce',x+180,g-30,90,30);L.plat('log',x+310,g-250,260);L.column(x+225,g-290,4,40);L.chest(x+450,g-250,q);return x+780;},
+  // Wurzelbögen über einer Spalte
+  (L,x,q)=>{const g=G0();L.ground(x,200);L.plat('log',x+260,g-60,150);L.plat('log',x+470,g-130,150);L.plat('log',x+680,g-60,150);L.arc(x+270,x+400,g-110,4,25);L.arc(x+480,x+610,g-180,4,25);L.arc(x+690,x+820,g-110,4,25);L.ground(x+890,300);L.chest(x+1040,g,q);return x+1190;},
+  // Felssäule: nur mit dem Sprungpilz erreichbar
+  (L,x,q)=>{const g=G0();L.ground(x,840);L.plat('bounce',x+200,g-30,90,30);L.block(x+390,110,180);L.column(x+245,g-280,4,40);L.chest(x+445,g-180,q);return x+840;},
+  // Leuchtpilz-Treppe
+  (L,x,q)=>{const g=G0();L.ground(x,180);L.plat('shroom',x+240,g-50,100,20);L.plat('shroom',x+400,g-120,100,20);L.plat('shroom',x+560,g-190,110,20);L.plat('shroom',x+740,g-110,100,20);L.ground(x+900,250);L.line(x+260,x+600,g-100,g-240,5);L.chest(x+615,g-190,q);return x+1150;}
+ ],
+ peak:[
+  // Gratwanderung über schmale Felsplatten
+  (L,x,q)=>{const g=G0();L.ground(x,200);[[270,30],[430,80],[590,40],[750,90]].forEach(([dx,h])=>L.plat('log',x+dx,g-h,90));L.zig(x+300,x+800,g-140,8,40);L.ground(x+910,300);L.chest(x+1060,g,q);return x+1210;},
+  // Felsstufen zum Gipfelkreuz
+  (L,x,q)=>{const g=G0();L.ground(x,950);L.plat('log',x+160,g-90,120);L.plat('log',x+330,g-180,120);L.plat('log',x+500,g-270,160);L.line(x+200,x+540,g-140,g-320,6);L.chest(x+590,g-270,q);return x+950;},
+  // Eisblöcke
+  (L,x,q)=>{const g=G0();L.ground(x,850);L.block(x+180,70,60);L.block(x+330,70,105);L.block(x+480,70,60);L.arc(x+175,x+255,g-110,3,20);L.arc(x+325,x+405,g-155,3,20);L.arc(x+475,x+555,g-110,3,20);L.chest(x+700,g,q);return x+850;}
+ ]
+};
+SEGS.cave=null;
+
+function buildLevel(id){
+  const boss=id==='L7',mix=id==='MIX';
+  let qs;
+  if(boss) qs=shuffle(lvl('L7').q).slice(0,13);
+  else if(mix) qs=shuffle(allQuestions().filter(q=>unlocked(q.lvl))).slice(0,8);
+  else qs=shuffle(lvl(id).q).slice(0,8);
+  const theme=THEME_OF[id];
+  const idx=['L1','L2','L3','L4','L5','L6','L7'].indexOf(id);
+  const r=rng((idx+3)*977+(mix?Math.floor(Math.random()*9999):0));
+  const L=mkBuilder();
+  L.ground(-400,1000);
+  L.signs.push({x:150,text:['← → laufen','Leertaste: springen']});
+  let x=600,prev=-1;const segs=SEGS[theme];
+  const surfaceQ=boss?qs.slice(0,12):qs, caveQ=boss?qs[12]:null;
+  let hole=null;
+  surfaceQ.forEach((q,i)=>{
+    if(boss&&i===6){ // Höhleneingang
+      const g=GROUND;L.ground(x,360);hole={x:x+360,w:160};L.arc(x+330,x+550,g-100,5,40);L.ground(x+520,380);x+=900;
+    }
+    let k=i===0?0:Math.floor(r()*segs.length);if(k===prev)k=(k+1)%segs.length;prev=k;
+    x=segs[k](L,x,q);
+  });
+  L.ground(x,1000);
+  const gate={x:x+460};const end=x+1000;
+  let CX=0,CW=0,exit=null,caveChest=null;
+  if(boss){ // Geheime Höhle (eigener Bereich rechts außerhalb)
+    CX=Math.ceil((end+2000)/100)*100;CW=1800;const g=GROUND;
+    L.ground(CX,CW);
+    L.ceil.push({x0:CX+260,x1:CX+820,y:300});
+    L.block(CX+430,50,30);L.block(CX+630,50,34);
+    L.line(CX+300,CX+780,g-40,g-40,10);
+    L.block(CX+960,120,70);L.block(CX+1080,150,140);
+    L.ring(CX+1155,g-250,40,8);
+    caveChest=L.chest(CX+1155,g-140,caveQ);caveChest.cave=true;
+    exit={x:CX+1600};
+  }
+  const ferns=[];
+  for(let fx=200;fx<end;fx+=260+r()*300) ferns.push({x:fx,s:.7+r()*.6,seed:Math.floor(fx*7+13)});
+  const caveFG=[];if(boss)for(let fx=CX;fx<CX+CW+400;fx+=180+r()*220)caveFG.push({x:fx,s:.7+r()*.6,seed:Math.floor(fx*3+5)});
+  const Lv=Object.assign(L,{id,boss,mix,qs,ferns,caveFG,gate,end,theme,baseTheme:theme,hole,CX,CW,exit,caveChest,
+    layers:buildLayers(theme,(idx+5)*57),baseLayers:null,caveLayers:boss?buildLayers('cave',991):null});
+  Lv.baseLayers=Lv.layers;
+  Lv.movers=L.plats.filter(p=>p.mv);Lv.movers.forEach(p=>{p.x0=p.mv.x0;p.range=p.mv.range;p.sp=p.mv.sp;});
+  Lv.solids=L.plats.filter(p=>p.solid);
+  Lv.props=makeProps(Lv,r);
+  return Lv;
+}
+
+// ---------- Bewegung ----------
+function zoneBounds(){return G.inCave?[G.CX,G.CX+G.CW]:[0,G.end];}
+function step(){
+  const p=G.p;G.t++;
+  for(const pl of G.movers){const nx=pl.x0+(1-Math.cos(G.t*pl.sp))/2*pl.range;pl.dx=nx-pl.x;pl.x=nx;}
+  const target=(KEYS.right?1:0)-(KEYS.left?1:0);
+  p.vx+=(target*4.3-p.vx)*.25;if(target)p.face=target;
+  if(p.buf>0)p.buf--;if(p.coyote>0)p.coyote--;
+  if(p.buf>0&&(p.on||p.coyote>0)){p.vy=-13.4;p.on=false;p.coyote=0;p.buf=0;beep('jump');}
+  if(!KEYS.jump&&p.vy<-6&&!p.boing)p.vy=-6;
+  if(p.vy>=0)p.boing=false;
+  p.vy=Math.min(p.vy+.62,15);
+  if(p.on&&p.onPl&&p.onPl.dx)p.x+=p.onPl.dx;
+  const ny=p.y+p.vy;let nx=p.x+p.vx;
+  const [zx0,zx1]=zoneBounds();
+  nx=Math.max(zx0+20,Math.min(zx1-30,nx));
+  for(const pl of G.solids){if(p.y>pl.y+1&&p.y-70<pl.y+pl.h&&nx+12>pl.x&&nx-12<pl.x+pl.w){nx=p.x<=pl.x+pl.w/2?pl.x-12:pl.x+pl.w+12;p.vx=0;}}
+  const wasOn=p.on;p.on=false;p.onPl=null;
+  if(p.vy>=0){for(const pl of G.plats){if(nx+10>pl.x&&nx-10<pl.x+pl.w&&p.y<=pl.y+.5&&ny>=pl.y){p.y=pl.y;p.vy=0;p.on=true;p.onPl=pl;break;}}}
+  if(!p.on)p.y=ny;
+  for(const c of G.ceil){if(nx>c.x0-14&&nx<c.x1+14&&p.y-78<c.y){p.y=c.y+78;if(p.vy<0)p.vy=0;}}
+  if(p.on&&p.onPl.t==='bounce'){p.vy=-18.5;p.on=false;p.boing=true;p.onPl.sq=12;beep('boing');for(let i=0;i<8;i++)G.parts.push({x:nx+(Math.random()*30-15),y:p.y,vx:Math.random()*3-1.5,vy:-Math.random()*3,life:24,c:'rgba(150,240,255,.9)',r:3});}
+  if(p.on&&!wasOn){p.squash=8;for(let i=0;i<5;i++)G.parts.push({x:nx+(Math.random()*20-10),y:p.y,vx:Math.random()*2-1,vy:-Math.random()*1.5,life:22,c:G.inCave?'rgba(160,200,230,.7)':'rgba(210,190,150,.8)',r:3});}
+  if(wasOn&&!p.on&&p.vy>=0)p.coyote=7;
+  p.x=nx;
+  for(const pl of G.plats)if(pl.sq>0)pl.sq--;
+  if(Math.abs(p.vx)>.4&&p.on)p.anim+=.25;
+  if(p.squash>0)p.squash--;
+  const wat=THEMES[G.theme].water;
+  if(wat&&p.y>GROUND+40&&!p.splash){p.splash=true;beep('splash');for(let i=0;i<16;i++)G.parts.push({x:p.x,y:GROUND+38,vx:Math.random()*6-3,vy:-3-Math.random()*4,g:.3,life:30,c:'rgba(225,242,255,.95)',r:3.5});}
+  if(G.hole&&!G.inCave&&p.y>H+30&&p.x>G.hole.x-14&&p.x<G.hole.x+G.hole.w+14){enterCave();return;}
+  if(p.y>H+(wat?20:120)){p.splash=false;G.fade=40;p.x=G.check.x;p.y=G.check.y;p.vx=0;p.vy=0;G.texts.push({x:p.x,y:p.y-90,s:'Hoppla! 🍃',life:70,c:'#fff'});}
+  if(G.inCave&&G.exit&&Math.abs(p.x-G.exit.x)<34&&p.on){exitCave();return;}
+  // Münzen
+  for(const c of G.coins){if(!c.taken&&Math.abs(c.x-p.x)<26&&Math.abs(c.y-(p.y-28))<36){c.taken=true;G.coinsGot++;beep('coin');sparkle(c.x,c.y,'#ffd23f');hud();}}
+  // Truhen
+  for(const c of G.chests){if(c.state==='closed'&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openChest(c);break;}}
+  // Tor
+  const done=G.chests.every(c=>c.state!=='closed');
+  if(!G.inCave&&Math.abs(p.x-G.gate.x)<40){if(done){finishLevel();return;}else if(G.gateHint<=0){G.gateHint=180;const open=G.chests.filter(c=>c.state==='closed');const onlyCave=open.length===1&&open[0].cave;
+    G.texts.push({x:G.gate.x,y:GROUND-280,s:onlyCave?'Eine Truhe ist versteckt – unter der Erde! ⛏️':`Noch ${open.length} Truhe${open.length>1?'n':''} offen! ←`,life:150,c:'#fff3c4'});if(onlyCave)G.gateAsk=true;}}
+  if(G.gateHint>0)G.gateHint--;
+  caveHintCheck();
+  // Partikel
+  G.parts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.g||0;q.life--;});G.parts=G.parts.filter(q=>q.life>0);
+  G.texts.forEach(q=>{q.y-=.6;q.life--;});G.texts=G.texts.filter(q=>q.life>0);
+  if(G.fade>0)G.fade--;
+  const targetCam=Math.max(zx0,Math.min(zx1-W,p.x-W*.38));G.cam+=(targetCam-G.cam)*.12;
+}
+
+// ---------- Geheime Höhle im Nebelgipfel ----------
+function setZone(cave){
+  G.inCave=cave;G.theme=cave?'cave':G.baseTheme;G.layers=cave?G.caveLayers:G.baseLayers;G.amb=makeAmb(THEMES[G.theme].amb);
+}
+function enterCave(){
+  const p=G.p;setZone(true);G.caveSeen=true;hideHint();
+  p.x=G.CX+130;p.y=-60;p.vx=0;p.vy=2;p.splash=false;G.cam=G.CX;G.fade=36;G.check={x:G.CX+130,y:GROUND};
+  beep('cave');G.texts.push({x:G.CX+330,y:GROUND-200,s:'Eine geheime Höhle! 💎',life:140,c:'#bff6ff'});
+}
+function exitCave(){
+  const p=G.p;setZone(false);
+  p.x=G.hole.x+G.hole.w+90;p.y=GROUND;p.vx=0;p.vy=0;G.cam=Math.max(0,p.x-W*.38);G.fade=36;G.check={x:p.x,y:GROUND};
+  beep('cave');G.texts.push({x:p.x,y:GROUND-120,s:'Zurück im Schnee! ❄️',life:110,c:'#fff'});
+}
+function caveHintCheck(){
+  if(!G.caveChest||G.caveChest.state!=='closed'||G.inCave||G.hintOn)return;
+  const p=G.p;
+  const surfDone=G.chests.every(c=>c.cave||c.state!=='closed');
+  if(surfDone&&!G.surfDoneAt)G.surfDoneAt=G.t;
+  if(p.x>G.hole.x+G.hole.w+1400&&!G.passedAt)G.passedAt=G.t;
+  const late=(G.surfDoneAt&&G.t-G.surfDoneAt>60*15)||(G.passedAt&&G.t-G.passedAt>60*60)||G.t>60*60*4||G.gateAsk;
+  if(late)showHint();
+}
+function showHint(){
+  G.hintOn=true;beep('badge');
+  const gw=$('#gw');if(!gw||$('#hint'))return;
+  const d=document.createElement('div');d.id='hint';d.className='hintbox';
+  d.innerHTML=`<div class="fig">${fig('wow')}</div><div><b>Psst, Tipp von Wicky!</b> Eine Wissens-Truhe ist in einer <b>geheimen Höhle</b> versteckt. Ohne sie öffnet sich das Ziel-Tor nicht. Such das <b>Loch im Schnee, aus dem es blau leuchtet</b>, und spring einfach hinein! Der blaue Pfeil zeigt dir den Weg.</div><button class="iconbtn" onclick="hideHint()">OK</button>`;
+  gw.appendChild(d);
+}
+function hideHint(){const h=$('#hint');if(h)h.remove();}
+
+// ---------- Zeichnen: neue Plattformtypen ----------
+function drawPlat2(x,p){
+  const th=G.theme,t=p.t;
+  if(t==='block'){
+    const h=GROUND-p.y+12;
+    const C={forest:['#6b4224','#c8945a','#5c9c44'],farn:['#6f7a6c','#8e9a88','#4e9842'],lake:['#7a7f72','#959a8c','#6aa65a'],sun:['#b8986a','#d2b88a','#acc24c'],moor:['#3e3024','#5a4a34','#6d7a3c'],canyon:['#b8653a','#d9966a','#8f9b4a'],peak:['#bfe3f2','#e9f7fd','#ffffff'],cave:['#3c4352','#59627a','#5fe3f0']}[th]||['#777','#999','#6a6'];
+    if(th==='forest'||th==='moor'){ // Baumstumpf / Wurzelstumpf
+      x.fillStyle=C[0];rr(x,p.x,p.y,p.w,h,6);x.fill();x.strokeStyle='rgba(0,0,0,.22)';x.lineWidth=2;for(let i=p.x+10;i<p.x+p.w-6;i+=12){x.beginPath();x.moveTo(i,p.y+10);x.lineTo(i+2,p.y+h-6);x.stroke();}
+      x.fillStyle=C[1];x.beginPath();x.ellipse(p.x+p.w/2,p.y+3,p.w/2,7,0,0,7);x.fill();x.strokeStyle='rgba(90,50,20,.6)';x.lineWidth=1.4;for(let k=1;k<4;k++){x.beginPath();x.ellipse(p.x+p.w/2,p.y+3,p.w/2*k/4,7*k/4,0,0,7);x.stroke();}
+      x.fillStyle=C[2];x.beginPath();x.ellipse(p.x+p.w*.3,p.y+2,p.w*.18,4,0,0,7);x.fill();
+      if(th==='moor'){x.strokeStyle='#2e2219';x.lineWidth=5;x.beginPath();x.moveTo(p.x,p.y+h-10);x.quadraticCurveTo(p.x-14,p.y+h-4,p.x-22,p.y+h+6);x.moveTo(p.x+p.w,p.y+h-12);x.quadraticCurveTo(p.x+p.w+14,p.y+h-4,p.x+p.w+24,p.y+h+6);x.stroke();}
+    } else if(th==='peak'||th==='cave'&&false){ // Eisblock
+      const g=x.createLinearGradient(p.x,p.y,p.x+p.w,p.y+h);g.addColorStop(0,'#e9f7fd');g.addColorStop(1,'#9fcde4');x.fillStyle=g;rr(x,p.x,p.y,p.w,h,5);x.fill();
+      x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;x.beginPath();x.moveTo(p.x+8,p.y+10);x.lineTo(p.x+p.w*.45,p.y+h*.5);x.moveTo(p.x+p.w*.6,p.y+8);x.lineTo(p.x+p.w-8,p.y+h*.35);x.stroke();
+      x.fillStyle='#fff';rr(x,p.x-2,p.y-5,p.w+4,10,5);x.fill();
+    } else if(th==='canyon'){ // Sandsteinsäule mit Schichten
+      x.fillStyle=C[0];rr(x,p.x,p.y,p.w,h,8);x.fill();const cols=['#d9966a','#c0703f','#e3a06a'];for(let y=p.y+16,i=0;y<GROUND;y+=22,i++){x.fillStyle=cols[i%3];x.fillRect(p.x+3,y,p.w-6,10);}
+      x.fillStyle=C[2];rr(x,p.x-3,p.y-3,p.w+6,10,5);x.fill();
+    } else if(th==='cave'){ // Tropfstein-Fels mit Kristall
+      x.fillStyle=C[0];rr(x,p.x,p.y,p.w,h,10);x.fill();x.fillStyle=C[1];rr(x,p.x+4,p.y,p.w-8,8,4);x.fill();
+      x.fillStyle='rgba(95,227,240,.9)';x.beginPath();x.moveTo(p.x+p.w*.7,p.y);x.lineTo(p.x+p.w*.76,p.y-18);x.lineTo(p.x+p.w*.82,p.y);x.closePath();x.fill();
+    } else { // Felsbrocken
+      x.fillStyle=C[0];x.beginPath();x.moveTo(p.x,GROUND+12);x.lineTo(p.x+2,p.y+12);x.quadraticCurveTo(p.x+4,p.y,p.x+16,p.y);x.lineTo(p.x+p.w-16,p.y);x.quadraticCurveTo(p.x+p.w-4,p.y,p.x+p.w-2,p.y+12);x.lineTo(p.x+p.w,GROUND+12);x.closePath();x.fill();
+      x.fillStyle=C[1];x.beginPath();x.ellipse(p.x+p.w*.35,p.y+h*.35,p.w*.18,h*.16,-.3,0,7);x.fill();
+      x.fillStyle=C[2];rr(x,p.x+3,p.y-3,p.w-6,9,5);x.fill();
+    }
+    return true;
+  }
+  if(t==='stone'){ // Trittstein im Bach
+    x.fillStyle='#4a5248';x.beginPath();x.ellipse(p.x+p.w/2,p.y+16,p.w/2+2,20,0,0,7);x.fill();
+    x.fillStyle='#a9b3a2';x.beginPath();x.ellipse(p.x+p.w/2,p.y+12,p.w/2,17,0,0,7);x.fill();
+    x.fillStyle='#c9d1c0';x.beginPath();x.ellipse(p.x+p.w/2-8,p.y+6,p.w/2-14,7,0,0,7);x.fill();
+    x.fillStyle='#4e9842';x.beginPath();x.ellipse(p.x+p.w/2+10,p.y+2,p.w*.22,4,0,0,7);x.fill();
+    x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=2.5;x.beginPath();x.ellipse(p.x+p.w/2,p.y+30,p.w/2+10,5,0,0,7);x.stroke();return true;
+  }
+  if(t==='ledge'){ // Felsvorsprung mit Moos und hängenden Farnen
+    x.fillStyle='#6f7a6c';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+p.w,p.y);x.lineTo(p.x+p.w-14,p.y+26);x.lineTo(p.x+p.w*.5,p.y+40);x.lineTo(p.x+14,p.y+26);x.closePath();x.fill();
+    x.fillStyle='#4e9842';rr(x,p.x-2,p.y-4,p.w+4,10,5);x.fill();
+    x.strokeStyle='#3b7a36';x.lineWidth=2;for(let i=p.x+12;i<p.x+p.w-8;i+=18){x.beginPath();x.moveTo(i,p.y+4);x.quadraticCurveTo(i+6,p.y+24,i-2,p.y+34+(i%3)*6);x.stroke();}
+    return true;
+  }
+  if(t==='trunk'){ // umgestürzter Baumstamm
+    x.fillStyle='#5e3a20';rr(x,p.x-10,p.y,p.w+20,24,12);x.fill();x.fillStyle='#7a4a2a';rr(x,p.x-10,p.y,p.w+20,10,6);x.fill();
+    x.fillStyle='#c8945a';x.beginPath();x.ellipse(p.x+p.w+8,p.y+12,8,12,0,0,7);x.fill();
+    x.fillStyle='#4e9842';for(let i=p.x+20;i<p.x+p.w;i+=60){x.beginPath();x.ellipse(i,p.y+1,16,4,0,0,7);x.fill();}
+    x.strokeStyle='#4a2e1a';x.lineWidth=4;x.beginPath();x.moveTo(p.x-10,p.y+12);x.lineTo(p.x-30,p.y+30);x.moveTo(p.x-8,p.y+18);x.lineTo(p.x-20,p.y+40);x.stroke();
+    return true;
+  }
+  if(t==='raft'){ // Floß aus Baumstämmen
+    for(let i=0;i<5;i++){const ly=p.y+3+(i%2)*1;x.fillStyle=i%2?'#8a6038':'#9a6f45';rr(x,p.x,ly+i*0,p.w,14,7);}
+    for(let i=p.x;i<p.x+p.w;i+=30){x.fillStyle=(i/30|0)%2?'#9a6f45':'#8a6038';rr(x,i,p.y,28,14,7);x.fill();x.fillStyle='#c8945a';x.beginPath();x.ellipse(i+4,p.y+7,3,6,0,0,7);x.fill();}
+    x.strokeStyle='#4a3020';x.lineWidth=2;x.beginPath();x.moveTo(p.x+18,p.y+2);x.lineTo(p.x+18,p.y+13);x.moveTo(p.x+p.w-18,p.y+2);x.lineTo(p.x+p.w-18,p.y+13);x.stroke();
+    x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;x.beginPath();x.ellipse(p.x+p.w/2,p.y+18,p.w/2+6,4,0,0,7);x.stroke();return true;
+  }
+  if(t==='branch'){ // Ast eines toten Baums mit Nest
+    const tx=p.x+p.w*.82;x.strokeStyle='#3a2e30';x.lineWidth=16;x.beginPath();x.moveTo(tx,GROUND+20);x.lineTo(tx+4,p.y-40);x.stroke();
+    x.lineWidth=12;x.beginPath();x.moveTo(tx,p.y+10);x.quadraticCurveTo(p.x+p.w*.4,p.y+18,p.x,p.y+6);x.stroke();
+    x.lineWidth=4;x.beginPath();x.moveTo(tx+4,p.y-40);x.lineTo(tx+26,p.y-74);x.moveTo(tx+2,p.y-20);x.lineTo(tx-24,p.y-56);x.stroke();
+    x.fillStyle='#5a4a34';rr(x,p.x,p.y,p.w,10,5);x.fill();
+    if(p.w>170){nest(x,p.x+30,p.y-2);}
+    return true;
+  }
+  if(t==='bounce'){ // Sprungpilz
+    const sq=(p.sq||0)/12;const cy=p.y+sq*10;
+    const g=x.createRadialGradient(p.x+p.w/2,cy,4,p.x+p.w/2,cy,90);g.addColorStop(0,'rgba(110,235,255,.5)');g.addColorStop(1,'rgba(110,235,255,0)');x.fillStyle=g;x.fillRect(p.x-50,cy-90,p.w+100,180);
+    x.fillStyle='#e8dcc4';rr(x,p.x+p.w/2-13,cy+8,26,GROUND-cy,10);x.fill();
+    x.fillStyle='#ff7ac8';x.beginPath();x.moveTo(p.x-10,cy+18);x.quadraticCurveTo(p.x+p.w/2,cy-30+sq*14,p.x+p.w+10,cy+18);x.closePath();x.fill();
+    x.fillStyle='#ffe0f2';[[.22,4],[.5,-8],[.78,4]].forEach(([fx,dy])=>{x.beginPath();x.ellipse(p.x+p.w*fx,cy+6+dy,8,5,0,0,7);x.fill();});
+    x.fillStyle='#fff';x.font='700 15px Fredoka, sans-serif';x.textAlign='center';x.fillText('⤒',p.x+p.w/2,cy+36);
+    return true;
+  }
+  return false;
+}
+// Loch zur Höhle (leuchtet blau)
+function drawHole(x,t){
+  const h=G.hole;if(!h)return;const cx=h.x+h.w/2;
+  const pg=x.createLinearGradient(0,GROUND,0,H);pg.addColorStop(0,'#16202e');pg.addColorStop(.6,'#1d3a4e');pg.addColorStop(1,'#3fb8d8');x.fillStyle=pg;x.fillRect(h.x-2,GROUND+4,h.w+4,H-GROUND);
+  const g=x.createRadialGradient(cx,H,10,cx,H,170);g.addColorStop(0,'rgba(110,225,255,.55)');g.addColorStop(1,'rgba(110,225,255,0)');x.fillStyle=g;x.fillRect(h.x-80,GROUND-140,h.w+160,H-GROUND+140);
+  for(let i=0;i<7;i++){const yy=H-((t*1.1+i*37)%150);x.fillStyle=`rgba(190,245,255,${.75*(yy-GROUND+20)/150+.2})`;x.beginPath();x.arc(h.x+18+((i*53)%(h.w-30)),yy,2.2,0,7);x.fill();}
+  x.fillStyle='#e9f7fd';for(const ex of[h.x,h.x+h.w]){for(let k=0;k<3;k++){const ix=ex+(ex===h.x?-6-k*9:6+k*9);x.beginPath();x.moveTo(ix-4,GROUND+14);x.lineTo(ix,GROUND+30+k*6);x.lineTo(ix+4,GROUND+14);x.fill();}}
+  if(G.hintOn&&!G.caveSeen){const bob=Math.sin(t/10)*8;x.fillStyle='#4fe3f0';x.strokeStyle='#0b4a5a';x.lineWidth=3;x.beginPath();x.moveTo(cx-18,GROUND-120+bob);x.lineTo(cx+18,GROUND-120+bob);x.lineTo(cx+18,GROUND-80+bob);x.lineTo(cx+32,GROUND-80+bob);x.lineTo(cx,GROUND-44+bob);x.lineTo(cx-32,GROUND-80+bob);x.lineTo(cx-18,GROUND-80+bob);x.closePath();x.fill();x.stroke();}
+}
+// Tunneldecke und Ausgang in der Höhle
+function drawCaveParts(x,t){
+  for(const c of G.ceil){x.fillStyle='#262b38';x.beginPath();x.moveTo(c.x0-40,-10);x.lineTo(c.x0-40,c.y-30);for(let i=c.x0-40;i<=c.x1+40;i+=26)x.lineTo(i,c.y+((i*7)%3===0?16:0)-((i*13)%11));x.lineTo(c.x1+40,-10);x.closePath();x.fill();
+    x.fillStyle='#3c4352';for(let i=c.x0;i<c.x1;i+=46){x.beginPath();x.moveTo(i-7,c.y-4);x.lineTo(i,c.y+18+((i*3)%14));x.lineTo(i+7,c.y-4);x.fill();}
+    x.fillStyle='rgba(95,227,240,.8)';for(let i=c.x0+30;i<c.x1;i+=130){x.beginPath();x.moveTo(i-5,c.y-2);x.lineTo(i,c.y+14);x.lineTo(i+5,c.y-2);x.fill();}}
+  if(G.exit){const ex=G.exit.x;const g=x.createLinearGradient(ex-60,0,ex+60,0);g.addColorStop(0,'rgba(255,250,220,0)');g.addColorStop(.5,'rgba(255,250,220,.55)');g.addColorStop(1,'rgba(255,250,220,0)');x.fillStyle=g;x.fillRect(ex-60,0,120,GROUND);
+    x.strokeStyle='#8a6038';x.lineWidth=5;x.beginPath();x.moveTo(ex,0);x.quadraticCurveTo(ex+6+Math.sin(t/30)*4,GROUND/2,ex,GROUND-30);x.stroke();
+    x.strokeStyle='#6b4220';x.lineWidth=2;for(let y=30;y<GROUND-30;y+=28){x.beginPath();x.moveTo(ex-6,y);x.lineTo(ex+6,y+6);x.stroke();}
+    drawSign(x,{x:ex+110,text:['⬆ Ausgang','Seil berühren']});}
+}
+function drawAmbCave(x,t,m){m.x+=Math.sin(t/80+m.p)*.4;m.y-=m.v*.15;if(m.y<-5){m.y=H;m.x=Math.random()*W;}const al=.35+.35*Math.sin(t/40+m.p);const g=x.createRadialGradient(m.x,m.y,0,m.x,m.y,7);g.addColorStop(0,`rgba(140,240,255,${al})`);g.addColorStop(1,'rgba(140,240,255,0)');x.fillStyle=g;x.fillRect(m.x-7,m.y-7,14,14);}
+
+// ---------- Spiel starten ----------
+function viewGame(id){
+  WICKY=makeWicky();
+  const L=buildLevel(id);
+  app.innerHTML=`<div class="hud"><button class="iconbtn" onclick="quitGame()">✕</button><span class="t">${META[id].icon} ${META[id].name}</span>
+    <span class="pill" id="hCoins">🪙 0</span><span class="pill" id="hChest">🧰 0/${L.chests.length}</span><span class="pill" id="hOk">✅ 0</span>
+    ${L.boss?'':`<button class="iconbtn" onclick="pauseLex()">📖</button>`}<button class="iconbtn" id="sndBtn" onclick="S.sound=!S.sound;save();this.textContent=S.sound?'🔊':'🔇'">${S.sound?'🔊':'🔇'}</button></div>
+   <div class="gamewrap" id="gw"><canvas id="cv"></canvas>
+    <div class="touch" id="touch"><div class="grp"><button class="tbtn" data-k="left">◀</button><button class="tbtn" data-k="right">▶</button></div><div class="grp"><button class="tbtn" data-k="jump" style="width:76px;height:76px">⤒</button></div></div>
+    <div class="qov" id="qov"><div class="qbox" id="qbox"></div></div></div>
+   <div class="rot">📱↻ Tipp: Halte dein Handy quer, dann ist die Welt größer!</div><div class="help">← → laufen · Leertaste / ↑ springen · Berühre eine Truhe, um sie zu öffnen. Am Baumhaus-Tor endet das Gebiet.${L.boss?' Auf dem Nebelgipfel ist eine Truhe gut versteckt …':''}</div>`;
+  const cv=$('#cv');const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  G=Object.assign(L,{ctx,running:true,paused:false,t:0,cam:0,
+    p:{x:80,y:GROUND,vx:0,vy:0,on:true,onPl:null,face:1,anim:0,squash:0,coyote:0,buf:0},
+    check:{x:80,y:GROUND},amb:makeAmb(THEMES[L.theme].amb),inCave:false,hintOn:false,caveSeen:false,surfDoneAt:0,passedAt:0,gateAsk:false,coinsGot:0,correct:0,streak:0,maxStreak:0,parts:[],texts:[],fade:0,gateHint:0});
+  const touchOn=('ontouchstart' in window)||navigator.maxTouchPoints>0||window.matchMedia('(pointer:coarse)').matches||innerWidth<900;
+  if(touchOn)$('#touch').classList.add('show');
+  document.querySelectorAll('.tbtn').forEach(b=>{const k=b.dataset.k;
+    const on=e=>{e.preventDefault();KEYS[k]=true;b.classList.add('on');if(k==='jump')G&&(G.p.buf=8);};
+    const off=e=>{e.preventDefault();KEYS[k]=false;b.classList.remove('on');};
+    b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);});
+  KEYS={left:false,right:false,jump:false};
+  let last=performance.now(),acc=0;
+  const loop=now=>{if(!G||!G.running)return;acc+=Math.min(100,now-last);last=now;
+    while(acc>=1000/60){if(!G.paused)step();acc-=1000/60;}
+    render();rafId=requestAnimationFrame(loop);};
+  rafId=requestAnimationFrame(loop);
+}
+function quitGame(){if(confirm('Gebiet verlassen? Die Münzen aus diesem Durchgang gehen verloren.'))route('map');}
+function hud(){const a=$('#hCoins'),b=$('#hChest'),c=$('#hOk');if(!a)return;a.textContent='🪙 '+G.coinsGot;b.textContent='🧰 '+G.chests.filter(c=>c.state!=='closed').length+'/'+G.chests.length;c.textContent='✅ '+G.correct;}
+addEventListener('keydown',e=>{if(!G||!G.running||G.paused)return;const k=e.key;
+  if(k==='ArrowLeft'||k==='a'||k==='A'){KEYS.left=true;e.preventDefault();}
+  if(k==='ArrowRight'||k==='d'||k==='D'){KEYS.right=true;e.preventDefault();}
+  if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){if(!KEYS.jump)G.p.buf=8;KEYS.jump=true;e.preventDefault();}});
+addEventListener('keyup',e=>{const k=e.key;
+  if(k==='ArrowLeft'||k==='a'||k==='A')KEYS.left=false;
+  if(k==='ArrowRight'||k==='d'||k==='D')KEYS.right=false;
+  if(k===' '||k==='ArrowUp'||k==='w'||k==='W')KEYS.jump=false;});
+
+function sparkle(x,y,c){for(let i=0;i<10;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*2.5;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:26,c,r:2.5});}}
+
+// ---------- Truhe öffnen → Frage ----------
+function openChest(c){
+  G.paused=true;KEYS={left:false,right:false,jump:false};document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+  beep('chest');
+  askQuestion(c.q,G.boss,(ok,gain)=>{
+    c.state=ok?'right':'wrong';
+    G.check={x:c.x+50,y:c.y};
+    if(ok){G.correct++;G.coinsGot+=gain;for(let i=0;i<Math.min(gain,10);i++)G.parts.push({x:c.x,y:c.y-40,vx:Math.random()*6-3,vy:-4-Math.random()*4,g:.25,life:40,c:'#ffd23f',r:5});G.texts.push({x:c.x,y:c.y-100,s:`+${gain} 🪙`,life:70,c:'#ffe27a'});beep('coin');}
+    else G.texts.push({x:c.x,y:c.y-100,s:'Weiter geht’s!',life:60,c:'#fff'});
+    hud();G.paused=false;
+  });
+}
+function finishLevel(){
+  G.running=false;beep('win');
+  const res={id:G.id,boss:G.boss,mix:G.mix,correct:G.correct,total:G.chests.length,coins:G.coinsGot,maxStreak:G.maxStreak};
+  route('result',res);
+}
+
+// ============================================================
+//                   FRAGEN (in der Truhe)
+// ============================================================
+let Q=null;
+const TYPE_LABEL={mc:'🧩 Quiz',tf:'🤔 Stimmt das?',sort:'🧺 Sortieren',match:'🔗 Verbinden',riddle:'🕵️ Wer bin ich?'};
+function askQuestion(q,boss,onDone){
+  Q={q,boss,onDone,st:{},answered:false,bonus:0,ace:false};
+  const ov=$('#qov');ov.style.display='flex';renderQ();
+}
+function renderQ(){
+  const q=Q.q;let body='';Q.st={};Q.answered=false;
+  if(q.t==='mc'){const opts=shuffle(q.a.map((t,i)=>({t,ok:i===0})));Q.st.opts=opts;
+    body=`<div class="q">${esc(q.q)}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="ansMC(${i},this)"><span class="k">${'ABCD'[i]}</span>${esc(o.t)}</button>`).join('')}</div>`;}
+  else if(q.t==='tf'){body=`<div class="q">${esc(q.q)}</div><div class="tf"><button class="opt" onclick="ansTF(true,this)">👍 Stimmt</button><button class="opt" onclick="ansTF(false,this)">👎 Stimmt nicht</button></div>`;}
+  else if(q.t==='sort'){Q.st.items=shuffle(q.items.map(([t,b],i)=>({t,b,i,at:null})));Q.st.sel=null;
+    body=`<div class="q">${esc(q.q)}</div><p class="muted" style="margin:-6px 0 8px">Tippe ein Kärtchen an, dann den passenden Korb.</p><div id="sortA"></div>`;}
+  else if(q.t==='match'){Q.st.left=q.pairs.map((p,i)=>({t:p[0],i}));Q.st.right=shuffle(q.pairs.map((p,i)=>({t:p[1],i})));Q.st.sel=null;Q.st.links={};
+    body=`<div class="q">${esc(q.q)}</div><p class="muted" style="margin:-6px 0 8px">Tippe links einen Begriff an und dann rechts das Passende.</p><div id="matchA"></div>`;}
+  else if(q.t==='riddle'){const opts=shuffle(q.a.map((t,i)=>({t,ok:i===0})));Q.st.opts=opts;Q.st.shown=1;
+    body=`<div class="q">${esc(q.q)}</div><div class="clues" id="clues"></div><div style="margin:-2px 0 10px"><button class="btn ghost" id="moreClue" onclick="moreClue()" style="font-size:15px;padding:8px 14px">💡 Nächster Hinweis</button> <span class="muted" style="font-size:14px">Weniger Hinweise = mehr Münzen!</span></div><div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="ansRiddle(${i},this)"><span class="k">${'ABCD'[i]}</span>${esc(o.t)}</button>`).join('')}</div>`;}
+  $('#qbox').innerHTML=`<span class="qtype">🧰 Wissens-Truhe · ${TYPE_LABEL[q.t]}</span>${body}<div id="fb"></div>`;
+  if(q.t==='sort')drawSort();if(q.t==='match')drawMatch();if(q.t==='riddle')drawClues();
+}
+function ansMC(i,el){if(Q.answered)return;const o=Q.st.opts[i];document.querySelectorAll('#qbox .opt').forEach((b,j)=>{b.disabled=true;if(Q.st.opts[j].ok)b.classList.add('right');});if(!o.ok)el.classList.add('wrong');finishQ(o.ok);}
+function ansTF(v,el){if(Q.answered)return;const ok=v===Q.q.c;const bs=document.querySelectorAll('#qbox .tf .opt');bs.forEach(b=>b.disabled=true);bs[Q.q.c?0:1].classList.add('right');if(!ok)el.classList.add('wrong');finishQ(ok);}
+function drawClues(){const q=Q.q;$('#clues').innerHTML=q.clues.slice(0,Q.st.shown).map((c,i)=>`<div class="clue"><b>Hinweis ${i+1}:</b> ${esc(c)}</div>`).join('');const mb=$('#moreClue');if(mb)mb.disabled=Q.st.shown>=q.clues.length||Q.answered;}
+function moreClue(){if(Q.st.shown<Q.q.clues.length){Q.st.shown++;beep('click');drawClues();}}
+function ansRiddle(i,el){if(Q.answered)return;const o=Q.st.opts[i];document.querySelectorAll('#qbox .opt').forEach((b,j)=>{b.disabled=true;if(Q.st.opts[j].ok)b.classList.add('right');});if(!o.ok)el.classList.add('wrong');
+  Q.bonus=o.ok?(Q.q.clues.length-Q.st.shown)*2:0;if(o.ok&&Q.st.shown===1)Q.ace=true;Q.st.shown=Q.q.clues.length;finishQ(o.ok);drawClues();}
+const binC=b=>KL[b]?KL[b].c:(/wechsel|äußere|Wirbellos|nur manche|Flossen/i.test(b)?'#1f78d1':/Flugh/.test(b)?'#8e4fd6':'#e9811c');
+const binE=b=>KL[b]?KL[b].e:({'Wirbeltier':'🦴','Wirbellos':'🐌','wechselwarm':'🥶','gleichwarm':'🔥','äußere Befruchtung':'💧','innere Befruchtung':'🤰','alle Wirbeltiere':'🦴','nur manche':'🔹','Pfoten oder Hufe':'🐾','Flossen':'🐋','Flughäute':'🦇'}[b]||'🧺');
+function drawSort(){const q=Q.q,st=Q.st,pool=st.items.filter(it=>it.at===null),A=Q.answered;
+  $('#sortA').innerHTML=`<div class="chips">${pool.length?pool.map(it=>`<button class="chip ${st.sel===it.i?'sel':''}" onclick="selSort(${it.i})">${esc(it.t)}</button>`).join(''):'<span class="muted">Alle Kärtchen verteilt!</span>'}</div>
+   <div class="bins">${q.bins.map((b,bi)=>`<div class="bin ${st.sel!==null&&!A?'hot':''}" style="border-color:${binC(b)}" onclick="dropSort(${bi})"><span class="bh" style="color:${binC(b)}">${binE(b)} ${esc(b)}</span>
+    ${st.items.filter(it=>it.at===bi).map(it=>`<button class="chip ${A?(it.b===bi?'right':'wrong'):''}" onclick="event.stopPropagation();unSort(${it.i})" ${A?'disabled':''}>${esc(it.t)}${A&&it.b!==bi?' → '+esc(q.bins[it.b]):''}</button>`).join('')}</div>`).join('')}</div>
+   ${A?'':`<div class="actions"><button class="btn" onclick="checkSort()" ${pool.length?'disabled':''}>✔ Prüfen</button></div>`}`;}
+function selSort(i){if(Q.answered)return;Q.st.sel=Q.st.sel===i?null:i;beep('click');drawSort();}
+function dropSort(bi){if(Q.answered||Q.st.sel===null)return;Q.st.items.find(it=>it.i===Q.st.sel).at=bi;Q.st.sel=null;beep('click');drawSort();}
+function unSort(i){if(Q.answered)return;Q.st.items.find(it=>it.i===i).at=null;drawSort();}
+function checkSort(){const wrong=Q.st.items.filter(it=>it.at!==it.b).length;Q.answered=true;drawSort();Q.answered=false;finishQ(wrong===0,wrong?`${wrong} Kärtchen ${wrong===1?'liegt':'liegen'} im falschen Korb.`:null);}
+const MCOL=['#4f9d3a','#e07b2c','#1f78d1','#d24a46','#8e4fd6'];
+function drawMatch(){const st=Q.st,A=Q.answered;const lor=ri=>Object.keys(st.links).find(l=>st.links[l]===ri);
+  $('#matchA').innerHTML=`<div class="match"><div class="col">${st.left.map((l,li)=>{const linked=st.links[li]!==undefined;const cls=A?(st.links[li]===li?'right':'wrong'):(st.sel===li?'sel':'');return `<button class="mitem ${cls}" onclick="selLeft(${li})" ${A?'disabled':''}>${linked?`<span class="tag" style="background:${MCOL[li%5]}">${li+1}</span>`:''}${esc(l.t)}</button>`;}).join('')}</div>
+   <div class="col">${st.right.map(r=>{const l=lor(r.i);const cls=A&&l!==undefined?(+l===r.i?'right':'wrong'):'';return `<button class="mitem ${cls}" onclick="selRight(${r.i})" ${A?'disabled':''}>${l!==undefined?`<span class="tag" style="background:${MCOL[l%5]}">${+l+1}</span>`:''}${esc(r.t)}</button>`;}).join('')}</div></div>
+   ${A?`<div style="margin-top:8px;font-size:14.5px" class="muted">${st.left.filter((l,li)=>st.links[li]!==li).map(l=>`<div>✔ <b>${esc(l.t)}</b> → ${esc(Q.q.pairs[l.i][1])}</div>`).join('')}</div>`:`<div class="actions"><button class="btn" onclick="checkMatch()" ${Object.keys(st.links).length<st.left.length?'disabled':''}>✔ Prüfen</button></div>`}`;}
+function selLeft(li){Q.st.sel=li;beep('click');drawMatch();}
+function selRight(ri){const st=Q.st;if(st.sel===null)return;Object.keys(st.links).forEach(k=>{if(st.links[k]===ri)delete st.links[k];});st.links[st.sel]=ri;st.sel=null;beep('click');drawMatch();}
+function checkMatch(){const st=Q.st;const wrong=st.left.filter((l,li)=>st.links[li]!==li).length;Q.answered=true;drawMatch();Q.answered=false;finishQ(wrong===0,wrong?`${wrong} Verbindung${wrong===1?'':'en'} ${wrong===1?'stimmt':'stimmen'} noch nicht.`:null);}
+const PRAISE=['Super!','Volltreffer!','Genau richtig!','Klasse!','Stark gemacht!','Wie ein Profi!'];
+const COMFORT=['Knapp daneben!','Nicht schlimm – so lernst du!','Fast! Merk dir das:','Lies dir die Erklärung durch:'];
+function finishQ(ok,extra){
+  if(Q.answered)return;Q.answered=true;let gain=0;
+  if(G){if(ok){G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);}else G.streak=0;}
+  const streak=G?G.streak:0;
+  if(ok){gain=5+(streak>=3?2:0)+Q.bonus+(Q.boss?3:0);beep('ok');if(streak>=5)giveBadge('combo5');if(Q.ace)giveBadge('riddler');}else beep('bad');
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="fig">${fig(ok?'happy':'sad')}</div><div class="txt"><b class="h">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]+` +${gain} 🪙`+(streak>=3?` · 🔥 ${streak}er-Serie`:''):COMFORT[Math.floor(Math.random()*COMFORT.length)]}</b>${!ok&&extra?esc(extra)+' ':''}${esc(Q.q.e)}</div></div>
+   <div class="actions"><button class="btn" id="qNext">Weiter ➜</button></div>`;
+  const nb=$('#qNext');nb.onclick=()=>{$('#qov').style.display='none';const cb=Q.onDone;Q=null;cb(ok,gain);};
+  setTimeout(()=>{nb.focus();nb.scrollIntoView({block:'nearest'});},60);
+}
+
+// ---------- Ergebnis ----------
+function viewResult(r){
+  const pct=r.correct/r.total;const stars=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+  const prev=r.mix?0:starsOf(r.id);const bonus=r.mix?0:stars*5;
+  S.coins+=r.coins+bonus;S.earned+=r.coins+bonus;if(!r.mix&&stars>prev)S.stars[r.id]=stars;save();
+  const nb=[];const gb=id=>{const b=giveBadge(id);if(b)nb.push(b);};
+  if(!r.mix&&stars>0)gb('first');if(!r.mix&&stars===3)gb('perfect');if(IDS.every(id=>starsOf(id)>0))gb('all');if(totalStars()>=18)gb('stars18');if(r.boss&&stars>0)gb('boss');if(S.earned>=300)gb('rich');
+  if(stars>0)confetti(stars*35);
+  const m=META[r.id];const i=IDS.indexOf(r.id);const next=i>=0&&i<5?IDS[i+1]:null;
+  const msg=r.mix?`Training geschafft: ${r.correct} von ${r.total} richtig!`:stars===3?'Perfekt! Du kennst dich im Riesenwald richtig gut aus!':stars===2?'Sehr gut! Für 3 Sterne brauchst du mindestens 90 % richtige Antworten.':stars===1?'Geschafft! Der Weg zum nächsten Gebiet ist frei.':'Fast! Für einen Stern brauchst du mindestens die Hälfte richtig. Schau ins Lexikon und versuch es nochmal!';
+  app.innerHTML=topbar()+`<div class="card center" style="max-width:720px;margin:0 auto">
+   <div style="font-size:50px">${m.icon}</div><h2 style="font-size:26px">Ziel erreicht: ${m.name}</h2>
+   ${r.mix?'':`<div class="bigstars">${[0,1,2].map(k=>k<stars?'⭐':'<span style="opacity:.2">⭐</span>').join('')}</div>`}
+   <div class="speech" style="text-align:left;justify-content:center"><div class="fig">${fig(stars>0||r.mix?'happy':'sad')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">${msg}</div></div>
+   <div class="stats"><div class="stat"><b>${r.correct}/${r.total}</b>richtig</div><div class="stat"><b>🪙 ${r.coins}</b>gesammelt</div>${bonus?`<div class="stat"><b>🪙 +${bonus}</b>Sterne-Bonus</div>`:''}<div class="stat"><b>🔥 ${r.maxStreak}</b>beste Serie</div></div>
+   ${nb.map(b=>`<div class="newbadge">${b.e} Neues Abzeichen: <b>${b.n}</b></div>`).join('')}
+   <div class="row" style="margin-top:8px"><button class="btn ${stars>0&&next?'ghost':''}" onclick="route('game','${r.id}')">🔁 Nochmal</button>
+    ${stars>0&&next?`<button class="btn" onclick="route('intro','${next}')">➜ ${META[next].name}</button>`:''}
+    ${stars>0&&r.id==='L6'&&unlocked('L7')?`<button class="btn" onclick="route('intro','L7')">🏔️ Zum Nebelgipfel</button>`:''}
+    <button class="btn orange" onclick="route('shop')">🛍️ Shop</button><button class="btn wood" onclick="route('map')">🗺️ Karte</button></div></div>`;
+}
+
+// ---------- Shop ----------
+function viewShop(){
+  const sec=(slot,title,list)=>`<h3 style="margin:6px 0 2px">${title}</h3><div class="items">${Object.entries(list).map(([k,v])=>{
+    const own=S.owned.includes(slot+':'+k),eq=S.eq[slot]===k;const pv=Object.assign({},S.eq,{[slot]:k});
+    return `<div class="item ${eq?'equipped':''}"><div class="fig">${nuki('happy',pv)}</div><b>${v.n}</b>
+     ${eq?`<button class="on" disabled>Angezogen ✓</button>`:own?`<button class="eq" onclick="equip('${slot}','${k}')">Anziehen</button>`:`<button class="buy" onclick="buy('${slot}','${k}',${v.p})" ${S.coins<v.p?'disabled style="opacity:.5"':''}>🪙 ${v.p} kaufen</button>`}</div>`;}).join('')}</div>`;
+  app.innerHTML=topbar(`<button class="iconbtn" onclick="route('map')">🗺️ Karte</button>`)+`
+   <div class="card"><h2 style="font-size:26px;margin-bottom:10px">🛍️ Wickys Waldladen</h2>
+   <div class="shop"><div class="pv"><div class="fig">${fig('happy')}</div><p style="font-size:18px;margin:6px 0"><b>Dein Guthaben: 🪙 ${S.coins}</b></p><p class="muted">Münzen bekommst du für richtige Antworten in den Wissens-Truhen.</p></div>
+   <div>${sec('hood','🍃 Kapuzen',HOODS)}${sec('hat','🎩 Kopfschmuck',HATS)}${sec('crystal','💎 Stab-Kristalle',CRYS)}</div></div></div>`;
+}
+function buy(slot,k,p){if(S.coins<p)return;S.coins-=p;S.owned.push(slot+':'+k);S.eq[slot]=k;save();beep('badge');confetti(30);giveBadge('shopper');viewShop();}
+function equip(slot,k){S.eq[slot]=k;save();beep('click');viewShop();}
+
+// ---------- Unterlagen ----------
+function viewDocs(){
+  app.innerHTML=topbar(`<button class="iconbtn" onclick="route(S.name?'map':'start')">${S.name?'🗺️ Karte':'🏠'}</button>`)+`<div class="card">
+   <div class="speech" style="margin:0 0 10px"><div class="fig">${fig('happy')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">Hier findest du die Unterlagen zur Forscherwerkstatt. Du kannst sie ansehen, herunterladen oder ausdrucken.</div></div>
+   <div class="docs">${DOCS.map(d=>`<a class="doc" href="${d.f}" target="_blank" rel="noopener" download><span class="e">${d.e}</span><span><b>${d.n}</b><small>${d.d}</small></span><span class="dl">⬇ PDF</span></a>`).join('')}</div>
+   <p class="muted" style="font-size:14px;margin:12px 0 0">Tipp: Den Forscherpass füllst du während der Stationen aus. Im Spiel kannst du dein Wissen danach testen.</p></div>`;
+}
+// ---------- Abzeichen ----------
+function viewBadges(){
+  app.innerHTML=topbar(`<button class="iconbtn" onclick="route('map')">🗺️ Karte</button>`)+`<div class="card"><h2 style="font-size:24px;margin-bottom:12px">🏅 Deine Abzeichen</h2>
+   <div class="badgegrid">${BADGES2.map(b=>`<div class="badge ${S.badges.includes(b.id)?'':'off'}"><div class="e">${b.e}</div><b>${b.n}</b><small>${b.d}</small></div>`).join('')}</div>
+   <h3 style="margin:18px 0 8px">Ränge (verdiente Münzen)</h3><div class="badgegrid">${RANKS2.map(r=>`<div class="badge ${S.earned>=r[0]?'':'off'}"><b>${r[1]}</b><small>ab ${r[0]} Münzen</small></div>`).join('')}</div></div>`;
+}
+
+// ---------- Lexikon ----------
+let lexTab='kenn';
+function lexSeen(k){if(!S.lex.includes(k)){S.lex.push(k);save();if(S.lex.length>=6)giveBadge('reader');}}
+function lexContent(tab){
+  lexSeen(tab);
+  if(tab==='kenn')return `<div class="lex"><h2>🦴 Was ist ein Wirbeltier?</h2><div class="feat">
+    <div style="--c:#357526"><b>Wirbelsäule</b><p>aus vielen einzelnen Wirbeln – das wichtigste Kennzeichen</p></div>
+    <div style="--c:#357526"><b>Innenskelett</b><p>(Endoskelett) aus Knochen und Knorpeln, stützt den ganzen Körper</p></div>
+    <div style="--c:#357526"><b>Zentrales Nervensystem</b><p>Gehirn (geschützt im Schädel) und Rückenmark (geschützt in der Wirbelsäule)</p></div>
+    <div style="--c:#357526"><b>Geschlossener Blutkreislauf</b><p>Herz als Pumpe; transportiert Sauerstoff und Nährstoffe</p></div>
+    <div style="--c:#357526"><b>Atmung</b><p>fast alle mit Lungen oder Kiemen</p></div>
+    <div style="--c:#357526"><b>Gliedmaßen</b><p>Beine, Flügel oder Flossen zur Fortbewegung</p></div></div>
+    <h3>Die 5 Wirbeltierklassen</h3><p>${Object.keys(KL).map(k=>`${KL[k].e} <b>${k}</b>`).join(' · ')}</p>
+    <h3>Und die Wirbellosen?</h3><p>Insekten (z. B. die Heidelibelle), Spinnen, Schnecken und Würmer haben <b>keine Wirbelsäule</b>. Die Heidelibelle hat ein <b>Außenskelett aus Chitin</b> und atmet über <b>Tracheen</b> – sie ist kein Wirbeltier.</p>
+    <h3>Blick in die Evolution</h3><p>Alle Wirbeltiere stammen von gemeinsamen Vorfahren ab, die im Wasser lebten. Über Millionen Jahre haben sie sich an neue Lebensräume angepasst – vom Ozean bis in die Luft.</p></div>`;
+  if(LEX_CLASSES[tab]){const c=LEX_CLASSES[tab],k=KL[tab];return `<div class="lex"><h2><span style="font-size:34px">${k.e}</span> ${tab}</h2><p class="muted">Beispiele: ${c.bsp}</p><div class="feat">${Object.entries(c.f).map(([f,t])=>`<div style="--c:${k.c}"><b>${FEAT_ICON[f]} ${f==='Haut'?'Haut & Körperbedeckung':f==='Skelett'?'Skelett & Fortbewegung':f}</b><p>${esc(t)}</p></div>`).join('')}</div></div>`;}
+  if(tab==='tab'){const rows=['Haut','Atmung','Körperwärme','Fortpflanzung','Skelett'];
+    const sh={Fische:['Knochenschuppen + Schleim','Kiemen','wechselwarm','äußere Befruchtung im Wasser','Gräten, Flossen, Schwimmblase'],Amphibien:['nackte, feuchte Haut','einfache Lungen + Hautatmung','wechselwarm','äußere Befruchtung, Laichballen','lange Hinterbeine, Schwimmhäute'],Reptilien:['trockene Hornschuppen, Häutung','einfache Sacklunge','wechselwarm','innere Befruchtung, Eier in Erdlöchern','Beine seitlich, Schlangen ohne Beine'],'Vögel':['Federkleid, Bürzeldrüse','Lunge + Luftsäcke','gleichwarm (40 °C)','innere Befruchtung, Ei mit Kalkschale','hohle Knochen, Brustbeinkamm, Schnabel'],'Säugetiere':['Haarkleid (Fell)','Lunge mit Lungenbläschen','gleichwarm (37 °C)','innere Befruchtung, Junge im Bauch','Pfoten, Hufe, Flossen, Flughäute']};
+    return `<div class="lex"><h2>📊 Vergleichstabelle</h2><p class="muted">Das Wichtigste aus dem Forscherpass auf einen Blick.</p><div class="scroll"><table class="tbl"><tr><th style="background:#6b4423"></th>${Object.keys(KL).map(k=>`<th style="background:${KL[k].c}">${KL[k].e} ${k}</th>`).join('')}</tr>${rows.map((r,ri)=>`<tr><td class="m">${FEAT_ICON[r]} ${r==='Skelett'?'Skelett & Bewegung':r}</td>${Object.keys(KL).map(k=>`<td>${sh[k][ri]}</td>`).join('')}</tr>`).join('')}</table></div></div>`;}
+  if(tab==='glos')return `<div class="lex gloss"><h2>🔤 Fachbegriffe A–Z</h2><input id="gq" placeholder="🔍 Begriff suchen …" oninput="document.getElementById('gl').innerHTML=glossHTML(this.value)"><div class="gl" id="gl">${glossHTML('')}</div></div>`;
+  if(tab==='test')return `<div class="lex"><h2>✅ Test-Check</h2><p class="muted">Hake ab, was du schon kannst.</p><ul class="check">${CHECK.map((c,i)=>`<li class="${S.check.includes(i)?'done':''}" onclick="toggleCheck(${i},this)">${c}</li>`).join('')}</ul>
+    <h3>Die 5 Stundenfragen – Musterantworten</h3>${STUNDENFRAGEN.map(([f,a],i)=>`<details style="background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0"><summary style="font-weight:600;cursor:pointer;font-size:16px">${i+1}. ${f}</summary><p style="margin:8px 0 0">${a}</p></details>`).join('')}</div>`;
+  return '';
+}
+function glossHTML(f){f=f.toLowerCase();return GLOSS.filter(([t,d])=>!f||t.toLowerCase().includes(f)||d.toLowerCase().includes(f)).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('')||'<p class="muted">Nichts gefunden.</p>';}
+function toggleCheck(i,el){const k=S.check.indexOf(i);if(k>=0)S.check.splice(k,1);else{S.check.push(i);beep('ok');}save();el.classList.toggle('done');if(S.check.length===CHECK.length){confetti(60);toast('🎉 Du bist bereit für den Test!');}}
+function lexTabs(fn){const tabs=[['kenn','🦴 Kennzeichen'],...Object.keys(KL).map(k=>[k,KL[k].e+' '+k]),['tab','📊 Vergleich'],['glos','🔤 A–Z'],['test','✅ Test-Check']];return `<div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${lexTab===k?'on':''}" onclick="${fn}('${k}')">${n}</button>`).join('')}</div>`;}
+function viewLex(){app.innerHTML=topbar(`<button class="iconbtn" onclick="route(S.name?'map':'start')">${S.name?'🗺️ Karte':'🏠'}</button>`)+`<h2 style="color:#fff;font-size:26px;margin-bottom:10px">📖 Waldforscher-Lexikon</h2>`+lexTabs('setLexTab')+`<div class="card">${lexContent(lexTab)}</div>`;}
+function setLexTab(k){lexTab=k;beep('click');viewLex();}
+function openLexOverlay(onClose){
+  const ov=document.createElement('div');ov.className='overlay';ov.id='lexov';
+  const draw=()=>{ov.innerHTML=`<div style="max-width:860px;width:100%"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="color:#fff">📖 Lexikon</h2><button class="btn" style="padding:9px 16px;font-size:16px" id="lexClose">✕ Schließen</button></div>${lexTabs('ovTab')}<div class="card">${lexContent(lexTab)}</div></div>`;
+    ov.querySelector('#lexClose').onclick=()=>{ov.remove();onClose&&onClose();};};
+  window.ovTab=k=>{lexTab=k;beep('click');draw();};draw();document.body.appendChild(ov);
+}
+function pauseLex(){if(!G||G.paused)return;G.paused=true;KEYS={left:false,right:false,jump:false};openLexOverlay(()=>{if(G)G.paused=false;});}
+
+route(S.name?'map':'start');
+</script>
+</body>
+</html>
