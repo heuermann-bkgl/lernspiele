@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Wicky und die Truhen des Riesenwalds</title>
+<title>Wicky und das Geheimnis der Wirbeltiere</title>
 <style>
 :root{--ink:#2b1d12;--muted:#7a6a58;--leaf:#4f9d3a;--leaf2:#357526;--wood:#8a5a2b;--wood2:#5a3519;--gold:#ffc531;--paper:#fffaf0;--ok:#2e9e4f;--bad:#e0504a;--accent:#e07b2c;
  --fisch:#1f78d1;--vogel:#e9811c;--rept:#3b9137;--amph:#10958c;--saeug:#d24a46}
@@ -162,7 +162,7 @@ button,.btn,.iconbtn,.tbtn,.hud,.top,.qov,.qbox,canvas{touch-action:manipulation
 <div id="app"></div>
 <script>
 /* ============================================================
-   Wicky und die Truhen des Riesenwalds – Wirbeltier-Jump&Run (Kl. 5)
+   Wicky und das Geheimnis der Wirbeltiere – ein Jump & Run durch die fünf Wirbeltierklassen
    Eigene Figur und Spielwelt. Läuft offline in jedem Browser.
    Spielstand nur auf diesem Gerät (localStorage), kein Datenversand.
    ============================================================ */
@@ -661,7 +661,7 @@ function route(name,arg){stopGame();current=name;currentArg=arg;window.scrollTo(
 function viewStart(){
   app.innerHTML=`<div class="hero"><div class="fig">${fig('happy')}</div>
    <span class="namechip">🍃 WICKY 🍃</span>
-   <h1>Wicky und die Truhen des <span>Riesenwalds</span></h1>
+   <h1>Wicky und das Geheimnis der <span>Wirbeltiere</span></h1>
    <p>Hallo, ich bin <b>Wicky</b>! Ich wohne in den Baumdörfern des Riesenwalds auf Planet Bio-5. Mit meinem dicken Fell bin ich übrigens ein Säugetier – also ein Wirbeltier! Lauf und spring mit mir durch den Wald, öffne die Wissens-Truhen und sammle Münzen. <b>Keine Eile:</b> Es zählt nur, dass du richtig antwortest!</p></div>
   <div class="card startcard">
    <h2 style="font-size:22px">${S.name?'Schön, dass du wieder da bist, '+esc(S.name)+'!':'Wie heißt du als Waldforscher/in?'}</h2>
