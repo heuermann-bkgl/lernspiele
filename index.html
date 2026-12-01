@@ -3,43 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernspiele</title>
+<title>Lernspiele – Friedrich Heuermann</title>
+<meta name="description" content="Private Sammlung interaktiver Lernspiele und Unterrichtsmaterialien von Friedrich Heuermann.">
 <style>
-:root{--ink:#2b1d12;--muted:#7a6a58;--paper:#fffaf0;--edge:#e9d4ad;--leaf:#4f9d3a;--wood:#8a5a2b}
+:root{--bg:#f6f5f2;--card:#ffffff;--ink:#1f2328;--muted:#5f6670;--line:#e3e1dc;--accent:#2f5d8a;--chip:#eef1f4;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#202327;--ink:#e8eaed;--muted:#a2a9b1;--line:#33373c;--accent:#8db4dc;--chip:#2a2e33;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
 *{box-sizing:border-box}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Fredoka,ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;
- background:radial-gradient(900px 500px at 85% -10%,rgba(255,226,140,.35),transparent 60%),linear-gradient(180deg,#2c5a3c,#163222 75%)}
-main{max-width:960px;margin:0 auto;padding:28px 16px 48px}
-h1{color:#fff;font-size:34px;margin:0 0 6px}
-.sub{color:#e8f0dc;margin:0 0 22px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-a.card{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:3px solid var(--edge);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .15s}
-a.card:hover{transform:translateY(-3px);border-color:#b07a42}
-.ic{font-size:40px;line-height:1}
-.card b{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.logo svg{width:28px;height:28px;color:var(--accent)}
+header nav a{color:var(--muted);text-decoration:none;font-size:15px;margin-left:16px}
+header nav a:hover{color:var(--ink)}
+.hero{padding:40px 0 24px}
+.hero h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);font-size:17px;max-width:640px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 18px}
+.tools input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding-bottom:12px}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);border-top:4px solid var(--c,var(--accent));transition:transform .12s,box-shadow .12s}
+a.card:hover{transform:translateY(-2px)}
+a.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{font-size:30px;line-height:1}
+.pic{margin:-18px -18px 4px;height:150px;border-radius:10px 10px 0 0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--accent)) 14%,var(--card)),color-mix(in srgb,var(--c,var(--accent)) 28%,var(--card)))}
+.pic img{height:138px;width:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.card b{font-size:18px;line-height:1.3}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{background:#efe4cf;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+.tags span{background:var(--chip);color:var(--muted);border-radius:6px;padding:2px 8px;font-size:13px}
 .card p{margin:0;color:var(--muted);font-size:15px}
-.go{margin-top:auto;align-self:flex-start;background:var(--leaf);color:#fff;font-weight:700;border-radius:12px;padding:7px 14px}
-footer{color:rgba(255,255,255,.6);text-align:center;font-size:13px;margin-top:28px;line-height:1.7}footer a{color:#e8f0dc}
+.go{margin-top:auto;padding-top:4px;color:var(--accent);font-weight:600;font-size:15px}
+.empty{color:var(--muted)}
+.about{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start}
+.about svg{flex:0 0 28px;width:28px;height:28px;color:var(--muted);margin-top:2px}
+.about h2{font-size:17px;margin:0 0 4px}
+.about p{margin:0 0 6px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:32px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:18px;padding-bottom:26px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media (max-width:520px){header nav a{margin-left:10px;font-size:14px}.about{flex-direction:column;gap:8px}}
 </style>
 </head>
 <body>
-<main>
- <h1>🌲 Lernspiele</h1>
- <p class="sub">Spielerisch lernen und nachschlagen. Wähle eine Seite aus.</p>
- <div class="grid" id="grid"><p class="sub">Lade …</p></div>
- <footer>Die Spiele speichern Spielstände nur auf deinem Gerät und senden keine Daten.<br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<header><div class="wrap">
+ <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>Lernspiele</a>
+ <nav><a href="#ueber">Über</a><a href="impressum.html">Impressum</a></nav>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <h1>Lernspiele und Materialien für den Unterricht</h1>
+  <p>Interaktive Lernspiele zum Üben, Wiederholen und Nachschlagen – kostenlos, ohne Anmeldung und ohne Werbung.</p>
+ </section>
+ <div class="tools">
+  <input id="q" type="search" placeholder="Suchen nach Titel, Fach oder Thema …" aria-label="Lernspiele durchsuchen">
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="grid" id="grid"><p class="empty">Lade …</p></div>
+ <section class="about" id="ueber">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+  <div>
+   <h2>Ein privates Angebot</h2>
+   <p>Diese Seite betreibe ich, Friedrich Heuermann, als Privatperson. Ich bin Lehrer und entwickle die Lernspiele in meiner Freizeit.</p>
+   <p>Die Seite ist kein Angebot einer Schule, eines Schulträgers oder einer Behörde und wird von diesen weder betrieben noch verantwortet.</p>
+   <p>Die Spiele speichern Spielstände nur auf deinem Gerät und senden keine Daten.</p>
+  </div>
+ </section>
 </main>
+<footer><div class="wrap">
+ <span>© <span id="yr">2026</span> Friedrich Heuermann · privates, nicht-kommerzielles Angebot</span>
+ <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+</div></footer>
 <script>
+document.getElementById('yr').textContent=new Date().getFullYear();
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch('sites.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
-  document.getElementById('grid').innerHTML=list.map(s=>`<a class="card" href="${encodeURI(s.ordner)}/">
-   <span class="ic">${esc(s.icon)}</span><b>${esc(s.titel)}</b>
+const COL={Biologie:'#3f8a4a',Chemie:'#b5582c',Physik:'#5b4fa8',Mathematik:'#2f5d8a',Mathe:'#2f5d8a',Geschichte:'#8a6a2f',Deutsch:'#a33b4f',Englisch:'#2f7f8a',Informatik:'#455a64',IT:'#455a64',Gesundheit:'#c0483b','Ernährung':'#7a8a2f'};
+let ALL=[],fach='';
+function draw(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=ALL.filter(s=>(!fach||s.fach===fach)&&(!q||[s.titel,s.fach,s.stufe,s.thema,s.beschreibung].join(' ').toLowerCase().includes(q)));
+  document.getElementById('grid').innerHTML=list.length?list.map(s=>`<a class="card" href="${encodeURI(s.ordner)}/" style="--c:${COL[s.fach]||'var(--accent)'}">
+   ${s.bild?`<span class="pic"><img src="${encodeURI(s.bild)}" alt="" loading="lazy"></span>`:`<span class="ic" aria-hidden="true">${esc(s.icon)}</span>`}<b>${esc(s.titel)}</b>
    <span class="tags">${[s.fach,s.stufe,s.thema].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
-   <p>${esc(s.beschreibung)}</p><span class="go">Öffnen ➜</span></a>`).join('');
-}).catch(()=>{document.getElementById('grid').innerHTML='<p class="sub">Die Liste konnte nicht geladen werden.</p>';});
+   <p>${esc(s.beschreibung)}</p><span class="go">Öffnen →</span></a>`).join(''):'<p class="empty">Keine passenden Lernspiele gefunden.</p>';
+}
+function chips(){
+  const f=[...new Set(ALL.map(s=>s.fach).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+  const el=document.getElementById('chips');
+  if(f.length<2){el.innerHTML='';return;}
+  el.innerHTML=['',...f].map(x=>`<button class="chip ${x===fach?'on':''}" data-f="${esc(x)}">${x?esc(x):'Alle'}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{fach=b.dataset.f;chips();draw();});
+}
+document.getElementById('q').addEventListener('input',draw);
+fetch('sites.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{ALL=list;chips();draw();})
+ .catch(()=>{document.getElementById('grid').innerHTML='<p class="empty">Die Liste konnte nicht geladen werden.</p>';});
 </script>
 </body>
 </html>

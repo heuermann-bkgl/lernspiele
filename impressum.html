@@ -6,21 +6,23 @@
 <title>Impressum – Lernspiele</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--ink:#2b1d12;--muted:#6f604f;--paper:#fffaf0;--edge:#e9d4ad}
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1f2328;--muted:#5f6670;--line:#e3e1dc;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#202327;--ink:#e8eaed;--muted:#a2a9b1;--line:#33373c;--accent:#8db4dc}}
 *{box-sizing:border-box}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#2c5a3c,#163222 75%);min-height:100vh}
-main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
-.card{background:var(--paper);border:3px solid var(--edge);border-radius:20px;padding:22px 22px 18px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
-h1{margin:0 0 14px;font-size:28px} h2{font-size:19px;margin:22px 0 6px}
-p,li{line-height:1.55;font-size:16px} a{color:#7a4a26}
-.back{display:inline-block;color:#e8f0dc;margin:0 0 14px;text-decoration:none;font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px}
+h1{margin:0 0 14px;font-size:28px} h2{font-size:18px;margin:22px 0 6px}
+p,li{font-size:16px} a{color:var(--accent)}
+.back{display:inline-block;color:var(--muted);margin:0 0 14px;text-decoration:none;font-weight:600}
+.back:hover{color:var(--ink)}
 .small{font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
-<a class="back" href="./">← Zur Übersicht</a>
+<a class="back" href="./">← Alle Lernspiele</a>
 <div class="card">
 <h1>Impressum</h1>
 <h2>Anbieter und verantwortlich für den Inhalt</h2>
@@ -28,7 +30,8 @@ p,li{line-height:1.55;font-size:16px} a{color:#7a4a26}
 <p>E-Mail: <span class="mail"></span></p>
 <p class="small">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG). Verantwortlich für journalistisch-redaktionelle Inhalte nach § 18 Abs. 2 Medienstaatsvertrag (MStV): Friedrich Heuermann, Anschrift wie oben.</p>
 <h2>Über dieses Angebot</h2>
-<p>Dies ist ein privates, nicht-kommerzielles Angebot mit Lernspielen und Unterrichtsmaterialien. Es ist kein Angebot einer Schule oder Behörde.</p>
+<p>Diese Seite ist ein privates, nicht-kommerzielles Angebot von Friedrich Heuermann als Privatperson. Ich bin Lehrer und erstelle die Lernspiele und Materialien in meiner Freizeit.</p>
+<p>Die Seite wird nicht im Auftrag einer Schule, eines Schulträgers oder einer Behörde betrieben. Diese sind für die Inhalte nicht verantwortlich. Verantwortlich ist allein der oben genannte Anbieter.</p>
 <h2>Passwort für die Unterlagen</h2>
 <p>Die Unterlagen zu den Lernspielen (Arbeitsblätter, Tippkarten, Lösungen) sind mit einem Passwort geschützt. Lehrkräfte erhalten das Passwort auf Anfrage per E-Mail an die oben genannte Adresse.</p>
 <h2>Haftung für Inhalte und Links</h2>
@@ -39,6 +42,19 @@ p,li{line-height:1.55;font-size:16px} a{color:#7a4a26}
 </div>
 </main>
 <script>document.querySelectorAll('.mail').forEach(e=>{const a='fheuermann',b='me.com';e.innerHTML='<a href="mailto:'+a+'&#64;'+b+'">'+a+'&#64;'+b+'</a>';});</script>
-<noscript><style>.mail:after{content:"fheuermann (at) me (Punkt) com"}</style></noscript>
+<noscript><style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1f2328;--muted:#5f6670;--line:#e3e1dc;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#202327;--ink:#e8eaed;--muted:#a2a9b1;--line:#33373c;--accent:#8db4dc}}
+*{box-sizing:border-box}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px}
+h1{margin:0 0 14px;font-size:28px} h2{font-size:18px;margin:22px 0 6px}
+p,li{font-size:16px} a{color:var(--accent)}
+.back{display:inline-block;color:var(--muted);margin:0 0 14px;text-decoration:none;font-weight:600}
+.back:hover{color:var(--ink)}
+.small{font-size:14px;color:var(--muted)}
+</style></noscript>
 </body>
 </html>

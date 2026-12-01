@@ -18,9 +18,11 @@ Adresse: https://heuermann-bkgl.github.io/lernspiele/
      "stufe": "Klasse 7",
      "thema": "Zellen",
      "beschreibung": "Ein Satz, worum es geht.",
-     "icon": "🔬"
+     "icon": "🔬",
+     "bild": "zellen-klasse7/vorschau.svg"
    }
    ```
+   `bild` ist freiwillig: ein Vorschaubild für die Kachel (sonst wird das `icon` gezeigt).
 4. Hochladen (commit und push). Nach ein bis zwei Minuten ist die Seite online unter
    `https://heuermann-bkgl.github.io/lernspiele/<ordner>/`.
 
