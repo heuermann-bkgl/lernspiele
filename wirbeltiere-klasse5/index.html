@@ -618,7 +618,7 @@ function giveBadge(id){if(S.badges.includes(id))return null;S.badges.push(id);sa
 
 function topbar(extra=''){
   return `<div class="top"><div class="brand"><span style="width:36px;height:41px;display:inline-block">${fig('happy')}</span>Riesenwald</div>
-   <span class="pill">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}/18</span>${extra}
+   <span class="pill">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}/18</span>${extra}${S.name&&current!=='shop'?`<button class="iconbtn" onclick="route('shop')" title="Shop">🛍️ Shop</button>`:''}
    <button class="iconbtn" onclick="S.sound=!S.sound;save();route(current,currentArg)">${S.sound?'🔊':'🔇'}</button></div>`;
 }
 
