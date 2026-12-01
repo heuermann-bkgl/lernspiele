@@ -158,14 +158,44 @@ h1,h2,h3{margin:0}
    Eigene Figur und Spielwelt. Läuft offline in jedem Browser.
    Spielstand nur auf diesem Gerät (localStorage), kein Datenversand.
    ============================================================ */
-// ---------- Figur: Wicky, Waldwesen vom Riesenwald (eigene Figur) ----------
+// ---------- Figur: Wicky, Waldwesen vom Riesenwald (eigene Figur, Fellstil) ----------
 const HOODS={brown:{n:'Waldmütze',c:'#c0915a',d:'#8a5c2e',p:0},green:{n:'Blatt-Grün',c:'#4f9d3a',d:'#357526',p:0},autumn:{n:'Herbstlaub',c:'#e07b2c',d:'#a9551a',p:40},night:{n:'Nachtblau',c:'#3f6fd1',d:'#2a4c97',p:60},berry:{n:'Beerenlila',c:'#8e4fd6',d:'#6533a3',p:80},gold:{n:'Goldblatt',c:'#e3b522',d:'#b08510',p:150}};
 const CRYS={cyan:{n:'Eiskristall',c:'#4fe3f0',p:0},pink:{n:'Rosenquarz',c:'#ff7ac8',p:30},lime:{n:'Waldjade',c:'#9cf04f',p:30},gold:{n:'Sonnenstein',c:'#ffd23f',p:100}};
 const HATS={none:{n:'Ohne Hut',p:0},acorn:{n:'Eichel-Helm',p:50},flower:{n:'Blumenkranz',p:70},feather:{n:'Federschmuck',p:90},crown:{n:'Waldkrone',p:200}};
+let WK_ID=0;
+const WK_FUR=['#4a2c16','#6b4223','#8f5c33','#b07d4c','#cfa06c'];
+// kurze Fellstriche in einer Ellipse (fließen nach unten/außen); deterministisch
+function wkFur(cx,cy,rx,ry,n,seed,opt){
+  opt=opt||{};let r=seed*9301+49297;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647;};
+  const cols=opt.cols||WK_FUR,w=opt.w||1.3,len=opt.len||5,op=opt.op||.75;let s='';
+  for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*.92,x=cx+Math.cos(a)*rx*d,y=cy+Math.sin(a)*ry*d;
+    const dx=(x-cx)/rx*2.4+(rnd()-.5)*1.6,L=len*(.6+rnd()*.7);
+    s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(dx*.3).toFixed(1)} ${(L*.5).toFixed(1)} ${dx.toFixed(1)} ${L.toFixed(1)}" stroke="${cols[(i*7)%cols.length]}"/>`;}
+  return `<g fill="none" stroke-width="${w}" stroke-linecap="round" opacity="${op}">${s}</g>`;
+}
+// Fellbüschel am Rand (macht den Umriss weich)
+function wkTufts(cx,cy,rx,ry,n,a0,a1,col,seed){
+  let r=seed*7919+13;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647;};let s='';
+  for(let i=0;i<n;i++){const a=(a0+(a1-a0)*(i+.5)/n+(rnd()-.5)*.08)*Math.PI/180,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,
+    ox=Math.cos(a)*(3+rnd()*3),oy=Math.sin(a)*(3+rnd()*3)+1.5;
+    s+=`<path d="M${(x-Math.sin(a)*3).toFixed(1)} ${(y+Math.cos(a)*3).toFixed(1)}L${(x+ox).toFixed(1)} ${(y+oy).toFixed(1)}L${(x+Math.sin(a)*3).toFixed(1)} ${(y-Math.cos(a)*3).toFixed(1)}Z"/>`;}
+  return `<g fill="${col}">${s}</g>`;
+}
+function wkDefs(id,h,cr){
+  return `<defs>
+  <radialGradient id="${id}f" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#a8703e"/><stop offset=".5" stop-color="#7a4a26"/><stop offset="1" stop-color="#4e2d15"/></radialGradient>
+  <radialGradient id="${id}b" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#d9ae78"/><stop offset=".6" stop-color="#ad7843"/><stop offset="1" stop-color="#83552c"/></radialGradient>
+  <radialGradient id="${id}m" cx=".45" cy=".3" r=".85"><stop offset="0" stop-color="#f1d3a5"/><stop offset=".7" stop-color="#d1a674"/><stop offset="1" stop-color="#a77a4c"/></radialGradient>
+  <linearGradient id="${id}h" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${h.c}"/><stop offset=".6" stop-color="${h.c}"/><stop offset="1" stop-color="${h.d}"/></linearGradient>
+  <radialGradient id="${id}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${cr.c}"/><stop offset="1" stop-color="${cr.c}" stop-opacity=".8"/></radialGradient>
+  <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f3018"/><stop offset=".5" stop-color="#8a5c33"/><stop offset="1" stop-color="#4f3018"/></linearGradient>
+  </defs>`;
+}
 function nuki(mood,eq){
   eq=eq||{hood:'brown',crystal:'cyan',hat:'none'};
-  const h=HOODS[eq.hood]||HOODS.brown, cr=CRYS[eq.crystal]||CRYS.cyan;
-  const eyesOpen=(big)=>{const ry=big?10:8.5,rx=big?8.5:7.5;return `<ellipse cx="53" cy="71" rx="${rx}" ry="${ry}" fill="#1d120a"/><ellipse cx="79" cy="71" rx="${rx}" ry="${ry}" fill="#1d120a"/><circle cx="56" cy="67.5" r="2.8" fill="#fff"/><circle cx="82" cy="67.5" r="2.8" fill="#fff"/><circle cx="51" cy="74" r="1.2" fill="#fff"/><circle cx="77" cy="74" r="1.2" fill="#fff"/>`;};
+  const h=HOODS[eq.hood]||HOODS.brown, cr=CRYS[eq.crystal]||CRYS.cyan, id='wk'+(++WK_ID)+'_';
+  const OL='stroke="#3a2212" stroke-width="1.5"';
+  const eyesOpen=(big)=>{const ry=big?10:8.5,rx=big?8.5:7.5;return `<g><ellipse cx="53" cy="71" rx="${rx+1.6}" ry="${ry+1.6}" fill="#e9c99a" opacity=".55"/><ellipse cx="79" cy="71" rx="${rx+1.6}" ry="${ry+1.6}" fill="#e9c99a" opacity=".55"/><ellipse cx="53" cy="71" rx="${rx}" ry="${ry}" fill="#1d120a"/><ellipse cx="79" cy="71" rx="${rx}" ry="${ry}" fill="#1d120a"/><ellipse cx="53" cy="73" rx="${rx*.62}" ry="${ry*.62}" fill="#4a2a14"/><ellipse cx="79" cy="73" rx="${rx*.62}" ry="${ry*.62}" fill="#4a2a14"/><ellipse cx="53" cy="72" rx="${rx*.38}" ry="${ry*.4}" fill="#120a05"/><ellipse cx="79" cy="72" rx="${rx*.38}" ry="${ry*.4}" fill="#120a05"/><circle cx="56" cy="67.5" r="2.9" fill="#fff"/><circle cx="82" cy="67.5" r="2.9" fill="#fff"/><circle cx="51" cy="74.5" r="1.3" fill="#fff"/><circle cx="77" cy="74.5" r="1.3" fill="#fff"/></g>`;};
   const eyes={happy:eyesOpen(false),calm:eyesOpen(false),wow:eyesOpen(true),
     sad:eyesOpen(false)+'<path d="M44 59l13 4M88 59l-13 4" stroke="#3d2410" stroke-width="3" stroke-linecap="round"/>'};
   const mouth={happy:'<path d="M58 91q8 10 16 0z" fill="#6b2a1a"/><path d="M61 93q5 3 10 0" stroke="#e88a7a" stroke-width="2" fill="none"/>',
@@ -177,32 +207,43 @@ function nuki(mood,eq){
   if(eq.hat==='flower'){const cols=['#ff6fae','#ffd23f','#ffffff','#9b7bff','#ff8a3d'];let f='';for(let i=0;i<7;i++){const a=(-160+i*23.3)*Math.PI/180,x=66+44*Math.cos(a),y=62+44*Math.sin(a);f+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${cols[i%5]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#e3a21a"/>`;}hat=f;}
   if(eq.hat==='feather') hat='<path d="M80 24C88 4 102-4 116-9C108 4 96 15 84 27z" fill="#e94f37"/><path d="M82 26C92 10 104 0 114-7" stroke="#8c1d10" stroke-width="1.6" fill="none"/><path d="M76 22C80 8 88 0 98-4C94 6 88 14 80 25z" fill="#ffd23f"/>';
   if(eq.hat==='crown') hat='<path d="M42 32L46 10L57 23L66 5L75 23L86 10L90 32Z" fill="#ffd23f" stroke="#c99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="66" cy="22" r="3.2" fill="#e94f37"/><circle cx="52" cy="26" r="2.4" fill="#4fe3f0"/><circle cx="80" cy="26" r="2.4" fill="#4fe3f0"/>';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 140 160" width="100%" height="100%" role="img" aria-label="Wicky, das Waldwesen">
-  <path d="M114 58L106 146" stroke="#6b4423" stroke-width="5.5" stroke-linecap="round"/>
-  <circle cx="115" cy="47" r="15" fill="${cr.c}" opacity=".28"/>
-  <path d="M115 32l8.5 13-8.5 13-8.5-13z" fill="${cr.c}" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/>
-  <path d="M108 57q7-4 14 0" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="50" cy="143" rx="13" ry="6" fill="#4a2c14"/><ellipse cx="82" cy="143" rx="13" ry="6" fill="#4a2c14"/>
-  <ellipse cx="66" cy="114" rx="33" ry="30" fill="#7a4a26"/>
-  <path d="M35 122l4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 3 8" fill="#7a4a26"/>
-  <ellipse cx="66" cy="118" rx="18" ry="17" fill="#a8723f"/>
-  <path d="M40 98L92 133" stroke="#3d2410" stroke-width="5" stroke-linecap="round"/>
-  <rect x="79" y="121" width="16" height="13" rx="3" fill="#5a3519"/><path d="M79 125h16" stroke="#3d2410" stroke-width="1.5"/>
-  <ellipse cx="34" cy="113" rx="9" ry="13" fill="#6e4220" transform="rotate(22 34 113)"/>
-  <ellipse cx="105" cy="102" rx="9" ry="11" fill="#6e4220"/>
-  <path d="M58 26C60 2 86-4 102 2C92 9 83 17 78 27Z" fill="${h.d}"/>
-  <path d="M68 22C76 11 86 5 98 3" stroke="${h.c}" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <circle cx="66" cy="62" r="44" fill="${h.c}"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 140 160" width="100%" height="100%" role="img" aria-label="Wicky, das Waldwesen">${wkDefs(id,h,cr)}
+  <path d="M114 58L106 146" stroke="url(#${id}s)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M113.5 70l-1.2 10M111 96l-1 9M109 120l-1 8" stroke="#3a2212" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+  <circle cx="115" cy="45" r="17" fill="${cr.c}" opacity=".22"/><circle cx="115" cy="45" r="11" fill="${cr.c}" opacity=".25"/>
+  <path d="M115 30l9 14-9 14-9-14z" fill="url(#${id}c)" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>
+  <path d="M115 30l-9 14h18zM115 30v28" stroke="#fff" stroke-opacity=".45" stroke-width="1" fill="none"/>
+  <path d="M106 58q9-6 18 0M107 54q8 5 16 0" stroke="#5a3519" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="143" rx="13.5" ry="6.5" fill="url(#${id}f)" ${OL}/><ellipse cx="82" cy="143" rx="13.5" ry="6.5" fill="url(#${id}f)" ${OL}/>
+  <path d="M42 145v-3M47 146v-3M77 146v-3M82 146v-3M87 145v-3" stroke="#2c180a" stroke-width="1.4" stroke-linecap="round"/>
+  <ellipse cx="66" cy="114" rx="33" ry="30" fill="url(#${id}f)" ${OL}/>
+  ${wkTufts(66,114,33,30,14,10,170,'#6b4223',3)}
+  ${wkFur(66,112,30,27,70,2)}
+  <ellipse cx="66" cy="118" rx="18" ry="17" fill="url(#${id}b)"/>
+  ${wkFur(66,118,16,15,26,5,{cols:['#e7c493','#c39260','#9c6c3d'],w:1.1,len:4})}
+  <path d="M40 98L92 133" stroke="#3d2410" stroke-width="5.5" stroke-linecap="round"/><path d="M41 97L91 131" stroke="#6e4a2a" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="79" y="121" width="16" height="13" rx="3" fill="#5a3519" ${OL}/><path d="M79 125.5h16" stroke="#3d2410" stroke-width="1.5"/><circle cx="87" cy="128.5" r="1.8" fill="#d9b25a"/>
+  <g transform="rotate(22 34 113)"><ellipse cx="34" cy="113" rx="9.5" ry="13.5" fill="url(#${id}f)" ${OL}/>${wkFur(34,113,8,12,14,7)}</g>
+  <ellipse cx="105" cy="102" rx="9.5" ry="11.5" fill="url(#${id}f)" ${OL}/>${wkFur(105,102,8,10,12,8)}
+  <path d="M58 26C60 2 86-4 102 2C92 9 83 17 78 27Z" fill="url(#${id}h)" stroke="${h.d}" stroke-width="1.5"/>
+  <path d="M68 22C76 11 86 5 98 3" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="102" cy="2" r="4.5" fill="${h.d}"/><circle cx="101" cy="1" r="2" fill="#fff" opacity=".35"/>
+  <circle cx="66" cy="62" r="44" fill="url(#${id}h)" stroke="${h.d}" stroke-width="1.6"/>
+  <path d="M38 34q28-22 56 0" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path d="M66 19V32M66 28l-13-7M66 28l13-7M30 64q8-3 12 4M102 64q-8-3-12 4" stroke="${h.d}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="66" cy="71" rx="31" ry="28" fill="#7a4a26"/>
-  <path d="M37 58l7 4-7 5zM95 58l-7 4 7 5zM56 44l4 6 4-6 4 6 4-6 4 6" fill="#7a4a26"/>
-  <ellipse cx="66" cy="77" rx="24" ry="20" fill="#a8723f"/>
-  <ellipse cx="66" cy="87" rx="13" ry="9" fill="#d6ad7c"/>
+  <circle cx="66" cy="62" r="39.5" fill="none" stroke="${h.d}" stroke-width="1.1" stroke-dasharray="3 3" opacity=".7"/>
+  <ellipse cx="66" cy="71" rx="31" ry="28" fill="url(#${id}f)" ${OL}/>
+  ${wkTufts(66,71,31,28,9,200,340,'#7a4a26',4)}
+  ${wkFur(66,70,28,25,46,9,{len:4})}
+  <ellipse cx="66" cy="77" rx="24" ry="20" fill="url(#${id}b)"/>
+  ${wkFur(66,79,21,16,24,11,{cols:['#e7c493','#c39260','#a87443'],w:1,len:3.5,op:.6})}
+  <ellipse cx="66" cy="87" rx="13" ry="9" fill="url(#${id}m)"/>
   <ellipse cx="43" cy="84" rx="5.5" ry="3.4" fill="#e88a7a" opacity=".55"/><ellipse cx="89" cy="84" rx="5.5" ry="3.4" fill="#e88a7a" opacity=".55"/>
   ${eyes[mood]||eyes.calm}
-  <path d="M61 81q5-3 10 0q-2 5-5 5q-3 0-5-5z" fill="#2a1a0e"/>
+  <path d="M61 81q5-3 10 0q-2 5-5 5q-3 0-5-5z" fill="#2a1a0e"/><ellipse cx="64" cy="81.6" rx="1.8" ry="1" fill="#fff" opacity=".5"/>
   ${mouth[mood]||mouth.calm}
   <path d="M42 99q-5 8 0 15M90 99q5 8 0 15" stroke="${h.d}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M86 112q4-4 8 0q-4 6-8 0z" fill="#5f9a3a" stroke="#3d6b22" stroke-width="1"/><path d="M38 112q4-4 8 0q-4 6-8 0z" fill="#5f9a3a" stroke="#3d6b22" stroke-width="1"/>
   <circle cx="42" cy="116" r="3.4" fill="#8a5a2b"/><circle cx="90" cy="116" r="3.4" fill="#8a5a2b"/>
   ${hat}
   </svg>`;
@@ -211,7 +252,8 @@ function nuki(mood,eq){
 // Seitenansicht (schaut nach rechts) für das Spiel; frame: idle | w1 | w2 | jump
 function nukiSide(frame,eq){
   eq=eq||{hood:'brown',crystal:'cyan',hat:'none'};
-  const h=HOODS[eq.hood]||HOODS.brown, cr=CRYS[eq.crystal]||CRYS.cyan;
+  const h=HOODS[eq.hood]||HOODS.brown, cr=CRYS[eq.crystal]||CRYS.cyan, id='wk'+(++WK_ID)+'_';
+  const OL='stroke="#3a2212" stroke-width="1.5"';
   const F={idle:[[54,143],[80,143],0],w1:[[42,140],[90,143],-6],w2:[[70,143],[62,139],6],jump:[[50,134],[82,132],0]}[frame]||[[54,143],[80,143],0];
   const [bf,ff,sw]=F;
   let hat='';
@@ -219,33 +261,45 @@ function nukiSide(frame,eq){
   if(eq.hat==='flower'){const cols=['#ff6fae','#ffd23f','#ffffff','#9b7bff','#ff8a3d'];let f='';for(let i=0;i<7;i++){const a=(-165+i*22)*Math.PI/180,x=64+42*Math.cos(a),y=60+42*Math.sin(a);f+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${cols[i%5]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#e3a21a"/>`;}hat=f;}
   if(eq.hat==='feather') hat='<path d="M50 22C40 4 26-4 12-8C22 4 34 14 46 26z" fill="#e94f37"/><path d="M48 24C38 8 26 0 14-6" stroke="#8c1d10" stroke-width="1.6" fill="none"/>';
   if(eq.hat==='crown') hat='<path d="M40 30L44 8L55 21L64 3L73 21L84 8L88 30Z" fill="#ffd23f" stroke="#c99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="64" cy="20" r="3.2" fill="#e94f37"/>';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 140 160" width="140" height="160">
-  <ellipse cx="${bf[0]}" cy="${bf[1]}" rx="12" ry="6" fill="#3a2210"/>
-  <ellipse cx="42" cy="110" rx="9" ry="13" fill="#5e381b" transform="rotate(${20+sw} 42 110)"/>
-  <ellipse cx="62" cy="114" rx="30" ry="29" fill="#7a4a26"/>
-  <path d="M34 120l4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 9 4-6 4 8" fill="#7a4a26"/>
-  <ellipse cx="75" cy="118" rx="13" ry="16" fill="#a8723f"/>
-  <path d="M40 96L60 136" stroke="#3d2410" stroke-width="5" stroke-linecap="round"/>
-  <rect x="30" y="118" width="15" height="13" rx="3" fill="#5a3519"/>
-  <ellipse cx="${ff[0]}" cy="${ff[1]}" rx="13" ry="6" fill="#4a2c14"/>
-  <path d="M${104+sw*.3} 54L${98-sw*.3} 146" stroke="#6b4423" stroke-width="5.5" stroke-linecap="round"/>
-  <circle cx="${105+sw*.3}" cy="44" r="14" fill="${cr.c}" opacity=".28"/>
-  <path d="M${105+sw*.3} 30l8 12-8 12-8-12z" fill="${cr.c}" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/>
-  <ellipse cx="96" cy="104" rx="9" ry="11" fill="#6e4220"/>
-  <path d="M46 24C38 4 18-4 4 0C14 8 24 17 32 28Z" fill="${h.d}"/>
-  <path d="M42 22C34 10 22 4 10 2" stroke="${h.c}" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <circle cx="64" cy="60" r="42" fill="${h.c}"/>
+  const sx=sw*.3;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 140 160" width="140" height="160">${wkDefs(id,h,cr)}
+  <ellipse cx="${bf[0]}" cy="${bf[1]}" rx="12.5" ry="6.5" fill="#4a2c16" ${OL}/>
+  <g transform="rotate(${20+sw} 42 110)"><ellipse cx="42" cy="110" rx="9.5" ry="13.5" fill="#5e381b" ${OL}/>${wkFur(42,110,8,12,10,21,{op:.55})}</g>
+  <ellipse cx="62" cy="114" rx="30" ry="29" fill="url(#${id}f)" ${OL}/>
+  ${wkTufts(62,114,30,29,13,15,175,'#6b4223',22)}
+  ${wkFur(62,112,27,26,60,23)}
+  <ellipse cx="75" cy="118" rx="13" ry="16" fill="url(#${id}b)"/>
+  ${wkFur(75,118,11,14,16,24,{cols:['#e7c493','#c39260','#9c6c3d'],w:1.1,len:4})}
+  <path d="M40 96L60 136" stroke="#3d2410" stroke-width="5.5" stroke-linecap="round"/><path d="M41 96L60 133" stroke="#6e4a2a" stroke-width="1.4" stroke-linecap="round"/>
+  <rect x="30" y="118" width="15" height="13" rx="3" fill="#5a3519" ${OL}/><circle cx="37.5" cy="125.5" r="1.7" fill="#d9b25a"/>
+  <ellipse cx="${ff[0]}" cy="${ff[1]}" rx="13.5" ry="6.5" fill="url(#${id}f)" ${OL}/>
+  <path d="M${ff[0]+5} ${ff[1]+2}v-3M${ff[0]+10} ${ff[1]+1}v-3" stroke="#2c180a" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M${104+sx} 54L${98-sx} 146" stroke="url(#${id}s)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="${105+sx}" cy="42" r="16" fill="${cr.c}" opacity=".22"/><circle cx="${105+sx}" cy="42" r="10" fill="${cr.c}" opacity=".25"/>
+  <path d="M${105+sx} 28l8.5 13-8.5 13-8.5-13z" fill="url(#${id}c)" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>
+  <path d="M${96+sx} 54q9-6 18 0" stroke="#5a3519" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="96" cy="104" rx="9.5" ry="11.5" fill="url(#${id}f)" ${OL}/>${wkFur(96,104,8,10,10,25)}
+  <path d="M46 24C38 4 18-4 4 0C14 8 24 17 32 28Z" fill="url(#${id}h)" stroke="${h.d}" stroke-width="1.5"/>
+  <path d="M42 22C34 10 22 4 10 2" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="4" cy="0" r="4.5" fill="${h.d}"/><circle cx="5" cy="-1" r="2" fill="#fff" opacity=".35"/>
+  <circle cx="64" cy="60" r="42" fill="url(#${id}h)" stroke="${h.d}" stroke-width="1.6"/>
+  <path d="M36 34q26-20 54 0" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path d="M34 40q8 6 10 16M30 66q8-2 12 6" stroke="${h.d}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="78" cy="69" rx="26" ry="27" fill="#7a4a26"/>
-  <path d="M54 54l7 4-7 5zM66 42l4 6 4-6 4 6 4-6" fill="#7a4a26"/>
-  <ellipse cx="82" cy="76" rx="20" ry="18" fill="#a8723f"/>
-  <ellipse cx="98" cy="85" rx="13" ry="8.5" fill="#d6ad7c"/>
+  <path d="M50 26a38 38 0 0 0-14 50" stroke="${h.d}" stroke-width="1.1" stroke-dasharray="3 3" fill="none" opacity=".7"/>
+  <ellipse cx="78" cy="69" rx="26" ry="27" fill="url(#${id}f)" ${OL}/>
+  ${wkTufts(78,69,26,27,8,195,330,'#7a4a26',26)}
+  ${wkFur(76,68,23,24,38,27,{len:4})}
+  <ellipse cx="82" cy="76" rx="20" ry="18" fill="url(#${id}b)"/>
+  ${wkFur(82,78,17,14,18,28,{cols:['#e7c493','#c39260','#a87443'],w:1,len:3.5,op:.6})}
+  <ellipse cx="98" cy="85" rx="13" ry="8.5" fill="url(#${id}m)"/>
   <ellipse cx="80" cy="84" rx="5" ry="3.2" fill="#e88a7a" opacity=".55"/>
   <ellipse cx="68" cy="70" rx="5" ry="8" fill="#1d120a"/><circle cx="69.5" cy="66.5" r="1.8" fill="#fff"/>
-  <ellipse cx="89" cy="69" rx="7.5" ry="8.8" fill="#1d120a"/><circle cx="92" cy="65.5" r="2.8" fill="#fff"/><circle cx="87" cy="72.5" r="1.2" fill="#fff"/>
-  <path d="M104 79q5-2 7 2q-1 4-4 4q-3-1-3-6z" fill="#2a1a0e"/>
+  <ellipse cx="89" cy="69" rx="9" ry="10.3" fill="#e9c99a" opacity=".55"/>
+  <ellipse cx="89" cy="69" rx="7.5" ry="8.8" fill="#1d120a"/><ellipse cx="90" cy="71" rx="4.6" ry="5.4" fill="#4a2a14"/><ellipse cx="90" cy="70" rx="2.8" ry="3.4" fill="#120a05"/><circle cx="92" cy="65.5" r="2.8" fill="#fff"/><circle cx="87" cy="72.5" r="1.2" fill="#fff"/>
+  <path d="M104 79q5-2 7 2q-1 4-4 4q-3-1-3-6z" fill="#2a1a0e"/><ellipse cx="106.5" cy="79.8" rx="1.4" ry=".8" fill="#fff" opacity=".5"/>
   <path d="M94 93q5 4 11 0" stroke="#3d2410" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <path d="M58 98q-4 8 0 14" stroke="${h.d}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="58" cy="114" r="3.2" fill="#8a5a2b"/>
+  <path d="M58 98q-4 8 0 14" stroke="${h.d}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M54 111q4-4 8 0q-4 6-8 0z" fill="#5f9a3a" stroke="#3d6b22" stroke-width="1"/><circle cx="58" cy="114" r="3.2" fill="#8a5a2b"/>
   ${hat}
   </svg>`;
 }
@@ -575,11 +629,45 @@ function startGame(){const nm=$('#nm');if(nm){S.name=nm.value.trim()||'Moosfuchs
 
 // ---------- Karte ----------
 const NODES={L1:[110,470],L2:[270,365],L3:[440,455],L4:[585,315],L5:[745,420],L6:[880,265],L7:[700,110]};
-function mapSVG(){
+const mapOrder=Object.keys(NODES);
+let pendingWalk=null;
+function mapBend(i){
+  const [a,b]=NODES[mapOrder[i-1]], [c,d]=NODES[mapOrder[i]];
+  return [(a+c)/2+(i%2?40:-40),(b+d)/2+(i%2?-40:40)];
+}
+function startMapWalk(trip,onArrival){
+  const marker=document.getElementById('mapWicky');
+  const idle=marker.querySelector('.mapIdle'), walker=marker.querySelector('.mapWalker');
+  const frames=walker.children;
+  const [a,b]=NODES[trip.from], [c,d]=NODES[trip.to], [qx,qy]=mapBend(mapOrder.indexOf(trip.to));
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=performance.now()+400, duration=reduced?0:1500;
+  function tick(now){
+    if(!marker.isConnected)return;
+    if(now<start){requestAnimationFrame(tick);return;}
+    const t=duration?Math.min(1,(now-start)/duration):1;
+    const u=t*t*(3-2*t), v=1-u;
+    const x=v*v*a+2*v*u*qx+u*u*c, y=v*v*b+2*v*u*qy+u*u*d;
+    marker.setAttribute('transform','translate('+x+' '+Math.max(104,y-27)+')');
+    idle.style.display=t===1?'':'none';
+    walker.style.display=t===1?'none':'';
+    if(t<1){
+      const step=Math.floor((now-start)/165)%2;
+      frames[0].style.display=step?'none':'';
+      frames[1].style.display=step?'':'none';
+      requestAnimationFrame(tick);
+    }else if(onArrival){
+      setTimeout(()=>{if(marker.isConnected)route('intro',trip.to);},350);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+function mapSVG(trip){
   const r=rng(77);let trees='';
   for(let i=0;i<120;i++){const x=r()*1000,y=r()*600;let near=false;for(const k in NODES){const[nx,ny]=NODES[k];if(Math.hypot(nx-x,ny-y)<70)near=true;}if(near)continue;const s=16+r()*26;const c=['#2f6b3c','#357a42','#3f8a4a','#28603a','#4a9150'][Math.floor(r()*5)];trees+=`<circle cx="${x.toFixed(0)}" cy="${(y+s*.5).toFixed(0)}" r="${(s*.9).toFixed(0)}" fill="#1d4a2b" opacity=".5"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${s.toFixed(0)}" fill="${c}"/><circle cx="${(x-s*.3).toFixed(0)}" cy="${(y-s*.3).toFixed(0)}" r="${(s*.35).toFixed(0)}" fill="#ffffff" opacity=".08"/>`;}
-  const order=['L1','L2','L3','L4','L5','L6','L7'];
-  let path='M'+NODES.L1.join(' ');for(let i=1;i<order.length;i++){const[a,b]=NODES[order[i-1]],[c,d]=NODES[order[i]];path+=` Q${(a+c)/2+(i%2?40:-40)} ${(b+d)/2+(i%2?-40:40)} ${c} ${d}`;}
+  const order=mapOrder;
+  let path='M'+NODES.L1.join(' ');
+  for(let i=1;i<order.length;i++)path+=' Q'+mapBend(i).join(' ')+' '+NODES[order[i]].join(' ');
   let cur=order.find(id=>unlocked(id)&&starsOf(id)===0)||'L7';if(!unlocked(cur))cur='L1';
   let nodes='';
   order.forEach((id,i)=>{const[x,y]=NODES[id],m=META[id],u=unlocked(id),st=starsOf(id);
@@ -590,7 +678,9 @@ function mapSVG(){
      <rect x="${x-78}" y="${y+48}" width="156" height="26" rx="13" fill="#fffaf0" stroke="#6b4423" stroke-width="2"/>
      <text x="${x}" y="${y+66}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#2b1d12">${m.name}</text>
      <text x="${x}" y="${y+93}" text-anchor="middle" font-size="16">${'⭐'.repeat(st)}<tspan opacity=".3">${'⭐'.repeat(3-st)}</tspan></text></g>`;});
-  const[cx,cy]=NODES[cur];
+  const[cx,cy]=NODES[trip?trip.from:cur];
+  const faceLeft=trip&&NODES[trip.to][0]<cx;
+  const walkFrames=trip?['w1','w2'].map(frame=>'<g>'+nukiSide(frame,S.eq)+'</g>').join(''):'';
   return `<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
    <defs><linearGradient id="gmap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a4a"/><stop offset="1" stop-color="#2a6a38"/></linearGradient>
    <radialGradient id="mist" cx=".75" cy=".15" r=".5"><stop offset="0" stop-color="#e8ecff" stop-opacity=".7"/><stop offset="1" stop-color="#e8ecff" stop-opacity="0"/></radialGradient></defs>
@@ -603,10 +693,16 @@ function mapSVG(){
    <path d="${path}" stroke="#6b4423" stroke-width="16" fill="none" stroke-linecap="round"/>
    <path d="${path}" stroke="#e9cf9a" stroke-width="7" fill="none" stroke-dasharray="14 12" stroke-linecap="round"/>
    ${nodes}
-   <svg x="${cx-36}" y="${cy-128}" width="72" height="82"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="1.6s" repeatCount="indefinite"/>${fig('happy').replace('<svg ','<svg x="0" y="0" width="72" height="82" ')}</g></svg>
+   <g id="mapWicky" pointer-events="none" transform="translate(${cx} ${Math.max(104,cy-27)})">
+    <g transform="translate(-36 -82)"><svg width="72" height="82" overflow="visible" viewBox="0 0 140 160">
+     <g class="mapIdle">${fig('happy').replace('width="100%" height="100%"','width="140" height="160"')}</g>
+     <g class="mapWalker" style="display:none" transform="${faceLeft?'translate(140 0) scale(-1 1)':'translate(0 0)'}">${walkFrames}</g>
+    </svg></g></g>
   </svg>`;
 }
-function viewMap(){
+function viewMap(continueTo){
+  const trip=pendingWalk;
+  pendingWalk=null;
   const r=rank();const pct=r.next?Math.round((S.earned-r.min)/(r.next[0]-r.min)*100):100;
   const done=IDS.filter(id=>starsOf(id)>0).length;
   const msg=done===0?`Hallo ${esc(S.name)}! Unser Abenteuer beginnt an der <b>Baumdorf-Lichtung</b>. Für jedes Gebiet brauchst du mindestens einen Stern, dann öffnet sich der Weg.`
@@ -615,10 +711,11 @@ function viewMap(){
   app.innerHTML=topbar(`<button class="iconbtn" onclick="route('start')">🏠</button>`)+`
    <div class="speech"><div class="fig">${fig(done?'happy':'calm')}</div><div class="bubble">${msg}</div></div>
    <div class="rankbar"><div class="lbl"><span>${r.name}</span><span>${r.next?'noch '+(r.next[0]-S.earned)+' Münzen bis '+r.next[1]:'Höchster Rang!'}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
-   <div class="mapwrap">${mapSVG()}</div>
+   <div class="mapwrap">${mapSVG(trip)}</div>
    <div class="lvlist">${['L1','L2','L3','L4','L5','L6','L7'].map((id,i)=>{const m=META[id],u=unlocked(id);return `<button class="lv ${u?'':'locked'}" ${u?`onclick="route('intro','${id}')"`:''}><span class="i" style="background:${u?m.col:'#9aa39a'}">${u?m.icon:'🔒'}</span><span><b>${i+1}. ${m.name}</b><small>${m.sub} · ${'⭐'.repeat(starsOf(id))||'noch keine Sterne'}</small></span></button>`;}).join('')}</div>
    <div class="mapnav"><button class="btn orange" onclick="route('shop')">🛍️ Shop (🪙 ${S.coins})</button><button class="btn wood" onclick="route('lex')">📖 Lexikon</button><button class="btn ghost" onclick="route('badges')">🏅 Abzeichen ${S.badges.length}/${BADGES2.length}</button><button class="btn ghost" onclick="route('intro','MIX')">🎲 Freies Training</button><button class="btn ghost" onclick="route('docs')">📄 Unterlagen</button></div>
    <div class="foot">Forscherwerkstatt Wirbeltiere · Klasse 5 · <a href="#" style="color:inherit" onclick="resetAll();return false">Spielstand löschen</a></div>`;
+  if(trip)startMapWalk(trip,continueTo===trip.to);
 }
 function resetAll(){if(confirm('Willst du deinen ganzen Spielstand löschen?')){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}}
 
@@ -1348,6 +1445,7 @@ function drawAmbCave(x,t,m){m.x+=Math.sin(t/80+m.p)*.4;m.y-=m.v*.15;if(m.y<-5){m
 
 // ---------- Spiel starten ----------
 function viewGame(id){
+  pendingWalk=null;
   WICKY=makeWicky();
   const L=buildLevel(id);
   app.innerHTML=`<div class="hud"><button class="iconbtn" onclick="quitGame()">✕</button><span class="t">${META[id].icon} ${META[id].name}</span>
@@ -1469,8 +1567,12 @@ function finishQ(ok,extra){
 // ---------- Ergebnis ----------
 function viewResult(r){
   const pct=r.correct/r.total;const stars=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
-  const prev=r.mix?0:starsOf(r.id);const bonus=r.mix?0:stars*5;
-  S.coins+=r.coins+bonus;S.earned+=r.coins+bonus;if(!r.mix&&stars>prev)S.stars[r.id]=stars;save();
+  if(r.applied===undefined)r.prevStars=r.mix?0:starsOf(r.id);
+  const prev=r.prevStars;const bonus=r.mix?0:stars*5;
+  if(!r.applied){r.applied=true;S.coins+=r.coins+bonus;S.earned+=r.coins+bonus;if(!r.mix&&stars>prev)S.stars[r.id]=stars;save();}
+  const worldIndex=mapOrder.indexOf(r.id);
+  if(!r.mix && prev===0 && stars>0 && worldIndex>=0 && worldIndex<mapOrder.length-1)
+    pendingWalk={from:r.id,to:mapOrder[worldIndex+1]};
   const nb=[];const gb=id=>{const b=giveBadge(id);if(b)nb.push(b);};
   if(!r.mix&&stars>0)gb('first');if(!r.mix&&stars===3)gb('perfect');if(IDS.every(id=>starsOf(id)>0))gb('all');if(totalStars()>=18)gb('stars18');if(r.boss&&stars>0)gb('boss');if(S.earned>=300)gb('rich');
   if(stars>0)confetti(stars*35);
@@ -1483,8 +1585,8 @@ function viewResult(r){
    <div class="stats"><div class="stat"><b>${r.correct}/${r.total}</b>richtig</div><div class="stat"><b>🪙 ${r.coins}</b>gesammelt</div>${bonus?`<div class="stat"><b>🪙 +${bonus}</b>Sterne-Bonus</div>`:''}<div class="stat"><b>🔥 ${r.maxStreak}</b>beste Serie</div></div>
    ${nb.map(b=>`<div class="newbadge">${b.e} Neues Abzeichen: <b>${b.n}</b></div>`).join('')}
    <div class="row" style="margin-top:8px"><button class="btn ${stars>0&&next?'ghost':''}" onclick="route('game','${r.id}')">🔁 Nochmal</button>
-    ${stars>0&&next?`<button class="btn" onclick="route('intro','${next}')">➜ ${META[next].name}</button>`:''}
-    ${stars>0&&r.id==='L6'&&unlocked('L7')?`<button class="btn" onclick="route('intro','L7')">🏔️ Zum Nebelgipfel</button>`:''}
+    ${stars>0&&next?`<button class="btn" onclick="route('${pendingWalk?.from===r.id?'map':'intro'}','${next}')">➜ ${META[next].name}</button>`:''}
+    ${stars>0&&r.id==='L6'&&unlocked('L7')?`<button class="btn" onclick="route('${pendingWalk?.from===r.id?'map':'intro'}','L7')">🏔️ Zum Nebelgipfel</button>`:''}
     <button class="btn orange" onclick="route('shop')">🛍️ Shop</button><button class="btn wood" onclick="route('map')">🗺️ Karte</button></div></div>`;
 }
 
