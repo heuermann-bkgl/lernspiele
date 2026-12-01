@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressum – Lernspiele</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#2b1d12;--muted:#6f604f;--paper:#fffaf0;--edge:#e9d4ad}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#2c5a3c,#163222 75%);min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:20px;padding:22px 22px 18px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+h1{margin:0 0 14px;font-size:28px} h2{font-size:19px;margin:22px 0 6px}
+p,li{line-height:1.55;font-size:16px} a{color:#7a4a26}
+.back{display:inline-block;color:#e8f0dc;margin:0 0 14px;text-decoration:none;font-weight:600}
+.small{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Zur Übersicht</a>
+<div class="card">
+<h1>Impressum</h1>
+<h2>Anbieter und verantwortlich für den Inhalt</h2>
+<p>Friedrich Heuermann<br>Arndtstr. 23<br>53340 Meckenheim</p>
+<p>E-Mail: <span class="mail"></span></p>
+<p class="small">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG). Verantwortlich für journalistisch-redaktionelle Inhalte nach § 18 Abs. 2 Medienstaatsvertrag (MStV): Friedrich Heuermann, Anschrift wie oben.</p>
+<h2>Über dieses Angebot</h2>
+<p>Dies ist ein privates, nicht-kommerzielles Angebot mit Lernspielen und Unterrichtsmaterialien. Es ist kein Angebot einer Schule oder Behörde.</p>
+<h2>Passwort für die Unterlagen</h2>
+<p>Die Unterlagen zu den Lernspielen (Arbeitsblätter, Tippkarten, Lösungen) sind mit einem Passwort geschützt. Lehrkräfte erhalten das Passwort auf Anfrage per E-Mail an die oben genannte Adresse.</p>
+<h2>Haftung für Inhalte und Links</h2>
+<p>Die Inhalte wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden. Für Inhalte verlinkter fremder Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+<h2>Urheberrecht und Quellen</h2>
+<p>Lernspiele, Grafiken und die Figur „Wicky“ sind eigene Werke. Die Texte der Unterlagen sind leicht abgeändert aus: Markl Biologie 1, Bundesausgabe ab 2014, Schulbuch, Klassen 5/6, Klett Verlag. Die Quellen sind in den Unterlagen angegeben.</p>
+<p class="small">Bei der Erstellung der Inhalte wurde KI (Claude) unterstützend eingesetzt; alle Inhalte wurden geprüft und angepasst.</p>
+</div>
+</main>
+<script>document.querySelectorAll('.mail').forEach(e=>{const a='fheuermann',b='me.com';e.innerHTML='<a href="mailto:'+a+'&#64;'+b+'">'+a+'&#64;'+b+'</a>';});</script>
+<noscript><style>.mail:after{content:"fheuermann (at) me (Punkt) com"}</style></noscript>
+</body>
+</html>

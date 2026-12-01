@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datenschutz – Lernspiele</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#2b1d12;--muted:#6f604f;--paper:#fffaf0;--edge:#e9d4ad}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#2c5a3c,#163222 75%);min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:20px;padding:22px 22px 18px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+h1{margin:0 0 14px;font-size:28px} h2{font-size:19px;margin:22px 0 6px}
+p,li{line-height:1.55;font-size:16px} a{color:#7a4a26}
+.back{display:inline-block;color:#e8f0dc;margin:0 0 14px;text-decoration:none;font-weight:600}
+.small{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Zur Übersicht</a>
+<div class="card">
+<h1>Datenschutzerklärung</h1>
+<h2>1. Verantwortlicher</h2>
+<p>Friedrich Heuermann, Arndtstr. 23, 53340 Meckenheim<br>E-Mail: <span class="mail"></span></p>
+<h2>2. Kurz gesagt</h2>
+<ul>
+<li>Es gibt keine Anmeldung, keine Cookies, kein Tracking und keine Werbung.</li>
+<li>Es werden keine Schriften, Skripte oder Inhalte von fremden Servern nachgeladen.</li>
+<li>Spielstände bleiben auf Ihrem bzw. deinem Gerät.</li>
+</ul>
+<h2>3. Hosting bei GitHub Pages</h2>
+<p>Diese Seiten werden über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seiten verarbeitet GitHub technisch notwendige Daten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs sowie Angaben zu Browser und Betriebssystem. Dies dient der sicheren und stabilen Auslieferung der Seiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem funktionierenden Angebot). Dabei kann eine Übermittlung in die USA stattfinden; GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+<h2>4. Speicherung im Browser (Spielstand)</h2>
+<p>Die Lernspiele speichern Spielstand, Münzen, Einstellungen und den eingegebenen Spielnamen im lokalen Speicher des Browsers (localStorage). Diese Daten verlassen das Gerät nicht und werden nicht an den Anbieter oder Dritte übertragen. Sie können jederzeit über die Browsereinstellungen („Websitedaten löschen“) entfernt werden. Bitte als Spielnamen keinen vollständigen echten Namen verwenden.</p>
+<h2>5. Passwortgeschützte Unterlagen</h2>
+<p>Die Unterlagen werden verschlüsselt ausgeliefert und erst im Browser mit dem eingegebenen Passwort entschlüsselt. Das Passwort wird nicht übertragen und nicht gespeichert.</p>
+<h2>6. Kontakt per E-Mail</h2>
+<p>Wenn Sie per E-Mail Kontakt aufnehmen (z. B. um das Passwort anzufragen), werden Ihre Angaben (E-Mail-Adresse, Name, Inhalt der Nachricht) nur zur Bearbeitung der Anfrage verwendet und anschließend gelöscht, sofern keine Aufbewahrungspflicht besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+<h2>7. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Wenden Sie sich dazu an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW).</p>
+<p class="small">Stand: Dezember 2026</p>
+</div>
+</main>
+<script>document.querySelectorAll('.mail').forEach(e=>{const a='fheuermann',b='me.com';e.innerHTML='<a href="mailto:'+a+'&#64;'+b+'">'+a+'&#64;'+b+'</a>';});</script>
+<noscript><style>.mail:after{content:"fheuermann (at) me (Punkt) com"}</style></noscript>
+</body>
+</html>

@@ -4,14 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Wicky und die Truhen des Riesenwalds</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2b1d12;--muted:#7a6a58;--leaf:#4f9d3a;--leaf2:#357526;--wood:#8a5a2b;--wood2:#5a3519;--gold:#ffc531;--paper:#fffaf0;--ok:#2e9e4f;--bad:#e0504a;--accent:#e07b2c;
  --fisch:#1f78d1;--vogel:#e9811c;--rept:#3b9137;--amph:#10958c;--saeug:#d24a46}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 85% -10%,#7fbf8a55,transparent 60%),linear-gradient(180deg,#1f4a33,#14301f 70%,#0f2418);background-attachment:fixed;overflow-x:hidden}
+body{font-family:Fredoka,ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 85% -10%,#7fbf8a55,transparent 60%),linear-gradient(180deg,#1f4a33,#14301f 70%,#0f2418);background-attachment:fixed;overflow-x:hidden}
 #app{max-width:1100px;margin:0 auto;padding:12px 14px 40px;min-height:100vh}
 button{font-family:inherit;cursor:pointer;border:none}
 .top{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:12px;flex-wrap:wrap}
@@ -148,6 +146,12 @@ h1,h2,h3{margin:0}
 @media(max-width:700px){.touch{position:static;padding:10px 6px;background:#3a2a1a}.touch .tbtn{background:#6b4423;border-color:#b07a42}.touch .tbtn.on{background:#8a5a2b}.qov{position:fixed;z-index:30}.gamewrap{overflow:visible}}
 .rot{display:none;color:#ffe9b0;text-align:center;font-size:14px;margin:6px 0}
 @media(max-width:700px) and (orientation:portrait){.rot{display:block}}
+.lock{background:#fff8e8;border:2px dashed #c9a46a;border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.lock h3{margin:0 0 6px;font-size:19px}.lock p{margin:0 0 10px;font-size:15px;line-height:1.45}
+.lock form{display:flex;gap:8px;flex-wrap:wrap}.lock input{flex:1;min-width:180px;font-family:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #e2cfa9;outline:none;background:#fff}
+.lock .err{color:#b3261e;font-weight:600;margin:8px 0 0;font-size:15px}.lock a{color:#7a4a26;font-weight:600}
+.doc.locked{opacity:.55;pointer-events:none}.doc.locked .dl{background:#9a8a74}
+.legal{text-align:center;padding:18px 12px 22px;font-size:13px;color:#cfe0c4}.legal a{color:#e8f0dc;margin:0 6px}
 </style>
 </head>
 <body>
@@ -434,7 +438,7 @@ const LEVELS = [
 // ---------- Lexikon ----------
 const LEX_CLASSES={
  Fische:{bsp:'Forelle, Clownfisch, Buntbarsch, Dornauge',
-  f:{Haut:'Flache Knochenschuppen wie Dachziegel, darüber eine Schleimschicht. Mit der Körperform verringert sie den Wasserwiderstand.',
+  f:{Haut:'Flache Knochenschuppen wie Dachziegel, darüber eine Schleimschicht. Zusammen mit der Stromlinienform verringert sie den Wasserwiderstand: Fische schwimmen schnell und energiesparend.',
      Atmung:'Kiemen mit vielen Kiemenblättchen (große Oberfläche). Sie nehmen den im Wasser gelösten Sauerstoff auf. Maul und Kiemendeckel öffnen und schließen sich.',
      'Körperwärme':'Wechselwarm. Im Winter Kältestarre am Grund von Teich oder See, im Frühling wieder aktiv.',
      Fortpflanzung:'Äußere Befruchtung: Weibchen und Männchen geben Eizellen und Spermienzellen gleichzeitig ins Wasser ab.',
@@ -454,8 +458,8 @@ const LEX_CLASSES={
  'Vögel':{bsp:'Amsel, Weißkopfseeadler, Huhn',
   f:{Haut:'Federkleid aus mehr als 1000 Deckfedern (wie Dachziegel). Gefiederpflege mit Fett aus der Bürzeldrüse → wasserdicht.',
      Atmung:'Kleine, aber sehr leistungsfähige Lunge mit Luftsäcken (bis in die Knochen). Die Luft strömt beim Ein- und Ausatmen immer in derselben Richtung.',
-     'Körperwärme':'Gleichwarm, etwa 40 °C. Daunen = luftgefüllte, wärmende „Unterwäsche“. Schwungfedern, Steuerfedern, Deckfedern.',
-     Fortpflanzung:'Innere Befruchtung. Die Eizelle nimmt Dotter auf, dann bilden sich Eiklar und Kalkschale. Einen Tag nach der Befruchtung wird das Ei gelegt.',
+     'Körperwärme':'Gleichwarm, etwa 40 °C. Daunen = luftgefüllte, isolierende „Unterwäsche“. Federn dienen zum Fliegen, Wärmen, Schmücken und Tarnen (Schwungfedern, Steuerfedern, Deckfedern).',
+     Fortpflanzung:'Innere Befruchtung. Die Eizelle nimmt Dotter auf, dann bilden sich Eiklar und Kalkschale. Einen Tag nach der Befruchtung wird das Ei gelegt. Das Junge entwickelt sich im Ei und schlüpft.',
      Skelett:'Leicht und stabil: hohle Knochen mit Knochenbälkchen, dünne Schädelknochen, Hornschnabel statt Zähnen. Wirbel verwachsen, Brustbeinkamm mit Flugmuskeln, beweglicher Hals.'}},
  'Säugetiere':{bsp:'Mensch, Katze, Delfin, Wal, Fledermaus, Giraffe',
   f:{Haut:'Haarkleid (Fell) als isolierende Schutzschicht – wenig Wärmeverlust.',
@@ -520,18 +524,29 @@ const CHECK=[
  'Ich kann die fünf Stundenfragen beantworten.'
 ];
 const STUNDENFRAGEN=[
- ['Warum kann die Eidechse stundenlang in der Sonne liegen, während der Frosch vertrocknen würde?','Die trockenen Hornschuppen der Eidechse schützen vor Verdunstung. Die dünne, nackte Haut des Frosches muss feucht bleiben (auch für die Hautatmung) und trocknet in der Sonne aus.'],
- ['Warum muss ein Delfin auftauchen, ein Fisch aber nicht?','Der Delfin ist ein Säugetier und atmet mit Lungen, er hat keine Kiemen. Der Fisch nimmt mit seinen Kiemen den im Wasser gelösten Sauerstoff auf.'],
- ['Warum ist die Eidechse am Morgen träge, die Katze aber flink?','Die Eidechse ist wechselwarm: Am kühlen Morgen ist ihr Körper kalt, sie muss sich erst in der Sonne aufwärmen. Die Katze ist gleichwarm: Sie erzeugt Wärme aus der Nahrung, ihr Fell isoliert – sie ist immer etwa 37 °C warm.'],
- ['Wie unterscheidet sich die Fortpflanzung von Fischen und Amphibien von der der anderen Klassen?','Fische und Amphibien haben eine äußere Befruchtung im Wasser. Reptilien, Vögel und Säugetiere haben eine innere Befruchtung im Körper des Weibchens.'],
- ['Welche gemeinsamen Grundbausteine hat das Skelett aller Wirbeltiere?','Wirbelsäule, Schädel und Knochen (Innenskelett), dazu Rippen und meist vier Gliedmaßen (bei Fischen Flossen).']
+ ["Warum kann die Eidechse stundenlang in der heißen Sonne liegen, während der Frosch im trockenen Gras vertrocknen würde?","Die Eidechse hat eine trockene Schuppenhaut aus festen <b>Hornschuppen</b>. Sie schützt vor <b>Verdunstung</b>, deshalb verliert die Eidechse kaum Wasser. Die <b>dünne, nackte Haut</b> des Frosches muss dagegen immer <b>feucht</b> sein (auch für die Hautatmung). In der Sonne trocknet sie aus."],
+ ["Warum muss ein Delfin immer wieder auftauchen, während ein Fisch das ganze Leben unter Wasser bleiben kann?","Der Delfin ist ein <b>Säugetier</b>. Er atmet mit <b>Lungen</b> und hat keine Kiemen, darum muss er zum Luftholen auftauchen. Der Fisch atmet mit <b>Kiemen</b> und nimmt den im Wasser <b>gelösten Sauerstoff</b> auf."],
+ ["Warum bewegt sich eine Eidechse am kühlen Morgen erst ganz träge, während eine Katze schon flitzend über die Wiese springt?","Die Eidechse ist <b>wechselwarm</b>: Ihre Körpertemperatur folgt der Außentemperatur. Am kühlen Morgen ist sie kalt und langsam und muss sich erst in der Sonne aufwärmen. Die Katze ist <b>gleichwarm</b>: Sie erzeugt Wärme aus der <b>Nahrung</b>, das <b>Fell isoliert</b>. So hat sie immer etwa 37 °C und ist sofort aktiv."],
+ ["Wie unterscheidet sich die Fortpflanzung von Fischen und Amphibien von der der anderen Wirbeltierklassen?","Bei Fischen und Amphibien werden die Eizellen <b>außerhalb des Körpers im Wasser</b> befruchtet (<b>äußere Befruchtung</b>). Bei Reptilien, Vögeln und Säugetieren findet die Befruchtung <b>im Körper des Weibchens</b> statt (<b>innere Befruchtung</b>)."],
+ ["Welche gemeinsamen Grundbausteine hat das Skelett aller Wirbeltiere?","Alle Wirbeltiere haben ein <b>Innenskelett</b> aus Knochen mit einer <b>Wirbelsäule</b> und einem <b>Schädel</b>. Dazu kommen <b>Rippen</b> und meist <b>vier Gliedmaßen</b> (bei Fischen Flossen)."]
 ];
 
 
+const PROFI_LOES=[
+ ["Station 1 · Profi","Wirbeltier-Detektiv","<b>Regenwurm:</b> wirbellos – keine Wirbelsäule, kein Innenskelett. · <b>Pinguin:</b> Vogel – Wirbelsäule, Federkleid, legt Eier mit Kalkschale (Flügel werden zum Schwimmen genutzt). · <b>Blindschleiche:</b> Reptil – Wirbelsäule, trockene Hornschuppen; sie hat keine Beine wie eine Schlange, ist aber eine Echse. · <b>Weinbergschnecke:</b> wirbellos – keine Wirbelsäule; das Gehäuse ist kein Knochenskelett. · <b>Wal:</b> Säugetier – Wirbelsäule, atmet mit Lungen, Junge wachsen im Bauch der Mutter heran.<br><b>Zusatz:</b> Das Innenskelett stützt den ganzen Körper von innen. Mit spezialisierten Organen für Atmung, Blutkreislauf und Bewegung können Wirbeltiere größer und komplexer gebaut sein."],
+ ["Station 2 · Profi","Federn, Schuppen, Fell","<b>a)</b> Ohne Fett aus der Bürzeldrüse wird das Gefieder nicht wasserdicht. Die Federn saugen sich voll Wasser, der Vogel wird nass, schwer und kühlt aus. · <b>b)</b> Die Schuppenhaut der Schlange wächst nicht mit, deshalb muss sie die zu klein gewordene Haut abstreifen (Häutung). Das Fell eines Hundes wächst mit, weil Haare ständig nachwachsen. · <b>c)</b> Reptilien: Hornschuppen schützen vor Verdunstung – Leben in Wüsten möglich. Amphibien brauchen feuchte, schattige Orte, weil ihre nackte Haut sonst austrocknet."],
+ ["Station 3 · Profi","Lungen-Ranking","<b>a)</b> Kleinste Oberfläche: Amphibien (glatte „Luftballons“) → Reptilien (Sack mit Falten) → größte: Säugetiere (Millionen Lungenbläschen). · <b>b)</b> Säugetiere sind gleichwarm und brauchen sehr viel Energie, also auch sehr viel Sauerstoff. Reptilien bewegen sich oft langsam, ihnen reicht die einfache Lunge. Amphibien gleichen die kleine Lunge durch Hautatmung aus. · <b>c)</b> In der Vogellunge strömt die Luft immer in dieselbe Richtung, frische und verbrauchte Luft vermischen sich nicht. So bekommt der Vogel beim anstrengenden Fliegen besonders viel Sauerstoff."],
+ ["Station 4 · Profi","Temperatur-Kurven","<b>a)</b> Die Kurve der <b>Katze</b> ist fast eine waagerechte Linie bei etwa 37 °C. Die Kurve der <b>Eidechse</b> folgt ungefähr der Lufttemperatur: morgens niedrig, mittags hoch (durch Sonnenbad etwas höher als die Luft), abends wieder niedrig. · <b>b)</b> Die Katze muss ihre Körpertemperatur ständig selbst „heizen“, auch wenn es kalt ist. Die Wärme stammt aus der Nahrung, deshalb muss sie viel mehr fressen. Die Eidechse lässt sich von der Sonne wärmen und spart so Energie. · <b>c)</b> Im Winter wäre es zu kalt: Die Körpertemperatur der Eidechse sinkt, sie fällt in Kältestarre im Boden und kann nicht jagen."],
+ ["Station 5 · Profi","Viele Eier oder wenige Junge?","<b>a)</b> Vermutung: Bei der äußeren Befruchtung im Wasser werden viele Eizellen nicht befruchtet. Viele Eier und Jungfische werden gefressen. Nur wenn sehr viele Eier gelegt werden, überleben genug. Säugetiere schützen ihr Junges im Bauch der Mutter, deshalb reichen wenige Junge. · <b>b)</b> Froscheier haben keine feste Schale und die Befruchtung findet außen im Wasser statt. Darum muss der Grasfrosch zum Laichen ins Wasser. · <b>c)</b> Reihenfolge: Paarung → Befruchtung der Eizelle im Weibchen → Eizelle nimmt Dotter auf → Eiklar und Kalkschale werden gebildet → Ei wird gelegt → Junges entwickelt sich im Ei und schlüpft."],
+ ["Station 6 · Profi","Gebaut für …","<b>a)</b> hohle Knochen mit Knochenbälkchen → Fliegen (leicht und stabil) · Schwimmhäute → Schwimmen · Schwimmblase → Schweben im Wasser · Panzer → Schutz · verlängerte Fingerknochen mit Flughaut → Fliegen · lange, kräftige Hinterbeine → Springen. · <b>b)</b> Gemeinsam: Beide fliegen mit umgebauten Vordergliedmaßen und haben ein Knochenskelett. Unterschied: Beim Vogel bilden <b>Schwungfedern</b> die Tragfläche, bei der Fledermaus eine <b>Flughaut</b>, die zwischen den verlängerten Fingerknochen gespannt ist. · <b>c)</b> Der Wal ist ein Säugetier (Lungen, keine Kiemen, Junge im Bauch). Seine Flossen sind umgebaute Gliedmaßen, die an das Leben im Wasser angepasst sind."]
+];
+
 const DOCS=[
+ {f:'Bio_Klasse5_Forscherwerkstatt_Wirbeltiere_Neufassung.pdf',e:'📘',n:'Arbeitsmaterial Forscherwerkstatt',d:'Informationstext, Übersicht, Ideenblatt, Forscherpass und Stationen 2 bis 6'},
  {f:'Bio_Klasse5_Forscherwerkstatt_Wirbeltiere_Tippkarten_Profiaufgaben.pdf',e:'💡',n:'Tippkarten und Profi-Aufgaben',d:'Hilfen, wenn du nicht weiterkommst, und Extra-Aufgaben für Schnelle'},
  {f:'Bio_Klasse5_Forscherwerkstatt_Wirbeltiere_Loesung_Kontrollstation.pdf',e:'✅',n:'Kontrollstation (Lösungen)',d:'Ausgefüllte Übersicht, Forscherpass und Musterlösungen'}
 ];
+const DOCS_ENC=true, LEGAL=true, DOC_ITER=250000;
 
 
 // ---------- Welt & Level-Daten ----------
@@ -676,7 +691,7 @@ function mapSVG(trip){
      <circle class="base" cx="${x}" cy="${y}" r="${id==='L7'?46:40}" fill="${u?m.col:'#7d8a7a'}" stroke="#fff8e1" stroke-width="6"/>
      <text x="${x}" y="${y+12}" text-anchor="middle" font-size="34">${u?m.icon:'🔒'}</text>
      <rect x="${x-78}" y="${y+48}" width="156" height="26" rx="13" fill="#fffaf0" stroke="#6b4423" stroke-width="2"/>
-     <text x="${x}" y="${y+66}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#2b1d12">${m.name}</text>
+     <text x="${x}" y="${y+66}" text-anchor="middle" font-family="Fredoka,ui-rounded,Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="700" font-size="15" fill="#2b1d12">${m.name}</text>
      <text x="${x}" y="${y+93}" text-anchor="middle" font-size="16">${'⭐'.repeat(st)}<tspan opacity=".3">${'⭐'.repeat(3-st)}</tspan></text></g>`;});
   const[cx,cy]=NODES[trip?trip.from:cur];
   const faceLeft=trip&&NODES[trip.to][0]<cx;
@@ -1605,12 +1620,41 @@ function buy(slot,k,p){if(S.coins<p)return;S.coins-=p;S.owned.push(slot+':'+k);S
 function equip(slot,k){S.eq[slot]=k;save();beep('click');viewShop();}
 
 // ---------- Unterlagen ----------
+let DOC_URLS=null;
+function mailLink(){const a='fheuermann',b='me.com';return `<a href="mailto:${a}&#64;${b}?subject=${encodeURIComponent('Passwort Lernspiel Wirbeltiere')}">${a}&#64;${b}</a>`;}
+async function unlockDocs(pw){
+  const enc=new TextEncoder(),out={};
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  for(const d of DOCS){
+    const r=await fetch(d.f+'.enc');if(!r.ok)throw new Error('net');
+    const buf=new Uint8Array(await r.arrayBuffer());
+    const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:buf.slice(8,16),iterations:DOC_ITER,hash:'SHA-256'},base,384));
+    const key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-CBC',false,['decrypt']);
+    let pt;try{pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-CBC',iv:bits.slice(32,48)},key,buf.slice(16)));}catch(e){throw new Error('pw');}
+    if(String.fromCharCode(pt[0],pt[1],pt[2],pt[3])!=='%PDF')throw new Error('pw');
+    out[d.f]=URL.createObjectURL(new Blob([pt],{type:'application/pdf'}));
+  }
+  DOC_URLS=out;
+}
+async function tryUnlock(ev){
+  ev.preventDefault();const inp=document.getElementById('docpw'),err=document.getElementById('docerr'),btn=document.getElementById('docbtn');
+  if(!inp.value)return false;btn.disabled=true;btn.textContent='⏳ Prüfe …';err.textContent='';
+  try{await unlockDocs(inp.value);beep('ok');viewDocs();}
+  catch(e){btn.disabled=false;btn.textContent='🔓 Entsperren';err.textContent=e.message==='pw'?'Das Passwort stimmt nicht. Bitte noch einmal versuchen.':'Die Unterlagen konnten nicht geladen werden. Bitte die Seite neu laden.';beep('bad');}
+  return false;
+}
 function viewDocs(){
+  const locked=DOCS_ENC&&!DOC_URLS;
+  const lock=locked?`<div class="lock"><h3>🔒 Geschützte Unterlagen</h3>
+   <p>Die Unterlagen sind mit einem Passwort geschützt. Lehrkräfte erhalten das Passwort per E-Mail bei Friedrich Heuermann: ${mailLink()} (siehe <a href="../impressum.html">Impressum</a>).</p>
+   <form onsubmit="return tryUnlock(event)"><input id="docpw" type="password" placeholder="Passwort eingeben" autocomplete="current-password" aria-label="Passwort"><button class="btn" id="docbtn" style="padding:10px 16px;font-size:16px">🔓 Entsperren</button></form><div class="err" id="docerr" role="alert"></div></div>`:'';
+  const href=d=>DOC_URLS?DOC_URLS[d.f]:d.f;
   app.innerHTML=topbar(`<button class="iconbtn" onclick="route(S.name?'map':'start')">${S.name?'🗺️ Karte':'🏠'}</button>`)+`<div class="card">
    <div class="speech" style="margin:0 0 10px"><div class="fig">${fig('happy')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">Hier findest du die Unterlagen zur Forscherwerkstatt. Du kannst sie ansehen, herunterladen oder ausdrucken.</div></div>
-   <div class="docs">${DOCS.map(d=>`<a class="doc" href="${d.f}" target="_blank" rel="noopener" download><span class="e">${d.e}</span><span><b>${d.n}</b><small>${d.d}</small></span><span class="dl">⬇ PDF</span></a>`).join('')}</div>
+   ${lock}<div class="docs">${DOCS.map(d=>`<a class="doc ${locked?'locked':''}" href="${locked?'#':href(d)}" target="_blank" rel="noopener" ${locked?'tabindex="-1" aria-disabled="true"':`download="${d.f}"`}><span class="e">${d.e}</span><span><b>${d.n}</b><small>${d.d}</small></span><span class="dl">${locked?'🔒 PDF':'⬇ PDF'}</span></a>`).join('')}</div>
    <p class="muted" style="font-size:14px;margin:12px 0 0">Tipp: Den Forscherpass füllst du während der Stationen aus. Im Spiel kannst du dein Wissen danach testen.</p></div>`;
 }
+if(typeof LEGAL!=='undefined'&&LEGAL){addEventListener('DOMContentLoaded',()=>{const f=document.createElement('div');f.className='legal';f.innerHTML='<a href="../">Alle Lernspiele</a>·<a href="../impressum.html">Impressum</a>·<a href="../datenschutz.html">Datenschutz</a>';document.body.appendChild(f);});}
 // ---------- Abzeichen ----------
 function viewBadges(){
   app.innerHTML=topbar(`<button class="iconbtn" onclick="route('map')">🗺️ Karte</button>`)+`<div class="card"><h2 style="font-size:24px;margin-bottom:12px">🏅 Deine Abzeichen</h2>
@@ -1623,15 +1667,16 @@ let lexTab='kenn';
 function lexSeen(k){if(!S.lex.includes(k)){S.lex.push(k);save();if(S.lex.length>=6)giveBadge('reader');}}
 function lexContent(tab){
   lexSeen(tab);
-  if(tab==='kenn')return `<div class="lex"><h2>🦴 Was ist ein Wirbeltier?</h2><div class="feat">
+  if(tab==='kenn')return `<div class="lex"><h2>🦴 Was ist ein Wirbeltier?</h2><p><b>Wirbeltiere sind</b> Tiere, die eine <b>Wirbelsäule</b> aus vielen einzelnen Wirbeln besitzen. Sie ist Teil des <b>Innenskeletts</b> (Endoskelett) aus Knochen und Knorpeln. Wirbeltiere haben ein geschütztes <b>zentrales Nervensystem</b>, einen <b>geschlossenen Blutkreislauf</b> mit Herz und spezialisierte Organe für Atmung, Blutkreislauf und Bewegung.</p><div class="feat">
     <div style="--c:#357526"><b>Wirbelsäule</b><p>aus vielen einzelnen Wirbeln – das wichtigste Kennzeichen</p></div>
     <div style="--c:#357526"><b>Innenskelett</b><p>(Endoskelett) aus Knochen und Knorpeln, stützt den ganzen Körper</p></div>
     <div style="--c:#357526"><b>Zentrales Nervensystem</b><p>Gehirn (geschützt im Schädel) und Rückenmark (geschützt in der Wirbelsäule)</p></div>
     <div style="--c:#357526"><b>Geschlossener Blutkreislauf</b><p>Herz als Pumpe; transportiert Sauerstoff und Nährstoffe</p></div>
     <div style="--c:#357526"><b>Atmung</b><p>fast alle mit Lungen oder Kiemen</p></div>
-    <div style="--c:#357526"><b>Gliedmaßen</b><p>Beine, Flügel oder Flossen zur Fortbewegung</p></div></div>
-    <h3>Die 5 Wirbeltierklassen</h3><p>${Object.keys(KL).map(k=>`${KL[k].e} <b>${k}</b>`).join(' · ')}</p>
-    <h3>Und die Wirbellosen?</h3><p>Insekten (z. B. die Heidelibelle), Spinnen, Schnecken und Würmer haben <b>keine Wirbelsäule</b>. Die Heidelibelle hat ein <b>Außenskelett aus Chitin</b> und atmet über <b>Tracheen</b> – sie ist kein Wirbeltier.</p>
+    <div style="--c:#357526"><b>Gliedmaßen</b><p>Beine, Flügel oder Flossen zur Fortbewegung</p></div>
+    <div style="--c:#357526"><b>Spezialisierte Organe</b><p>für Atmung, Blutkreislauf und Bewegung – darum meist größer und komplexer gebaut als Wirbellose</p></div></div>
+    <h3>Die 5 Wirbeltierklassen – mit Beispielen</h3><div class="feat">${Object.keys(KL).map(k=>`<div style="--c:${KL[k].c}"><b>${KL[k].e} ${k}</b><p>${LEX_CLASSES[k].bsp}</p></div>`).join('')}</div><p><b>Wirbellose</b> (Beispiele): Heidelibelle und andere Insekten, Spinnen, Schnecken, Regenwürmer.</p>
+    <h3>Gehört die Heidelibelle zu den Wirbeltieren?</h3><p>Insekten (z. B. die Heidelibelle), Spinnen, Schnecken und Würmer haben <b>keine Wirbelsäule</b>. Die Heidelibelle hat ein <b>Außenskelett aus Chitin</b> und atmet über <b>Tracheen</b> – sie ist kein Wirbeltier.</p>
     <h3>Blick in die Evolution</h3><p>Alle Wirbeltiere stammen von gemeinsamen Vorfahren ab, die im Wasser lebten. Über Millionen Jahre haben sie sich an neue Lebensräume angepasst – vom Ozean bis in die Luft.</p></div>`;
   if(LEX_CLASSES[tab]){const c=LEX_CLASSES[tab],k=KL[tab];return `<div class="lex"><h2><span style="font-size:34px">${k.e}</span> ${tab}</h2><p class="muted">Beispiele: ${c.bsp}</p><div class="feat">${Object.entries(c.f).map(([f,t])=>`<div style="--c:${k.c}"><b>${FEAT_ICON[f]} ${f==='Haut'?'Haut & Körperbedeckung':f==='Skelett'?'Skelett & Fortbewegung':f}</b><p>${esc(t)}</p></div>`).join('')}</div></div>`;}
   if(tab==='tab'){const rows=['Haut','Atmung','Körperwärme','Fortpflanzung','Skelett'];
@@ -1640,11 +1685,12 @@ function lexContent(tab){
   if(tab==='glos')return `<div class="lex gloss"><h2>🔤 Fachbegriffe A–Z</h2><input id="gq" placeholder="🔍 Begriff suchen …" oninput="document.getElementById('gl').innerHTML=glossHTML(this.value)"><div class="gl" id="gl">${glossHTML('')}</div></div>`;
   if(tab==='test')return `<div class="lex"><h2>✅ Test-Check</h2><p class="muted">Hake ab, was du schon kannst.</p><ul class="check">${CHECK.map((c,i)=>`<li class="${S.check.includes(i)?'done':''}" onclick="toggleCheck(${i},this)">${c}</li>`).join('')}</ul>
     <h3>Die 5 Stundenfragen – Musterantworten</h3>${STUNDENFRAGEN.map(([f,a],i)=>`<details style="background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0"><summary style="font-weight:600;cursor:pointer;font-size:16px">${i+1}. ${f}</summary><p style="margin:8px 0 0">${a}</p></details>`).join('')}</div>`;
+  if(tab==='profi')return `<div class="lex"><h2>🚀 Lösungen der Profi-Aufgaben</h2><p class="muted">Erst selbst probieren, dann aufklappen und vergleichen.</p>${PROFI_LOES.map(([s,q,a])=>`<details style="background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0"><summary style="font-weight:600;cursor:pointer;font-size:16px">${s}: ${q}</summary><p style="margin:8px 0 0;line-height:1.5">${a.replace(/ · /g,'<br>')}</p></details>`).join('')}</div>`;
   return '';
 }
 function glossHTML(f){f=f.toLowerCase();return GLOSS.filter(([t,d])=>!f||t.toLowerCase().includes(f)||d.toLowerCase().includes(f)).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('')||'<p class="muted">Nichts gefunden.</p>';}
 function toggleCheck(i,el){const k=S.check.indexOf(i);if(k>=0)S.check.splice(k,1);else{S.check.push(i);beep('ok');}save();el.classList.toggle('done');if(S.check.length===CHECK.length){confetti(60);toast('🎉 Du bist bereit für den Test!');}}
-function lexTabs(fn){const tabs=[['kenn','🦴 Kennzeichen'],...Object.keys(KL).map(k=>[k,KL[k].e+' '+k]),['tab','📊 Vergleich'],['glos','🔤 A–Z'],['test','✅ Test-Check']];return `<div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${lexTab===k?'on':''}" onclick="${fn}('${k}')">${n}</button>`).join('')}</div>`;}
+function lexTabs(fn){const tabs=[['kenn','🦴 Kennzeichen'],...Object.keys(KL).map(k=>[k,KL[k].e+' '+k]),['tab','📊 Vergleich'],['glos','🔤 A–Z'],['test','✅ Test-Check'],['profi','🚀 Profi-Lösungen']];return `<div class="tabs">${tabs.map(([k,n])=>`<button class="tab ${lexTab===k?'on':''}" onclick="${fn}('${k}')">${n}</button>`).join('')}</div>`;}
 function viewLex(){app.innerHTML=topbar(`<button class="iconbtn" onclick="route(S.name?'map':'start')">${S.name?'🗺️ Karte':'🏠'}</button>`)+`<h2 style="color:#fff;font-size:26px;margin-bottom:10px">📖 Waldforscher-Lexikon</h2>`+lexTabs('setLexTab')+`<div class="card">${lexContent(lexTab)}</div>`;}
 function setLexTab(k){lexTab=k;beep('click');viewLex();}
 function openLexOverlay(onClose){

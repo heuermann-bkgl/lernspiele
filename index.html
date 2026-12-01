@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lernspiele</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2b1d12;--muted:#7a6a58;--paper:#fffaf0;--edge:#e9d4ad;--leaf:#4f9d3a;--wood:#8a5a2b}
 *{box-sizing:border-box}
-body{margin:0;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+body{margin:0;font-family:Fredoka,ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;
  background:radial-gradient(900px 500px at 85% -10%,rgba(255,226,140,.35),transparent 60%),linear-gradient(180deg,#2c5a3c,#163222 75%)}
 main{max-width:960px;margin:0 auto;padding:28px 16px 48px}
 h1{color:#fff;font-size:34px;margin:0 0 6px}
@@ -23,7 +21,7 @@ a.card:hover{transform:translateY(-3px);border-color:#b07a42}
 .tags span{background:#efe4cf;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
 .card p{margin:0;color:var(--muted);font-size:15px}
 .go{margin-top:auto;align-self:flex-start;background:var(--leaf);color:#fff;font-weight:700;border-radius:12px;padding:7px 14px}
-footer{color:rgba(255,255,255,.6);text-align:center;font-size:13px;margin-top:28px}
+footer{color:rgba(255,255,255,.6);text-align:center;font-size:13px;margin-top:28px;line-height:1.7}footer a{color:#e8f0dc}
 </style>
 </head>
 <body>
@@ -31,7 +29,7 @@ footer{color:rgba(255,255,255,.6);text-align:center;font-size:13px;margin-top:28
  <h1>🌲 Lernspiele</h1>
  <p class="sub">Spielerisch lernen und nachschlagen. Wähle eine Seite aus.</p>
  <div class="grid" id="grid"><p class="sub">Lade …</p></div>
- <footer>Die Spiele speichern Spielstände nur auf deinem Gerät und senden keine Daten.</footer>
+ <footer>Die Spiele speichern Spielstände nur auf deinem Gerät und senden keine Daten.<br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 </main>
 <script>
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
