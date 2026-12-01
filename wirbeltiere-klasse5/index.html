@@ -613,7 +613,27 @@ function unlockAudio(){if(!S.sound)return;try{if(!AC||AC.state==='closed')AC=new
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudio();});
 function confetti(n=70){const cols=['#ffc531','#5fb447','#e07b2c','#4fe3f0','#ff7ac8','#fff'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800);}}
-function toast(html){const t=document.createElement('div');t.className='toast';t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function audioOK(){if(!S.sound)return false;try{if(!AC||AC.state==='closed')AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running'&&AC.resume)AC.resume();return true;}catch(e){return false;}}
+function noiseBuf(sec){const b=AC.createBuffer(1,Math.floor(AC.sampleRate*sec),AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
+function sfx(kind,arg){
+  if(!audioOK())return;try{const t=AC.currentTime;
+  if(kind==='splash'){ // Platsch: Rauschen mit fallendem Filter + Blubbern
+    const n=AC.createBufferSource();n.buffer=noiseBuf(.7);const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(260,t+.6);
+    const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.65);n.connect(f);f.connect(g);g.connect(AC.destination);n.start(t);n.stop(t+.7);
+    for(let i=0;i<4;i++){const o=AC.createOscillator(),og=AC.createGain(),s=t+.18+i*.09+Math.random()*.04;o.type='sine';o.frequency.setValueAtTime(380+Math.random()*260,s);o.frequency.exponentialRampToValueAtTime(900+Math.random()*300,s+.06);og.gain.setValueAtTime(.08,s);og.gain.exponentialRampToValueAtTime(.001,s+.07);o.connect(og);og.connect(AC.destination);o.start(s);o.stop(s+.08);}
+  }
+  if(kind==='fall'){ // Sturz: fallender Pfeifton
+    const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(1100,t);o.frequency.exponentialRampToValueAtTime(140,t+.75);g.gain.setValueAtTime(.12,t);g.gain.setValueAtTime(.12,t+.55);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.82);
+  }
+  if(kind==='thud'){ // dumpfer Aufprall
+    const n=AC.createBufferSource();n.buffer=noiseBuf(.3);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=180;const g=AC.createGain();g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);n.connect(f);f.connect(g);g.connect(AC.destination);n.start(t);n.stop(t+.3);
+    const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(45,t+.2);og.gain.setValueAtTime(.3,t);og.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(og);og.connect(AC.destination);o.start(t);o.stop(t+.24);
+  }
+  if(kind==='ping'){ // Richtungs-Piep, arg = Nähe 0..1
+    const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=520+arg*700;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.1);
+  }}catch(e){}
+}
+function toast(html,ms){const t=document.createElement('div');t.className='toast';t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.remove(),ms||2600);}
 function giveBadge(id){if(S.badges.includes(id))return null;S.badges.push(id);save();beep('badge');const b=BADGES2.find(x=>x.id===id);toast(`${b.e} Neues Abzeichen: ${b.n}!`);return b;}
 
 function topbar(extra=''){
@@ -1086,7 +1106,7 @@ function render(){
   for(const s of G.signs)drawSign(x,s);
   if(G.inCave)drawCaveParts(x,t);else drawGate(x,G.gate,G.chests);
   for(const c of G.coins){if(!c.taken&&c.x>cam-30&&c.x<cam+W+30)drawCoin(x,c.x,c.y+Math.sin(t/20+c.x)*3,t);}
-  for(const c of G.chests)drawChest(x,c,t);
+  for(const c of G.chests){if(c.hidden)continue;if(c.drop<0){x.save();x.translate(0,c.drop);drawChute(x,c,t);drawChest(x,c,t);x.restore();}else drawChest(x,c,t);}
   drawPlayer(x);
   G.parts.forEach(q=>{x.globalAlpha=Math.min(1,q.life/14);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill();});x.globalAlpha=1;
   if(T.water){const wy=GROUND+36;const g=x.createLinearGradient(0,wy,0,H);g.addColorStop(0,T.water+'dd');g.addColorStop(1,T.water);x.fillStyle=g;x.fillRect(cam-10,wy,W+20,H-wy);
@@ -1109,6 +1129,15 @@ function drawSign(x,s){
 function drawCoin(x,cx,cy,t){const sx=Math.abs(Math.cos(t/14+cx*.01));x.save();x.translate(cx,cy);x.scale(Math.max(.15,sx),1);
   x.fillStyle='#c98a00';x.beginPath();x.arc(0,0,11,0,7);x.fill();x.fillStyle='#ffd23f';x.beginPath();x.arc(0,0,9,0,7);x.fill();
   x.fillStyle='#e8a800';x.beginPath();x.moveTo(0,-5);x.quadraticCurveTo(5,0,0,6);x.quadraticCurveTo(-5,0,0,-5);x.fill();x.restore();}
+function drawChute(x,c,t){
+  const cx=c.x+Math.sin(t/14+c.x)*3,top=c.y-150,r=46;
+  x.strokeStyle='rgba(60,40,20,.75)';x.lineWidth=1.5;x.beginPath();
+  [-r+4,-r/3,r/3,r-4].forEach(dx=>{x.moveTo(cx+dx,top);x.lineTo(c.x+(dx<0?-18:18),c.y-30);});x.stroke();
+  const cols=['#e94f37','#fff3c4','#e94f37','#fff3c4','#e94f37','#fff3c4'];
+  for(let i=0;i<6;i++){const a0=Math.PI+i*Math.PI/6,a1=a0+Math.PI/6;x.fillStyle=cols[i];x.beginPath();x.moveTo(cx,top);x.arc(cx,top,r,a0,a1);x.closePath();x.fill();}
+  x.strokeStyle='#8c1d10';x.lineWidth=2;x.beginPath();x.arc(cx,top,r,Math.PI,0);x.stroke();
+  x.fillStyle='rgba(140,29,16,.35)';x.beginPath();x.ellipse(cx,top,r,7,0,0,Math.PI);x.fill();
+}
 function drawChest(x,c,t){
   const cx=c.x,by=c.y;
   if(c.state==='closed'){const a=.25+.12*Math.sin(t/18);const g=x.createRadialGradient(cx,by-20,4,cx,by-20,56);g.addColorStop(0,`rgba(255,220,120,${a+.2})`);g.addColorStop(1,'rgba(255,220,120,0)');x.fillStyle=g;x.fillRect(cx-60,by-80,120,90);}
@@ -1311,14 +1340,20 @@ function step(){
   if(Math.abs(p.vx)>.4&&p.on)p.anim+=.25;
   if(p.squash>0)p.squash--;
   const wat=THEMES[G.theme].water;
-  if(wat&&p.y>GROUND+40&&!p.splash){p.splash=true;beep('splash');for(let i=0;i<16;i++)G.parts.push({x:p.x,y:GROUND+38,vx:Math.random()*6-3,vy:-3-Math.random()*4,g:.3,life:30,c:'rgba(225,242,255,.95)',r:3.5});}
+  if(wat&&p.y>GROUND+40&&!p.splash){p.splash=true;sfx('splash');for(let i=0;i<16;i++)G.parts.push({x:p.x,y:GROUND+38,vx:Math.random()*6-3,vy:-3-Math.random()*4,g:.3,life:30,c:'rgba(225,242,255,.95)',r:3.5});}
+  if(!wat&&p.y>GROUND+70&&!p.fallSnd&&!(G.hole&&!G.inCave&&p.x>G.hole.x-14&&p.x<G.hole.x+G.hole.w+14)){p.fallSnd=true;sfx('fall');}
   if(G.hole&&!G.inCave&&p.y>H+30&&p.x>G.hole.x-14&&p.x<G.hole.x+G.hole.w+14){enterCave();return;}
-  if(p.y>H+(wat?20:120)){p.splash=false;G.fade=40;p.x=G.check.x;p.y=G.check.y;p.vx=0;p.vy=0;G.texts.push({x:p.x,y:p.y-90,s:'Hoppla! 🍃',life:70,c:'#fff'});}
+  if(p.y>H+(wat?20:120)){if(p.fallSnd)sfx('thud');p.splash=false;p.fallSnd=false;G.fade=40;p.x=G.check.x;p.y=G.check.y;p.vx=0;p.vy=0;G.texts.push({x:p.x,y:p.y-90,s:'Hoppla! 🍃',life:70,c:'#fff'});}
   if(G.inCave&&G.exit&&Math.abs(p.x-G.exit.x)<34&&p.on){exitCave();return;}
   // Münzen
   for(const c of G.coins){if(!c.taken&&Math.abs(c.x-p.x)<26&&Math.abs(c.y-(p.y-28))<36){c.taken=true;G.coinsGot++;beep('coin');sparkle(c.x,c.y,'#ffd23f');hud();}}
   // Truhen
-  for(const c of G.chests){if(c.state==='closed'&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openChest(c);break;}}
+  for(const c of G.chests){if(c.drop<0){c.drop=Math.min(0,c.drop+3.4);continue;}if(c.state==='closed'&&!c.hidden&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openChest(c);break;}}
+  // Richtungs-Piep: läuft Wicky auf die nächste Fallschirm-Truhe zu?
+  if(G.rescues&&!G.inCave){const open=G.chests.filter(c=>c.para&&c.state==='closed'&&!(c.drop<0));
+    if(open.length){const tg=open.reduce((a,c)=>Math.abs(c.x-p.x)<Math.abs(a.x-p.x)?c:a),dx=tg.x-p.x,dist=Math.abs(dx);
+      G.guideT=(G.guideT||0)-1;
+      if(dist>40&&Math.abs(p.vx)>.8&&Math.sign(p.vx)===Math.sign(dx)&&G.guideT<=0){const near=Math.max(0,1-dist/2400);sfx('ping',near);G.guideT=Math.round(10+44*(1-near));}}}
   // Tor
   const done=G.chests.every(c=>c.state!=='closed');
   if(!G.inCave&&Math.abs(p.x-G.gate.x)<40){if(done){finishLevel();return;}else if(G.gateHint<=0){G.gateHint=180;const open=G.chests.filter(c=>c.state==='closed');const onlyCave=open.length===1&&open[0].cave;
@@ -1463,13 +1498,14 @@ function viewGame(id){
   pendingWalk=null;
   WICKY=makeWicky();
   const L=buildLevel(id);
+  L.qPool=(id==='L7'?lvl('L7').q:id==='MIX'?[]:lvl(id).q).filter(q=>!L.chests.some(c=>c.q===q));
   app.innerHTML=`<div class="hud"><button class="iconbtn" onclick="quitGame()">✕</button><span class="t">${META[id].icon} ${META[id].name}</span>
     <span class="pill" id="hCoins">🪙 0</span><span class="pill" id="hChest">🧰 0/${L.chests.length}</span><span class="pill" id="hOk">✅ 0</span>
     ${L.boss?'':`<button class="iconbtn" onclick="pauseLex()">📖</button>`}<button class="iconbtn" id="sndBtn" onclick="S.sound=!S.sound;save();this.textContent=S.sound?'🔊':'🔇'">${S.sound?'🔊':'🔇'}</button></div>
    <div class="gamewrap" id="gw"><canvas id="cv"></canvas>
     <div class="touch" id="touch"><div class="grp"><button class="tbtn" data-k="left">◀</button><button class="tbtn" data-k="right">▶</button></div><div class="grp"><button class="tbtn" data-k="jump" style="width:76px;height:76px">⤒</button></div></div>
     <div class="qov" id="qov"><div class="qbox" id="qbox"></div></div></div>
-   <div class="rot">📱↻ Tipp: Halte dein Handy quer, dann ist die Welt größer!</div><div class="help">← → laufen · Leertaste / ↑ springen · Berühre eine Truhe, um sie zu öffnen. Am Baumhaus-Tor endet das Gebiet.${L.boss?' Auf dem Nebelgipfel ist eine Truhe gut versteckt …':''}</div>`;
+   <div class="rot">📱↻ Tipp: Halte dein Handy quer, dann ist die Welt größer!</div><div class="help">← → laufen · Leertaste / ↑ springen · Berühre eine Truhe, um sie zu öffnen. Am Baumhaus-Tor endet das Gebiet. Für das nächste Gebiet brauchst du mindestens die Hälfte richtige Antworten.${L.boss?' Auf dem Nebelgipfel ist eine Truhe gut versteckt …':''}</div>`;
   const cv=$('#cv');const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
   G=Object.assign(L,{ctx,running:true,paused:false,t:0,cam:0,
     p:{x:80,y:GROUND,vx:0,vy:0,on:true,onPl:null,face:1,anim:0,squash:0,coyote:0,buf:0},
@@ -1509,8 +1545,24 @@ function openChest(c){
     G.check={x:c.x+50,y:c.y};
     if(ok){G.correct++;G.coinsGot+=gain;for(let i=0;i<Math.min(gain,10);i++)G.parts.push({x:c.x,y:c.y-40,vx:Math.random()*6-3,vy:-4-Math.random()*4,g:.25,life:40,c:'#ffd23f',r:5});G.texts.push({x:c.x,y:c.y-100,s:`+${gain} 🪙`,life:70,c:'#ffe27a'});beep('coin');}
     else G.texts.push({x:c.x,y:c.y-100,s:'Weiter geht’s!',life:60,c:'#fff'});
-    hud();G.paused=false;
+    hud();G.paused=false;checkRescue();
   });
+}
+// Weniger als die Hälfte richtig, aber alle Truhen offen → neue Truhen per Fallschirm
+function checkRescue(){
+  if(G.mix||!G.chests.every(c=>c.state!=='closed'))return;
+  const tot=G.chests.length;if(G.correct/tot>=.5)return;
+  const need=Math.max(1,tot-2*G.correct);
+  const pool=shuffle(G.qPool),wrongQ=shuffle(G.chests.filter(c=>c.state==='wrong').map(c=>c.q)),qs=[];
+  while(qs.length<need)qs.push(pool.length?pool.pop():wrongQ[qs.length%wrongQ.length]);
+  G.qPool=pool;
+  const spots=shuffle(G.chests.filter(c=>!c.cave&&!c.hidden&&c.state!=='closed'));
+  qs.forEach((q,i)=>{const s=spots[i%spots.length];if(i<spots.length)s.hidden=true;
+    G.chests.push({x:s.x+(i>=spots.length?44:0),y:s.y,q,state:'closed',pop:0,para:true,drop:-560-i*70});});
+  G.rescues=(G.rescues||0)+1;
+  beep('boing');hud();
+  toast(`🪂 Noch nicht genug richtig (${G.correct} von ${tot}). Du brauchst mindestens die Hälfte! Wicky schickt dir ${need} neue Truhe${need>1?'n':''} per Fallschirm. Hör gut hin: Ein Piepen zeigt dir, dass du in die richtige Richtung läufst.`,6500);
+  G.texts.push({x:G.p.x,y:G.p.y-130,s:`🪂 ${need} neue Truhe${need>1?'n':''}!`,life:200,c:'#fff3c4'});
 }
 function finishLevel(){
   G.running=false;beep('win');
