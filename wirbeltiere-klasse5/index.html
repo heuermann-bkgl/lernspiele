@@ -905,7 +905,7 @@ function viewIntro(id){
    <p class="muted" style="font-size:17px;margin:2px 0 14px">${m.sub}</p>
    ${m.intro?`<div class="speech" style="text-align:left;justify-content:center"><div class="fig">${fig(boss?'wow':'happy')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">${m.intro}</div></div>`:''}
    <div class="stats"><div class="stat"><b>${hut?'📜':'🧰'} ${n}</b>${hut?'Forscher-Zettel':'Wissens-Truhen'}${boss?' (1 versteckt)':''}</div><div class="stat"><b>${heartStr(S.lives)}</b>Leben</div><div class="stat"><b>🪙 5</b>pro richtige Antwort</div>${mix?'':`<div class="stat"><b>${starStr(starsOf(id))}</b>Bestwert</div>`}</div>
-   <p style="font-size:16px;margin:6px 0 14px">⌨️ <b>← →</b> laufen · <b>Leertaste</b> oder <b>↑</b> springen &nbsp;|&nbsp; 📱 Tasten unten im Bild<br><span class="muted">Fällst du ins Wasser oder in eine Schlucht, kostet das ein ❤️ – du startest an der letzten Truhe neu. Auch eine falsche Antwort kostet ein ❤️. Sind alle Leben weg, holst du dir im Himmels-Level neue.</span></p>
+   <p style="font-size:16px;margin:6px 0 14px">⌨️ <b>← →</b> laufen · <b>Leertaste</b> oder <b>↑</b> springen &nbsp;|&nbsp; 📱 Tasten unten im Bild<br><span class="muted">Fällst du ins Wasser oder in eine Schlucht, kostet das ein ❤️ – du startest an der letzten Truhe neu. Auch eine falsche Antwort kostet ein ❤️. Sind alle Leben weg, holst du dir im Himmels-Level neue.<br>🤖 Vorsicht, Mini-Roboter! Springst du von oben drauf, gibt’s eine 🪙. Berührst du sie von der Seite, kostet das ein ❤️.</span></p>
    <div class="row"><button class="btn" onclick="route('game','${id}')">▶ Los geht’s!</button>${boss?'':`<button class="btn wood" onclick="openLexOverlay()">📖 Erst nachlesen</button>`}</div>
   </div>`;
 }
@@ -1256,7 +1256,7 @@ function render(){
   for(const c of G.coins){if(!c.taken&&c.x>cam-30&&c.x<cam+W+30)drawCoin(x,c.x,c.y+Math.sin(t/20+c.x)*3,t);}
   for(const c of G.chests){if(c.hidden)continue;if(c.note){drawNote(x,c,t);continue;}if(c.drop<0){x.save();x.translate(0,c.drop);drawChute(x,c,t);drawChest(x,c,t);x.restore();}else drawChest(x,c,t);}
   if(G.inSky&&G.skyChests)for(const c of G.skyChests){if(c.drop<0){x.save();x.translate(0,c.drop);drawChute(x,c,t);drawChest(x,c,t);x.restore();}else drawChest(x,c,t);}
-  drawPlayer(x);drawPet(x);
+  drawBots(x,t);if(!(G.p.inv>0&&G.t%8<4))drawPlayer(x);drawPet(x);
   G.parts.forEach(q=>{x.globalAlpha=Math.min(1,q.life/14);x.fillStyle=q.c;x.beginPath();if(q.leaf){x.ellipse(q.x,q.y,q.r,q.r*.5,q.life*.2,0,7);x.fill();}else if(q.ring){x.strokeStyle=q.c;x.lineWidth=1.5;x.arc(q.x,q.y,q.r,0,7);x.stroke();}else{x.arc(q.x,q.y,q.r,0,7);x.fill();}});x.globalAlpha=1;
   if(T.water){const wy=GROUND+36;const g=x.createLinearGradient(0,wy,0,H);g.addColorStop(0,T.water+'dd');g.addColorStop(1,T.water);x.fillStyle=g;x.fillRect(cam-10,wy,W+20,H-wy);
     x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(let y=wy+6;y<H;y+=14){for(let k=-1;k<9;k++){const lx=cam+k*130+((t*.6+y*7)%130);x.beginPath();x.moveTo(lx,y);x.lineTo(lx+40,y);x.stroke();}}}
@@ -1503,6 +1503,7 @@ function step(){
     for(const c of G.skyChests){if(c.drop<0){c.drop=Math.min(0,c.drop+3.4);continue;}if(c.state==='closed'&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openSkyChest(c);return;}}}
   // Münzen
   for(const c of G.coins){if(!c.taken&&Math.abs(c.x-p.x)<26&&Math.abs(c.y-(p.y-28))<36){c.taken=true;G.coinsGot++;beep('coin');sparkle(c.x,c.y,'#ffd23f');hud();}}
+  if(botTick(p))return;
   // Truhen
   for(const c of G.chests){if(c.cool>0){c.cool--;continue;}if(c.drop<0){c.drop=Math.min(0,c.drop+3.4);continue;}if(c.state==='closed'&&!c.hidden&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openChest(c);break;}}
   // Richtungs-Piep: läuft Wicky auf die nächste Fallschirm-Truhe zu?
@@ -1662,12 +1663,12 @@ function viewGame(id){
    <div class="gamewrap" id="gw"><canvas id="cv"></canvas>
     <div class="touch" id="touch"><div class="grp"><button class="tbtn" data-k="left">◀</button><button class="tbtn" data-k="right">▶</button></div><div class="grp"><button class="tbtn" data-k="jump" style="width:76px;height:76px">⤒</button></div></div>
     <div class="qov" id="qov"><div class="qbox" id="qbox"></div></div></div>
-   <div class="rot">📱↻ Tipp: Halte dein Handy quer, dann ist die Welt größer!</div><div class="help">← → laufen · Leertaste / ↑ springen · ${L.bonus?'Hüpf in der richtigen Reihenfolge auf die Schilder – jeder richtige Sprung schaltet Münzen frei. Danach öffnet sich das Tor.':(L.hut?'Berühre einen Zettel und sortiere ihn ins richtige Fach des Regals. Am Tor endet die Hütte.':'Berühre eine Truhe, um sie zu öffnen. Am Baumhaus-Tor endet das Gebiet. Für das nächste Gebiet brauchst du mindestens die Hälfte richtige Antworten.')+' ❤️ Ins Wasser oder in eine Schlucht fallen und falsche Antworten kosten je ein Leben. Ohne Leben geht’s in den Himmel.'}${L.boss?' Auf dem Nebelgipfel ist eine Truhe gut versteckt …':''}</div>`;
+   <div class="rot">📱↻ Tipp: Halte dein Handy quer, dann ist die Welt größer!</div><div class="help">← → laufen · Leertaste / ↑ springen · ${L.bonus?'Hüpf in der richtigen Reihenfolge auf die Schilder – jeder richtige Sprung schaltet Münzen frei. Danach öffnet sich das Tor.':(L.hut?'Berühre einen Zettel und sortiere ihn ins richtige Fach des Regals. Am Tor endet die Hütte.':'Berühre eine Truhe, um sie zu öffnen. Am Baumhaus-Tor endet das Gebiet. Für das nächste Gebiet brauchst du mindestens die Hälfte richtige Antworten.')+' ❤️ Ins Wasser oder in eine Schlucht fallen und falsche Antworten kosten je ein Leben. Ohne Leben geht’s in den Himmel. 🤖 Mini-Roboter: von oben drauf = 🪙, seitlich = −1 ❤️.'}${L.boss?' Auf dem Nebelgipfel ist eine Truhe gut versteckt …':''}</div>`;
   const cv=$('#cv');const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
   G=Object.assign(L,{ctx,running:true,paused:false,t:0,cam:0,
     p:{x:80,y:GROUND,vx:0,vy:0,on:true,onPl:null,face:1,anim:0,squash:0,coyote:0,buf:0},
     check:{x:80,y:GROUND},amb:makeAmb(THEMES[L.theme].amb),inCave:false,hintOn:false,caveSeen:false,surfDoneAt:0,passedAt:0,gateAsk:false,coinsGot:0,correct:0,streak:0,maxStreak:0,parts:[],texts:[],fade:0,gateHint:0,lifeFlash:0});
-  hud();if(S.lives<=0&&!G.bonus)setTimeout(()=>{if(G&&G.running)goSky();},60);
+  G.bots=makeBots(G);hud();if(S.lives<=0&&!G.bonus)setTimeout(()=>{if(G&&G.running)goSky();},60);
   const touchOn=('ontouchstart' in window)||navigator.maxTouchPoints>0||window.matchMedia('(pointer:coarse)').matches||innerWidth<900;
   if(touchOn)$('#touch').classList.add('show');
   document.querySelectorAll('.tbtn').forEach(b=>{const k=b.dataset.k;
@@ -2338,6 +2339,93 @@ function viewBonusResult(r){
    <div class="stats"><div class="stat"><b>🪙 ${r.coins}</b>gesammelt</div><div class="stat"><b>${r.wrong}</b>Fehlsprünge</div></div>
    ${b?`<div class="newbadge">${b.e} Neues Abzeichen: <b>${b.n}</b></div>`:''}
    <div class="row" style="margin-top:8px"><button class="btn orange" onclick="route('shop')">🛍️ Shop</button><button class="btn wood" onclick="route('map')">🗺️ Karte</button></div></div>`;
+}
+
+// ---------- Mini-Roboter (Gegner) ----------
+const BOT_N={L1:3,L2:4,L3:4,L4:5,L5:5,L6:6,L7:7,L8:3,MIX:4};
+function makeBots(L){
+  const n=BOT_N[L.id]||0;if(!n||L.bonus)return [];
+  const r=rng(((L.id||'').charCodeAt(1)||7)*331+17);
+  const lim=L.gate?L.gate.x-160:L.end-400;
+  const free=[];
+  for(const pl of L.plats){if(pl.t!=='ground'||pl.y!==GROUND)continue;
+    let a=Math.max(pl.x+40,520),b=Math.min(pl.x+pl.w-40,lim);if(L.CX&&pl.x>=L.CX)continue;if(b-a<170)continue;
+    const obs=[];for(const s of L.plats)if(s.solid&&s.y+s.h>=GROUND-2&&s.x<b&&s.x+s.w>a)obs.push([s.x-30,s.x+s.w+30]);
+    for(const c of L.chests)if(c.y>=GROUND-2&&c.x>a-80&&c.x<b+80)obs.push([c.x-80,c.x+80]);
+    obs.sort((u,v)=>u[0]-v[0]);let cur=a;
+    for(const[o0,o1]of obs){if(o0-cur>=170)free.push([cur,o0]);cur=Math.max(cur,o1);}
+    if(b-cur>=170)free.push([cur,b]);}
+  if(!free.length)return [];
+  for(let i=free.length-1;i>=0;i--){const[f0,f1]=free[i],k=Math.floor((f1-f0)/300);if(k>1){const parts=[];for(let j=0;j<k;j++)parts.push([f0+(f1-f0)*j/k+(j?20:0),f0+(f1-f0)*(j+1)/k-(j<k-1?20:0)]);free.splice(i,1,...parts);}}
+  // gleichmäßig über das Level verteilen
+  free.sort((u,v)=>u[0]-v[0]);const bots=[];const used=new Set();
+  for(let i=0;i<n;i++){const want=520+(lim-520)*(i+.5)/n;let best=-1,bd=1e9;
+    free.forEach((f,j)=>{if(used.has(j))return;const d=want<f[0]?f[0]-want:want>f[1]?want-f[1]:0;if(d<bd){bd=d;best=j;}});
+    if(best<0)break;used.add(best);const[f0,f1]=free[best];
+    const kind=i%2?'walk':'cart',w=kind==='cart'?62:48;
+    bots.push({kind,x0:f0+w/2,x1:f1-w/2,x:f0+w/2+(f1-f0-w)*r(),y:GROUND,w,h:kind==='cart'?46:62,dir:r()<.5?-1:1,sp:kind==='cart'?1.5+r()*.5:1+r()*.4,dead:false,dt:0,ph:r()*6});}
+  return bots;
+}
+function botTick(p){
+  if(!G.bots||G.inSky||G.inCave)return false;
+  if(p.inv>0)p.inv--;
+  for(const b of G.bots){
+    if(b.dead){if(b.dt>0)b.dt--;continue;}
+    b.x+=b.dir*b.sp;b.ph+=b.sp*.12;if(b.x<b.x0){b.x=b.x0;b.dir=1;}if(b.x>b.x1){b.x=b.x1;b.dir=-1;}
+    if(Math.abs(b.x-p.x)<b.w/2+12&&p.y>b.y-b.h&&p.y-60<b.y){
+      const prevFeet=p.y-p.vy;
+      if(p.vy>0&&prevFeet<=b.y-b.h+10){ // von oben: besiegt
+        b.dead=true;b.dt=40;p.y=b.y-b.h;p.vy=KEYS.jump?-13:-9;p.boing=true;p.on=false;
+        G.coinsGot++;beep('coin');beep('boing');
+        G.texts.push({x:b.x,y:b.y-b.h-40,s:'+1 🪙',life:70,c:'#ffe27a'});
+        for(let i=0;i<10;i++)G.parts.push({x:b.x,y:b.y-b.h/2,vx:Math.random()*6-3,vy:-2-Math.random()*4,g:.25,life:36,c:i%2?'#ffd23f':'#9aa7b8',r:3.5});
+        hud();
+      }else if(!(p.inv>0)){ // seitlich: Leben weg
+        p.inv=100;const d=p.x<b.x?-1:1;p.vx=d*9;p.vy=-7;p.on=false;b.dir=-d;
+        for(let i=0;i<8;i++)G.parts.push({x:p.x,y:p.y-40,vx:Math.random()*4-2,vy:-Math.random()*3,life:26,c:'#ff8a8a',r:3});
+        loseLife('bot');
+        if(S.lives<=0){goSky();return true;}
+      }
+    }
+  }
+  return false;
+}
+function drawBots(x,t){
+  if(!G.bots||G.inSky||G.inCave)return;const cam=G.cam;
+  for(const b of G.bots){
+    if(b.x<cam-80||b.x>cam+W+80)continue;
+    if(b.dead&&b.dt<=0)continue;
+    x.save();x.translate(b.x,b.y);x.scale(1.35,1.35);
+    if(b.dead){x.globalAlpha=b.dt/40;x.scale(1.2,.3);}
+    x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,0,b.w/2.7+2,5,0,0,7);x.fill();
+    x.scale(b.dir,1);
+    if(b.kind==='cart'){
+      // Rollbot: kantiger Wagen auf zwei Rädern
+      for(const wx of[-13,13]){x.fillStyle='#1d2229';x.beginPath();x.arc(wx,-7,7,0,7);x.fill();
+        x.strokeStyle='#6b7684';x.lineWidth=1.5;const a=b.dead?0:b.x*.12*b.dir;x.beginPath();x.moveTo(wx+Math.cos(a)*5,-7+Math.sin(a)*5);x.lineTo(wx-Math.cos(a)*5,-7-Math.sin(a)*5);x.stroke();}
+      x.fillStyle='#3d4653';x.fillRect(-23,-16,46,6);
+      x.fillStyle='#4f5b6b';x.beginPath();x.moveTo(-21,-16);x.lineTo(-14,-33);x.lineTo(16,-33);x.lineTo(21,-16);x.closePath();x.fill();
+      x.fillStyle='#2a313b';x.fillRect(-6,-29,15,10);
+      x.fillStyle='#8fa0b4';for(let i=0;i<3;i++)for(let j=0;j<2;j++)x.fillRect(-4+i*5,-27+j*5,3,2);
+      x.fillStyle=b.dead?'#555':'#52e6ff';x.fillRect(12,-28,5,4); // Auge vorn
+      x.strokeStyle='#2a313b';x.lineWidth=2;x.beginPath();x.moveTo(-8,-33);x.lineTo(-8,-41);x.stroke();
+      x.fillStyle=(t%40<20&&!b.dead)?'#ff4d4d':'#7a2a2a';x.beginPath();x.arc(-8,-42,2.5,0,7);x.fill();
+    }else{
+      // Stelzbot: Kopf auf zwei Beinen
+      const s=b.dead?0:Math.sin(b.ph);
+      x.strokeStyle='#5c6675';x.lineWidth=4;x.lineCap='round';
+      x.beginPath();x.moveTo(-5,-24);x.lineTo(-5+s*6,-4);x.moveTo(5,-24);x.lineTo(5-s*6,-4);x.stroke();
+      x.fillStyle='#3a414c';x.fillRect(-10+s*6,-5,11,5);x.fillRect(-1-s*6,-5,11,5);
+      x.fillStyle='#7d8897';x.beginPath();x.arc(0,-24,6,0,7);x.fill();
+      x.fillStyle='#a4afbd';x.beginPath();x.moveTo(-13,-28);x.lineTo(-11,-46);x.lineTo(10,-46);x.lineTo(15,-34);x.lineTo(12,-28);x.closePath();x.fill();
+      x.fillStyle='#6d7888';x.fillRect(-13,-33,4,5);
+      x.fillStyle='#2b313a';x.fillRect(3,-42,9,5);
+      x.fillStyle=b.dead?'#555':'#ff5050';x.fillRect(6,-41,4,3);
+      x.fillStyle='#5c6675';x.fillRect(12,-36,9,3);x.fillRect(19,-37,3,5); // kleiner Stummel
+      x.fillStyle='#8a95a3';x.beginPath();x.arc(-12,-38,4,0,7);x.fill();
+    }
+    x.restore();
+  }
 }
 
 route(S.name?'map':'start');
