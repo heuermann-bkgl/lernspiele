@@ -156,6 +156,20 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 button,.btn,.iconbtn,.tbtn,.hud,.top,.qov,.qbox,canvas{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .gamewrap,.gamewrap *{touch-action:none}
 .qbox input,.gloss input,.startcard input,.lock input{-webkit-user-select:text;user-select:text;font-size:max(16px,1em)}
+.lives{letter-spacing:-3px;font-size:13px;padding:6px 10px}
+.lives.flash{animation:shake .4s;background:rgba(255,80,80,.45)}
+.notecard{background:#fff4d6;border:2px dashed #c9a46a;border-radius:12px;padding:12px 14px;font-size:clamp(17px,2.4vw,20px);font-weight:600;line-height:1.35;margin-bottom:4px;box-shadow:0 4px 0 #e2cfa9}
+.regal{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;min-width:560px;background:#6b4423;border-radius:12px;padding:3px}
+.regal th{color:#fff;font-size:12.5px;padding:5px 3px;border-radius:8px;line-height:1.15}
+.regal th.rh{background:#e9cf9a;color:#3a2414;text-align:left;width:96px;font-size:12px;padding:4px 6px}
+.regal td{padding:0}
+.fach{width:100%;min-height:46px;background:#4a2a12;border:2px solid #8a5a2b;border-radius:8px;color:#3a2414;font-size:10.5px;line-height:1.2;padding:3px;text-align:left;font-weight:500}
+.fach:hover{border-color:#ffd27a;background:#5e3618}
+.fach.full{background:#fff4d6;border-color:#c9a46a}.fach.full:hover{background:#fff4d6}
+.fach.right{background:#c9f2cf;border-color:#2e9e4f}
+.fach.wrong{background:#fdeaea;border-color:#e0504a;animation:shake .35s}
+.item.gm .fig{display:flex;align-items:center;justify-content:center;font-size:44px}
+.item.gm small{display:block;font-size:12px;color:var(--muted);line-height:1.3;min-height:30px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -446,6 +460,122 @@ const LEVELS = [
  ]}
 ];
 
+// ---------- Ergänzungen nach Abgleich mit der Musterlösung (Kontrollstation L1–L5) ----------
+(function(){const add=(id,arr)=>LEVELS.find(l=>l.id===id).q.push(...arr);
+add('L1',[
+ {t:'sort',q:'Wirbeltier-Detektiv: Wirbeltier oder wirbellos?',bins:['Wirbeltier','Wirbellos'],items:[['Dornauge',0],['Kröte',0],['Blindschleiche',0],['Pinguin',0],['Wal',0],['Weinbergschnecke',1],['Regenwurm',1],['Heidelibelle',1]],e:'Dornauge (Fisch), Kröte (Amphibie), Blindschleiche (Reptil), Pinguin (Vogel) und Wal (Säugetier) haben eine Wirbelsäule. Schnecke, Wurm und Libelle haben keine.'},
+ {t:'mc',q:'Die Blindschleiche hat keine Beine. Zu welcher Klasse gehört sie?',a:['zu den Reptilien – sie ist eine Echse mit Hornschuppen','zu den Amphibien','zu den Wirbellosen, weil sie keine Beine hat','zu den Fischen'],e:'Die Blindschleiche hat eine Wirbelsäule und trockene Hornschuppen. Sie sieht aus wie eine Schlange, ist aber eine Echse – also ein Reptil.'},
+ {t:'mc',q:'Die Weinbergschnecke hat ein hartes Gehäuse. Warum ist sie trotzdem kein Wirbeltier?',a:['Sie hat keine Wirbelsäule – das Gehäuse ist kein Knochenskelett.','Weil sie zu klein ist.','Weil sie an Land lebt.','Weil ihr Gehäuse aus Horn besteht.'],e:'Ein Gehäuse ist kein Innenskelett aus Knochen. Ohne Wirbelsäule ist die Schnecke wirbellos.'}
+]);
+add('L2',[
+ {t:'mc',q:'Ein Vogel kann kein Fett aus seiner Bürzeldrüse verteilen. Was passiert, wenn er ins Wasser geht?',a:['Die Federn saugen sich voll Wasser – der Vogel wird nass, schwer und kühlt aus.','Nichts, Federn sind immer wasserdicht.','Ihm wachsen sofort neue Federn.','Er kann besser tauchen.'],e:'Erst das Fett aus der Bürzeldrüse macht das Gefieder wasserdicht.'},
+ {t:'mc',q:'Eine Schlange muss sich häuten, ein Hund nicht. Warum?',a:['Die Schuppenhaut wächst nicht mit – Haare wachsen ständig nach.','Hunde haben keine Haut.','Hunde leben nicht in der Wüste.','Schlangen sind gleichwarm.'],e:'Die zu klein gewordene Schuppenhaut wird abgestreift. Das Fell wächst mit, weil Haare nachwachsen.'},
+ {t:'tf',q:'Die Haut der Amphibien wird durch Schleim feucht gehalten.',c:true,e:'Richtig! Der Schleim hält die dünne, nackte Haut feucht – wichtig für die Hautatmung.'},
+ {t:'tf',q:'Das Fell hilft Säugetieren, ihre Körpertemperatur konstant bei etwa 37 °C zu halten.',c:true,e:'Genau: Das Fell ist eine isolierende Schutzschicht, es geht wenig Wärme verloren.'}
+]);
+add('L3',[
+ {t:'mc',q:'Lungen-Ranking: Welche Reihenfolge stimmt – von der kleinsten zur größten Lungenoberfläche?',a:['Amphibien → Reptilien → Säugetiere','Säugetiere → Reptilien → Amphibien','Reptilien → Säugetiere → Amphibien','Amphibien → Säugetiere → Reptilien'],e:'Amphibien: glatte „Luftballons“ · Reptilien: Sack mit Falten · Säugetiere: Millionen Lungenbläschen.'},
+ {t:'mc',q:'Warum brauchen Säugetiere eine Lunge mit so großer Oberfläche?',a:['Sie sind gleichwarm und brauchen viel Energie – also viel Sauerstoff.','Sie leben im Wasser.','Sie atmen zusätzlich über die Haut.','Sie bewegen sich nur langsam.'],e:'Die Körperwärme zu halten kostet viel Energie. Dafür brauchen Säugetiere sehr viel Sauerstoff.'},
+ {t:'tf',q:'Die beiden einfachen Lungen der Amphibien reichen allein nicht aus.',c:true,e:'Richtig. Darum atmen Amphibien zusätzlich über ihre feuchte Haut.'}
+]);
+add('L4',[
+ {t:'mc',q:'Temperatur-Kurven: Du misst einen Tag lang die Körpertemperatur von Katze und Eidechse. Was zeigt deine Messung?',a:['Katze: fast waagerechte Linie bei 37 °C – Eidechse: folgt der Lufttemperatur','Beide Kurven folgen der Lufttemperatur.','Katze: folgt der Lufttemperatur – Eidechse: immer 37 °C','Beide bleiben den ganzen Tag bei 20 °C.'],e:'Die gleichwarme Katze hält ihre Temperatur. Die wechselwarme Eidechse ist morgens kühl, mittags (durch das Sonnenbad) warm und abends wieder kühl.'},
+ {t:'tf',q:'Fische verbringen den Winter in Kältestarre am Grund von Teich oder See.',c:true,e:'Richtig. Im Frühling steigt ihre Körpertemperatur und sie werden wieder aktiv.'},
+ {t:'mc',q:'Warum könnte eine Eidechse im Winter nicht jagen?',a:['Ihre Körpertemperatur sinkt und sie fällt in Kältestarre.','Sie hat im Winter keine Zähne.','Sie brütet im Winter ihre Eier aus.','Ihre Beute ist im Winter zu groß.'],e:'Wechselwarm heißt: Ist es kalt, ist auch die Eidechse kalt und kann sich kaum bewegen.'}
+]);
+add('L5',[
+ {t:'mc',q:'Fische legen sehr viele Eier, Säugetiere bekommen nur wenige Junge. Was ist eine gute Erklärung?',a:['Im Wasser werden viele Eier nicht befruchtet oder gefressen – Säugetiere schützen ihr Junges im Bauch.','Fische sind größer als Säugetiere.','Säugetiere legen ihre Eier heimlich.','Fischeier brauchen keine Befruchtung.'],e:'Nur wenn sehr viele Eier gelegt werden, überleben genug Jungfische.'},
+ {t:'mc',q:'Warum muss der Grasfrosch zum Laichen ins Wasser?',a:['Seine Eier haben keine feste Schale und werden außen im Wasser befruchtet.','Weil er dort brüten kann.','Weil er mit Kiemen atmet.','Weil im Wasser keine Fressfeinde leben.'],e:'Froscheier würden an Land austrocknen. Außerdem findet die Befruchtung im Wasser statt.'},
+ {t:'mc',q:'Vom Vogelei zum Küken: Welche Reihenfolge stimmt?',a:['Paarung → Befruchtung im Weibchen → Dotter → Eiklar und Kalkschale → Ei wird gelegt → Küken schlüpft','Ei wird gelegt → Paarung → Befruchtung → Küken schlüpft','Paarung → Ei wird gelegt → Befruchtung im Nest → Kalkschale','Dotter → Paarung → Ei wird gelegt → Befruchtung'],e:'Die Befruchtung passiert im Weibchen. Erst danach entsteht das Ei um die Eizelle herum.'},
+ {t:'tf',q:'Bei Fischen geben Weibchen und Männchen Eier und Spermienzellen gleichzeitig ins Wasser ab.',c:true,e:'Richtig – das ist die äußere Befruchtung im Wasser.'}
+]);
+add('L6',[
+ {t:'match',q:'Gebaut für …: Welcher Körperbau passt zu welcher Fähigkeit?',pairs:[['hohle Knochen mit Knochenbälkchen','Fliegen (leicht und stabil)'],['Schwimmhäute','Schwimmen'],['Schwimmblase','Schweben im Wasser'],['Panzer','Schutz'],['lange, kräftige Hinterbeine','Springen']],e:'Der Körperbau ist an die Lebensweise angepasst.'},
+ {t:'mc',q:'Vogel und Fledermaus fliegen beide. Was ist der Unterschied?',a:['Beim Vogel bilden Schwungfedern die Tragfläche, bei der Fledermaus eine Flughaut zwischen den Fingerknochen.','Die Fledermaus hat Federn, der Vogel Fell.','Nur der Vogel hat ein Knochenskelett.','Die Fledermaus fliegt mit den Hinterbeinen.'],e:'Gemeinsam: Beide fliegen mit umgebauten Vordergliedmaßen und haben ein Knochenskelett.'},
+ {t:'mc',q:'Was sind die Flossen eines Wals?',a:['umgebaute Gliedmaßen, angepasst an das Leben im Wasser','Kiemen','Fischflossen mit Gräten','Flughäute'],e:'Der Wal ist ein Säugetier. Seine Flossen sind umgebaute Gliedmaßen.'},
+ {t:'tf',q:'Reptilien haben meist vier Gliedmaßen mit fünf Zehen.',c:true,e:'Richtig – dazu stabile Knochen und eine gegliederte Wirbelsäule.'},
+ {t:'tf',q:'Säugetiere haben eine gegliederte, oft sehr bewegliche Wirbelsäule und kräftige Muskeln.',c:true,e:'Genau so steht es im Forscherpass.'}
+]);
+})();
+
+// ---------- Waldhütte: Forscherpass-Regal (Tabelle S. 4) ----------
+const FP_ROWS=['Haut & Körperbedeckung','Atmung','Körperwärme','Fortpflanzung & Nachkommen','Skelett & Fortbewegung'];
+const FP_SHORT=['Haut','Atmung','Wärme','Nachkommen','Skelett'];
+const FP_COLS=['Fische','Vögel','Reptilien','Amphibien','Säugetiere'];
+// FP_CELLS[Zeile][Spalte] = zwei Aussagen aus der Musterlösung; pro Durchgang wird eine gezogen
+const FP_CELLS=[
+ [ ['flache Knochenschuppen, die wie Dachziegel übereinanderliegen','dünne Schleimschicht → geringer Wasserwiderstand, schnell und energiesparend'],
+   ['mehr als 1 000 Deckfedern liegen wie Dachziegel übereinander','Fett aus der Bürzeldrüse macht das Gefieder weich und wasserdicht'],
+   ['trockene Schuppenhaut aus festen Hornschuppen schützt vor Verdunstung','wächst nicht mit → Häutung (Schlangen an einem Stück)'],
+   ['dünne, nackte Haut ohne Schuppen, Haare oder Federn','Haut wird durch Schleim feucht gehalten → feuchte, schattige Orte'],
+   ['Haarkleid (Fell) als isolierende Schutzschicht','Haare wachsen ständig nach – deshalb keine Häutung'] ],
+ [ ['Kiemen mit vielen Kiemenblättchen nehmen den im Wasser gelösten Sauerstoff auf','Maul und Kiemendeckel öffnen und schließen sich, frisches Wasser strömt vorbei'],
+   ['Luftsäcke zwischen den Organen – sogar bis in die Knochen','Luft strömt beim Ein- und Ausatmen immer in dieselbe Richtung'],
+   ['einfache Sacklunge mit Falten an der Innenwand','nur Lungen, keine Hautatmung – reicht, weil sie sich oft langsam bewegen'],
+   ['zwei einfache, glatte Lungen wie kleine Luftballons','Hautatmung über die feuchte Haut – sogar unter Wasser'],
+   ['Lunge aus Millionen Lungenbläschen → sehr große Oberfläche','keine Kiemen: Wale und Delfine müssen zum Luftholen auftauchen'] ],
+ [ ['Forelle: Ihre Körpertemperatur folgt der Wassertemperatur.','überwintern in Kältestarre am Grund von Teich oder See (Forelle, Buntbarsch)'],
+   ['gleichwarm mit etwa 40 °C','Daunen: luftgefüllte, isolierende „Unterwäsche“'],
+   ['Eidechse: Sonnenbad zum Aufwärmen, kühles Versteck bei Mittagshitze','Kältestarre: Das Herz der Eidechse schlägt nur 1–2-mal pro Minute.'],
+   ['Grasfrosch: Kältestarre am Teichgrund oder im frostfreien Versteck','Kröte: Wird es wärmer, löst sich die Kältestarre und sie wird wieder aktiv.'],
+   ['gleichwarm mit etwa 37 °C – Wärme aus der Nahrung wie ein Kachelofen','fressen etwa zehnmal mehr als gleich große wechselwarme Tiere'] ],
+ [ ['Forelle: Weibchen und Männchen geben Eizellen und Spermienzellen gleichzeitig ins Wasser ab.','Buntbarsch: Die Eizellen werden außerhalb des Körpers im Wasser befruchtet.'],
+   ['Eizelle nimmt Dotter auf, dann bilden sich Eiklar und Kalkschale','Das Ei wird einen Tag nach der Befruchtung gelegt.'],
+   ['Zauneidechse: bis zu 14 Eier in selbst gegrabenen Erdlöchern','Über 20 °C schlüpfen die jungen Zauneidechsen nach etwa zwei Monaten.'],
+   ['im März Wanderung zu den Laichgewässern','Männchen umklammert das Weibchen, die Eier bilden einen Laichballen'],
+   ['befruchtete Eizelle wächst in der Gebärmutter heran','innere Befruchtung – das Junge wird lebend geboren'] ],
+ [ ['Gräten, biegsame Wirbelsäule und Stromlinienform','Schwanzflosse für den Vortrieb, Schwimmblase zum Schweben'],
+   ['hohle Knochen mit Knochenbälkchen: leicht und stabil','Brustbeinkamm mit kräftigen Flugmuskeln, Hornschnabel statt Zähnen'],
+   ['Beine stehen seitlich ab → schlängelnde Fortbewegung','Schildkröte: Rippen und Wirbel sind mit dem Panzer verwachsen.'],
+   ['Frösche: lange, kräftige Hinterbeine und Schwimmhäute','Molche und Salamander: langer Schwanz, kurze Beine, weicher Körper'],
+   ['Gliedmaßen angepasst: Pfoten, Hufe, Flossen (Wal), Flughäute (Fledermaus)','gegliederte, oft sehr bewegliche Wirbelsäule und kräftige Muskeln'] ]
+];
+
+// ---------- Himmels-Level: neue Fragen (3 richtige = 1 Leben) ----------
+const SKYQ=[
+ {t:'tf',q:'Ein Wal ist ein Fisch, weil er im Meer lebt.',c:false,e:'Der Wal ist ein Säugetier: Er atmet mit Lungen und sein Junges wächst im Bauch heran.'},
+ {t:'mc',q:'Welches Tier ist KEIN Wirbeltier?',a:['Regenwurm','Forelle','Molch','Amsel'],e:'Der Regenwurm hat keine Wirbelsäule.'},
+ {t:'mc',q:'Woran erkennst du einen Vogel ganz sicher?',a:['am Federkleid','daran, dass er fliegen kann','an den vier Beinen','an der nackten Haut'],e:'Nur Vögel haben Federn. Fliegen können auch Fledermäuse – und Pinguine können es nicht.'},
+ {t:'tf',q:'Reptilien legen ihre Eier ins Wasser.',c:false,e:'Reptilien legen ihre Eier an Land, die Zauneidechse z. B. in selbst gegrabene Erdlöcher.'},
+ {t:'mc',q:'Womit atmen Fische?',a:['mit Kiemen','mit Lungenbläschen','mit Luftsäcken','über die Haut'],e:'Fische nehmen mit den Kiemen den im Wasser gelösten Sauerstoff auf.'},
+ {t:'mc',q:'Was ist eine Kältestarre?',a:['Wechselwarme Tiere sind im Winter fast bewegungslos.','Ein dickes Winterfell.','Ein Ei aus Eis.','Gleichwarme Tiere frieren fest.'],e:'In der Kältestarre ist alles im Körper stark verlangsamt.'},
+ {t:'tf',q:'Säugetiere und Vögel sind gleichwarm.',c:true,e:'Richtig: Vögel etwa 40 °C, Säugetiere etwa 37 °C.'},
+ {t:'mc',q:'Welche Körperbedeckung haben Säugetiere?',a:['Haare (Fell)','Federn','Hornschuppen','Knochenschuppen'],e:'Säugetiere haben ein Haarkleid.'},
+ {t:'mc',q:'Wo wächst das Junge eines Säugetiers heran?',a:['in der Gebärmutter','im Ei mit Kalkschale','im Laichballen','im Erdloch'],e:'Das Junge wächst in der Gebärmutter heran und wird geboren.'},
+ {t:'tf',q:'Frösche können im Winter am Teichgrund über die Haut atmen.',c:true,e:'Sie verbrauchen kaum Energie, die Hautatmung reicht dann aus.'},
+ {t:'mc',q:'Was hat ein Vogel statt Zähnen?',a:['einen Schnabel aus Horn','Barthaare','Kiemen','Gräten'],e:'Der leichte Hornschnabel spart Gewicht.'},
+ {t:'mc',q:'Was ist die Aufgabe der Schwimmblase?',a:['aufsteigen, absinken, schweben','atmen','Eier ablegen','wärmen'],e:'Mit der Schwimmblase steuert der Fisch, wie tief er schwimmt.'},
+ {t:'tf',q:'Eine Schlange hat eine Wirbelsäule.',c:true,e:'Ja! Schlangen sind Reptilien und damit Wirbeltiere – mit einer sehr beweglichen Wirbelsäule.'},
+ {t:'mc',q:'Was sind Daunen?',a:['lockere, luftgefüllte Federn, die wärmen','Schwanzfedern zum Lenken','Schuppen am Bauch','Haare der Säugetiere'],e:'Daunen sind die wärmende „Unterwäsche“ der Vögel.'},
+ {t:'mc',q:'Welches Tier ist eine Amphibie?',a:['Salamander','Eidechse','Delfin','Huhn'],e:'Salamander, Molche, Frösche und Kröten sind Amphibien.'},
+ {t:'tf',q:'Eine Eidechse muss mehr fressen als eine gleich große Maus.',c:false,e:'Umgekehrt: Die gleichwarme Maus braucht etwa zehnmal mehr Nahrung.'},
+ {t:'mc',q:'Was pumpt bei Wirbeltieren das Blut durch den Körper?',a:['das Herz','die Lunge','die Wirbelsäule','das Gehirn'],e:'Das Herz ist die Pumpe im geschlossenen Blutkreislauf.'},
+ {t:'mc',q:'Warum fühlt sich ein Fisch glitschig an?',a:['wegen der dünnen Schleimschicht','wegen seiner Federn','weil er schwitzt','wegen der Kalkschale'],e:'Die Schleimschicht verringert den Wasserwiderstand.'},
+ {t:'tf',q:'Bei der inneren Befruchtung treffen Eizelle und Spermienzelle im Körper des Weibchens aufeinander.',c:true,e:'Richtig – so ist es bei Reptilien, Vögeln und Säugetieren.'},
+ {t:'mc',q:'Welches Tier häutet sich?',a:['die Schlange','die Amsel','der Hund','die Forelle'],e:'Die Schuppenhaut der Reptilien wächst nicht mit.'},
+ {t:'mc',q:'Was hilft Vögeln, beim Fliegen viel Sauerstoff zu bekommen?',a:['Luftsäcke – die Luft strömt immer in eine Richtung','Kiemen','Hautatmung','ein dickes Fell'],e:'So vermischen sich frische und verbrauchte Luft nicht.'},
+ {t:'tf',q:'Der Pinguin ist ein Vogel, obwohl er nicht fliegen kann.',c:true,e:'Er hat Federn und legt Eier mit Kalkschale. Mit seinen Flügeln schwimmt er.'},
+ {t:'mc',q:'Welche Tiere sind wechselwarm?',a:['Fische, Amphibien und Reptilien','Vögel und Säugetiere','nur Fische','alle Wirbeltiere'],e:'Ihre Körpertemperatur folgt der Umgebung.'},
+ {t:'mc',q:'Was bedeutet „laichen“?',a:['Eier ins Wasser ablegen','ein Nest bauen','sich häuten','im Winter schlafen'],e:'Fische und Amphibien laichen im Wasser.'},
+ {t:'tf',q:'Die Fledermaus ist ein Vogel.',c:false,e:'Die Fledermaus hat Fell und Flughäute – sie ist ein Säugetier.'},
+ {t:'mc',q:'Was haben alle Wirbeltiere gemeinsam?',a:['eine Wirbelsäule und einen Schädel','Federn','Kiemen','vier Beine'],e:'Wirbelsäule, Schädel und Innenskelett haben alle Wirbeltiere.'},
+ {t:'mc',q:'Welches Tier atmet mit Lungen UND über die Haut?',a:['der Grasfrosch','die Forelle','die Amsel','die Zauneidechse'],e:'Amphibien haben einfache Lungen und zusätzlich Hautatmung.'},
+ {t:'tf',q:'Vogelknochen sind schwer und massiv.',c:false,e:'Die größeren Knochen der Vögel sind hohl – mit Knochenbälkchen sind sie trotzdem stabil.'}
+];
+
+// ---------- Bonuslevel: in der richtigen Reihenfolge hüpfen ----------
+// pairs: erst auf das Symbol, dann auf das Passende · order: alles in der richtigen Reihenfolge
+const BONUS={
+ L1:{t:'pairs',title:'Hüpf erst auf ein Klassen-Symbol, dann auf das passende Tier!',pairs:[['🐟 Fische','Dornauge'],['🐸 Amphibien','Kröte'],['🦎 Reptilien','Blindschleiche'],['🐦 Vögel','Pinguin'],['🦊 Säugetiere','Wal']]},
+ L2:{t:'pairs',title:'Hüpf erst auf eine Klasse, dann auf ihre Körperbedeckung!',pairs:[['🐟 Fische','Knochenschuppen + Schleim'],['🐦 Vögel','Federkleid'],['🦎 Reptilien','trockene Hornschuppen'],['🐸 Amphibien','nackte, feuchte Haut'],['🦊 Säugetiere','Haarkleid (Fell)']]},
+ L3:{t:'pairs',title:'Hüpf erst auf eine Klasse, dann darauf, wie sie atmet!',pairs:[['🐟 Fische','Kiemen'],['🐦 Vögel','Lunge mit Luftsäcken'],['🦎 Reptilien','Sacklunge mit Falten'],['🐸 Amphibien','Lungen + Hautatmung'],['🦊 Säugetiere','Lungenbläschen']]},
+ L4:{t:'order',title:'Ein Tag im Leben einer Eidechse: Hüpf in der richtigen Reihenfolge!',items:['Morgens: kalt und träge','Sonnenbad: der Körper wärmt sich auf','Mittags: flink auf Insektenjagd','Mittagshitze: ab ins kühle Versteck','Abends: wieder kühl und langsam']},
+ L5:{t:'order',title:'Vom Vogelei zum Küken: Hüpf in der richtigen Reihenfolge!',items:['Paarung','Befruchtung der Eizelle im Weibchen','Eizelle nimmt Dotter auf','Eiklar und Kalkschale entstehen','Ei wird gelegt','Küken entwickelt sich und schlüpft']},
+ L6:{t:'pairs',title:'Gebaut für …: Hüpf erst auf den Körperbau, dann auf die passende Fähigkeit!',pairs:[['🦴 hohle Knochen','Fliegen'],['🐸 Schwimmhäute','Schwimmen'],['🎈 Schwimmblase','Schweben im Wasser'],['🐢 Panzer','Schutz'],['🦵 lange Hinterbeine','Springen']]},
+ L7:{t:'order',title:'Ein Jahr im Leben des Grasfroschs: Hüpf in der richtigen Reihenfolge!',items:['Winter: Kältestarre am Teichgrund','März: Wanderung zum Laichgewässer','Männchen umklammert das Weibchen','Eier bilden einen Laichballen','Spermienzellen darauf: äußere Befruchtung']},
+ L8:{t:'pairs',title:'Hüpf erst auf eine Klasse, dann darauf, wie die Jungen entstehen!',pairs:[['🐟 Fische','Eier frei ins Wasser'],['🐸 Amphibien','Laichballen im Wasser'],['🦎 Reptilien','Eier im Erdloch'],['🐦 Vögel','Ei mit Kalkschale'],['🦊 Säugetiere','Junges in der Gebärmutter']]}
+};
+
 // ---------- Lexikon ----------
 const LEX_CLASSES={
  Fische:{bsp:'Forelle, Clownfisch, Buntbarsch, Dornauge',
@@ -602,7 +732,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function rng(seed){let s=seed>>>0;return()=>{s+=0x6D2B79F5;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 function starsOf(id){return S.stars[id]||0;}
 function totalStars(){return IDS.reduce((s,id)=>s+starsOf(id),0);}
-function unlocked(id){const i=IDS.indexOf(id);if(id==='L7')return IDS.every(x=>starsOf(x)>0);return i<=0||starsOf(IDS[i-1])>0;}
+function unlocked(id){const i=IDS.indexOf(id);if(id==='L8')return starsOf('L7')>0;if(id==='L7')return IDS.every(x=>starsOf(x)>0);return i<=0||starsOf(IDS[i-1])>0;}
 function starStr(n,max=3){return '⭐'.repeat(n)+'<span style="opacity:.25">'+'⭐'.repeat(max-n)+'</span>';}
 function rank(){let r=RANKS2[0],next=null;for(let i=0;i<RANKS2.length;i++){if(S.earned>=RANKS2[i][0]){r=RANKS2[i];next=RANKS2[i+1]||null;}}return{name:r[1],min:r[0],next};}
 function lvl(id){return LEVELS.find(l=>l.id===id);}
@@ -649,7 +779,7 @@ function giveBadge(id){if(S.badges.includes(id))return null;S.badges.push(id);sa
 
 function topbar(extra=''){
   return `<div class="top"><div class="brand"><span style="width:36px;height:41px;display:inline-block">${fig('happy')}</span>Riesenwald</div>
-   <span class="pill">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}/18</span>${extra}${S.name&&current!=='shop'?`<button class="iconbtn" onclick="route('shop')" title="Shop">🛍️ Shop</button>`:''}
+   <span class="pill">🪙 ${S.coins}</span><span class="pill" title="Leben">❤️ ${S.lives}/7</span><span class="pill">⭐ ${totalStars()}/18</span>${extra}${S.name&&current!=='shop'?`<button class="iconbtn" onclick="route('shop')" title="Shop">🛍️ Shop</button>`:''}
    <button class="iconbtn" onclick="S.sound=!S.sound;save();route(current,currentArg)">${S.sound?'🔊':'🔇'}</button></div>`;
 }
 
@@ -753,12 +883,12 @@ function viewMap(continueTo){
   const done=IDS.filter(id=>starsOf(id)>0).length;
   const msg=done===0?`Hallo ${esc(S.name)}! Unser Abenteuer beginnt an der <b>Baumdorf-Lichtung</b>. Für jedes Gebiet brauchst du mindestens einen Stern, dann öffnet sich der Weg.`
    :done<6?`Super, ${esc(S.name)}! ${done} von 6 Gebieten geschafft. Im Shop kannst du mir mit deinen Münzen neue Outfits kaufen!`
-   :starsOf('L7')>0?`Du hast den Nebelgipfel bezwungen, ${esc(S.name)}! Hol dir jetzt überall 3 Sterne.`:`Alle Gebiete geschafft! Jetzt ruft der <b>Nebelgipfel</b> – die große Prüfung.`;
+   :starsOf('L7')>0?(starsOf('L8')>0?`Du hast das Forscherpass-Regal gefüllt, ${esc(S.name)}! Hol dir jetzt überall 3 Sterne – und mit lauter richtigen Antworten die Bonuslevel.`:`Du hast den Nebelgipfel bezwungen, ${esc(S.name)}! Jetzt wartet meine <b>Waldhütte</b> mit dem großen Forscherpass-Regal.`):`Alle Gebiete geschafft! Jetzt ruft der <b>Nebelgipfel</b> – die große Prüfung.`;
   app.innerHTML=topbar(`<button class="iconbtn" onclick="route('start')">🏠</button>`)+`
    <div class="speech"><div class="fig">${fig(done?'happy':'calm')}</div><div class="bubble">${msg}</div></div>
    <div class="rankbar"><div class="lbl"><span>${r.name}</span><span>${r.next?'noch '+(r.next[0]-S.earned)+' Münzen bis '+r.next[1]:'Höchster Rang!'}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
    <div class="mapwrap">${mapSVG(trip)}</div>
-   <div class="lvlist">${['L1','L2','L3','L4','L5','L6','L7'].map((id,i)=>{const m=META[id],u=unlocked(id);return `<button class="lv ${u?'':'locked'}" ${u?`onclick="route('intro','${id}')"`:''}><span class="i" style="background:${u?m.col:'#9aa39a'}">${u?m.icon:'🔒'}</span><span><b>${i+1}. ${m.name}</b><small>${m.sub} · ${'⭐'.repeat(starsOf(id))||'noch keine Sterne'}</small></span></button>`;}).join('')}</div>
+   <div class="lvlist">${['L1','L2','L3','L4','L5','L6','L7','L8'].map((id,i)=>{const m=META[id],u=unlocked(id);return `<button class="lv ${u?'':'locked'}" ${u?`onclick="route('intro','${id}')"`:''}><span class="i" style="background:${u?m.col:'#9aa39a'}">${u?m.icon:'🔒'}</span><span><b>${i+1}. ${m.name}</b><small>${m.sub} · ${'⭐'.repeat(starsOf(id))||'noch keine Sterne'}</small></span></button>`;}).join('')}</div>
    <div class="mapnav"><button class="btn orange" onclick="route('shop')">🛍️ Shop (🪙 ${S.coins})</button><button class="btn wood" onclick="route('lex')">📖 Lexikon</button><button class="btn ghost" onclick="route('badges')">🏅 Abzeichen ${S.badges.length}/${BADGES2.length}</button><button class="btn ghost" onclick="route('intro','MIX')">🎲 Freies Training</button><button class="btn ghost" onclick="route('docs')">📄 Unterlagen</button></div>
    <div class="foot">Forscherwerkstatt Wirbeltiere · Klasse 5 · <a href="#" style="color:inherit" onclick="resetAll();return false">Spielstand löschen</a></div>`;
   if(trip)startMapWalk(trip,continueTo===trip.to);
@@ -768,14 +898,14 @@ function resetAll(){if(confirm('Willst du deinen ganzen Spielstand löschen?')){
 // ---------- Intro ----------
 function viewIntro(id){
   const m=META[id],boss=id==='L7',mix=id==='MIX';
-  const n=boss?13:8;
+  const hut=id==='L8';const n=boss?13:hut?25:8;
   app.innerHTML=topbar(`<button class="iconbtn" onclick="route('map')">🗺️ Karte</button>`)+`
   <div class="card center" style="max-width:720px;margin:0 auto">
    <div style="font-size:56px">${m.icon}</div><h2 style="font-size:28px">${m.name}</h2>
    <p class="muted" style="font-size:17px;margin:2px 0 14px">${m.sub}</p>
    ${m.intro?`<div class="speech" style="text-align:left;justify-content:center"><div class="fig">${fig(boss?'wow':'happy')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">${m.intro}</div></div>`:''}
-   <div class="stats"><div class="stat"><b>🧰 ${n}</b>Wissens-Truhen${boss?' (1 versteckt)':''}</div><div class="stat"><b>🪙 5</b>pro richtige Antwort</div>${mix?'':`<div class="stat"><b>${starStr(starsOf(id))}</b>Bestwert</div>`}</div>
-   <p style="font-size:16px;margin:6px 0 14px">⌨️ <b>← →</b> laufen · <b>Leertaste</b> oder <b>↑</b> springen &nbsp;|&nbsp; 📱 Tasten unten im Bild<br><span class="muted">Fällst du runter, macht das nichts: Du startest an der letzten Truhe neu.</span></p>
+   <div class="stats"><div class="stat"><b>${hut?'📜':'🧰'} ${n}</b>${hut?'Forscher-Zettel':'Wissens-Truhen'}${boss?' (1 versteckt)':''}</div><div class="stat"><b>${heartStr(S.lives)}</b>Leben</div><div class="stat"><b>🪙 5</b>pro richtige Antwort</div>${mix?'':`<div class="stat"><b>${starStr(starsOf(id))}</b>Bestwert</div>`}</div>
+   <p style="font-size:16px;margin:6px 0 14px">⌨️ <b>← →</b> laufen · <b>Leertaste</b> oder <b>↑</b> springen &nbsp;|&nbsp; 📱 Tasten unten im Bild<br><span class="muted">Fällst du ins Wasser oder in eine Schlucht, kostet das ein ❤️ – du startest an der letzten Truhe neu. Auch eine falsche Antwort kostet ein ❤️. Sind alle Leben weg, holst du dir im Himmels-Level neue.</span></p>
    <div class="row"><button class="btn" onclick="route('game','${id}')">▶ Los geht’s!</button>${boss?'':`<button class="btn wood" onclick="openLexOverlay()">📖 Erst nachlesen</button>`}</div>
   </div>`;
 }
@@ -890,7 +1020,7 @@ function skeleton(x,cx,cy,s,kind){
 
 // ---- Hintergrund-Ebenen je Thema ----
 function buildLayers(th,seed){
-  const r=rng(seed);const [far,a]=newCanvas();const [mid,b]=newCanvas();const T=THEMES[th];const fc=[],mc=[];
+  const r=rng(seed);const [far,a]=newCanvas();const [mid,b]=newCanvas();const T=THEMES[th];const fc=[],mc=[];buildLayers3(th,r,a,b,fc,mc,seed);
   if(th==='forest'){
     fc.push(o=>{});const ftr=[];for(let i=0;i<13;i++)ftr.push([r()*TILE,34+r()*50]);
     ftr.forEach(([tx,w])=>fc.push(o=>redwood(a,tx+o,w,r,false)));
@@ -963,7 +1093,7 @@ function buildLayers(th,seed){
 
 // ---- Bodenstücke und Plattformen (je Thema) ----
 function drawPlat(x,p){
-  if(drawPlat2(x,p))return;
+  if(drawPlat3(x,p)||drawPlat2(x,p))return;
   const th=G.theme,S2=GSTYLE[th];
   if(p.t==='ground'){
     x.fillStyle=S2.soil;x.fillRect(p.x,p.y+8,p.w,p.h);
@@ -1034,6 +1164,7 @@ function makeProps(L,r){
       if(L.chests.some(c=>Math.abs(c.x-px)<60)||Math.abs(L.gate.x-px)<140||Math.abs(px-150)<100)continue;
       if(L.solids&&L.plats.some(b=>b.solid&&px>b.x-30&&px<b.x+b.w+30))continue;
       if(L.exit&&Math.abs(px-L.exit.x)<90)continue;
+      if(L.shelf&&px>L.shelf.x-30&&px<L.shelf.x+L.shelf.w+30)continue;
       const k=r();let t=null;
       if(th==='forest')t=k<.45?'fern':k<.7?'shroom':k<.85?'stump':null;
       if(th==='farn')t=k<.75?'fernL':k<.9?'rock':null;
@@ -1043,11 +1174,13 @@ function makeProps(L,r){
       if(th==='canyon')t=k<.35?'bone':k<.6?'glow':k<.8?'rock':null;
       if(th==='peak')t=k<.45?'rock':k<.7?'snowpine':null;
       if(th==='cave')t=k<.45?'crystal':k<.75?'stalag':null;
+      if(th==='hut')t=k<.3?'barrel':k<.55?'books':k<.7?'basket':null;
       if(t)props.push({x:px,y:p.y,t,s:.8+r()*.5,seed:Math.floor(r()*99999)});
     }}
   return props;
 }
 function drawProp(x,o){
+  if(drawProp3(x,o))return;
   const px=o.x,py=o.y,s=o.s;
   if(o.t==='fern'||o.t==='fernL'){x.save();x.translate(px,py);x.scale(s*(o.t==='fernL'?.85:.55),s*(o.t==='fernL'?.85:.55));fernClump(x,0,0,1,o.t==='fernL'?'#2f7a2e':'#3d7a30');x.restore();}
   else if(o.t==='shroom'){for(let k=0;k<3;k++){const mx=px-10+k*10,mh=(8+k*5)*s;x.fillStyle='#efe2c8';x.fillRect(mx-2,py-mh,4,mh);x.fillStyle=k%2?'#c0583a':'#d98a3a';x.beginPath();x.ellipse(mx,py-mh,7*s,4.5*s,0,Math.PI,0);x.fill();}}
@@ -1067,6 +1200,7 @@ function drawProp(x,o){
 }
 // ---- Vordergrund ----
 function drawFG(x,f,th){
+  if(drawFG3(x,f,th))return;
   const fx=f.x,s=f.s;
   if(th==='fern'||th==='bigfern'){x.save();x.translate(fx,H+10);x.scale(s*(th==='bigfern'?1.15:.9),s*(th==='bigfern'?1.15:.9));fernClump(x,0,0,1.2,'rgba(18,52,22,.92)');x.restore();}
   else if(th==='reed'){x.save();x.globalAlpha=.9;cattails(x,fx,H+4,9,rng(f.seed||1));x.restore();}
@@ -1081,6 +1215,7 @@ function makeAmb(th){const a=[];const n=th==='mist'?7:th==='snow'?70:40;for(let 
 function drawAmb(x,t){
   const T=THEMES[G.theme],k=T.amb;
   G.amb.forEach(m=>{
+    if(drawAmb3(x,t,m,k))return;
     if(k==='dust'){m.y-=m.v*.25;m.x+=Math.sin(t/90+m.p)*.3;if(m.y<-5){m.y=H;m.x=Math.random()*W;}x.fillStyle=`rgba(255,240,190,${.35+.35*Math.sin(t/40+m.p)})`;x.beginPath();x.arc(m.x,m.y,m.s*.9,0,7);x.fill();}
     if(k==='pollen'){m.x+=m.v*.6;m.y+=Math.sin(t/60+m.p)*.4;if(m.x>W+5){m.x=-5;m.y=Math.random()*H;}x.fillStyle='rgba(255,250,210,.75)';x.beginPath();x.arc(m.x,m.y,m.s,0,7);x.fill();}
     if(k==='firefly'){m.x+=Math.sin(t/70+m.p)*.6;m.y+=Math.cos(t/90+m.p)*.4;const al=Math.max(0,Math.sin(t/30+m.p));const g=x.createRadialGradient(m.x,m.y,0,m.x,m.y,9);g.addColorStop(0,`rgba(230,255,140,${al})`);g.addColorStop(1,'rgba(230,255,140,0)');x.fillStyle=g;x.fillRect(m.x-9,m.y-9,18,18);}
@@ -1103,6 +1238,7 @@ function render(){
   const[sx,sr,sc]=T.sun;const sun=x.createRadialGradient(W*sx,70,4,W*sx,70,sr*4);sun.addColorStop(0,sc);sun.addColorStop(.25,sc.replace(/[\d.]+\)$/,'.35)'));sun.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sun;x.fillRect(0,0,W,H);
   if(G.theme==='sun'){x.fillStyle='#fff6d0';x.beginPath();x.arc(W*sx,70,sr*.7,0,7);x.fill();}
   if(G.theme==='moor'){x.fillStyle='rgba(255,236,230,.9)';x.beginPath();x.arc(W*sx,80,22,0,7);x.fill();}
+  if(G.theme==='sky'||G.theme==='bonus'){x.fillStyle='#fffbe0';x.beginPath();x.arc(W*sx,70,sr*.6,0,7);x.fill();}
   drawLayer(G.layers.far,cam*.18,0);
   drawMist(x,t,false);
   drawLayer(G.layers.mid,cam*.45,0);
@@ -1111,15 +1247,17 @@ function render(){
     const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${T.ray},${al})`);g.addColorStop(.7,`rgba(${T.ray},${al*.5})`);g.addColorStop(1,`rgba(${T.ray},0)`);
     x.fillStyle=g;x.beginPath();x.moveTo(bx-200,0);x.lineTo(bx-200+w,0);x.lineTo(bx+40+w*1.8,H);x.lineTo(bx+40,H);x.closePath();x.fill();}
   x.save();x.translate(-Math.round(cam),0);
+  if(G.shelf)drawShelf(x);
   if(!G.inCave)drawHole(x,t);
   for(const pl of G.plats){if(pl.x+pl.w<cam-60||pl.x>cam+W+60)continue;drawPlat(x,pl);}
   for(const o of G.props){if(o.x<cam-60||o.x>cam+W+60)continue;drawProp(x,o);}
   for(const s of G.signs)drawSign(x,s);
-  if(G.inCave)drawCaveParts(x,t);else drawGate(x,G.gate,G.chests);
+  if(G.inCave)drawCaveParts(x,t);else if(G.inSky)drawSkyParts(x,t);else drawGate(x,G.gate,G.bonus?[{state:G.bdone?'right':'closed'}]:G.chests);
   for(const c of G.coins){if(!c.taken&&c.x>cam-30&&c.x<cam+W+30)drawCoin(x,c.x,c.y+Math.sin(t/20+c.x)*3,t);}
-  for(const c of G.chests){if(c.hidden)continue;if(c.drop<0){x.save();x.translate(0,c.drop);drawChute(x,c,t);drawChest(x,c,t);x.restore();}else drawChest(x,c,t);}
-  drawPlayer(x);
-  G.parts.forEach(q=>{x.globalAlpha=Math.min(1,q.life/14);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill();});x.globalAlpha=1;
+  for(const c of G.chests){if(c.hidden)continue;if(c.note){drawNote(x,c,t);continue;}if(c.drop<0){x.save();x.translate(0,c.drop);drawChute(x,c,t);drawChest(x,c,t);x.restore();}else drawChest(x,c,t);}
+  if(G.inSky&&G.skyChests)for(const c of G.skyChests){if(c.drop<0){x.save();x.translate(0,c.drop);drawChute(x,c,t);drawChest(x,c,t);x.restore();}else drawChest(x,c,t);}
+  drawPlayer(x);drawPet(x);
+  G.parts.forEach(q=>{x.globalAlpha=Math.min(1,q.life/14);x.fillStyle=q.c;x.beginPath();if(q.leaf){x.ellipse(q.x,q.y,q.r,q.r*.5,q.life*.2,0,7);x.fill();}else if(q.ring){x.strokeStyle=q.c;x.lineWidth=1.5;x.arc(q.x,q.y,q.r,0,7);x.stroke();}else{x.arc(q.x,q.y,q.r,0,7);x.fill();}});x.globalAlpha=1;
   if(T.water){const wy=GROUND+36;const g=x.createLinearGradient(0,wy,0,H);g.addColorStop(0,T.water+'dd');g.addColorStop(1,T.water);x.fillStyle=g;x.fillRect(cam-10,wy,W+20,H-wy);
     x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(let y=wy+6;y<H;y+=14){for(let k=-1;k<9;k++){const lx=cam+k*130+((t*.6+y*7)%130);x.beginPath();x.moveTo(lx,y);x.lineTo(lx+40,y);x.stroke();}}}
   G.texts.forEach(q=>{x.globalAlpha=Math.min(1,q.life/25);x.font='700 22px Fredoka, sans-serif';x.textAlign='center';x.lineWidth=5;x.strokeStyle='rgba(40,25,10,.75)';x.strokeText(q.s,q.x,q.y);x.fillStyle=q.c;x.fillText(q.s,q.x,q.y);});x.globalAlpha=1;
@@ -1129,6 +1267,8 @@ function render(){
   drawAmb(x,t);
   const fg=x.createLinearGradient(0,H-90,0,H);fg.addColorStop(0,'rgba(255,255,255,0)');fg.addColorStop(1,T.fog);x.fillStyle=fg;x.fillRect(0,H-90,W,90);
   const vg=x.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,12,0,.28)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+  if(G.inSky)drawSkyBanner(x);if(G.bonus)drawBonusBanner(x);drawCompass(x);
+  if(G.lifeFlash>0){x.fillStyle=`rgba(255,40,40,${G.lifeFlash/160})`;x.fillRect(0,0,W,H);}
   if(G.fade>0){x.fillStyle=`rgba(0,0,0,${G.fade/50})`;x.fillRect(0,0,W,H);}
 }
 function drawLayer(c,off,dy){const o=-(off%TILE);G.ctx.drawImage(c,o,dy,TILE,H);G.ctx.drawImage(c,o+TILE,dy,TILE,H);}
@@ -1168,7 +1308,7 @@ function drawGate(x,g,chests){
   if(done){const lg=x.createRadialGradient(gx,GROUND-50,5,gx,GROUND-50,90);lg.addColorStop(0,'rgba(255,214,120,.7)');lg.addColorStop(1,'rgba(255,214,120,0)');x.fillStyle=lg;x.fillRect(gx-100,GROUND-150,200,150);}
   else{x.strokeStyle='#8a5a33';x.lineWidth=6;for(let i=-24;i<=24;i+=12){x.beginPath();x.moveTo(gx+i,GROUND);x.lineTo(gx+i,GROUND-96+Math.abs(i)*.5);x.stroke();}}
   x.fillStyle='#fffaf0';rr(x,gx-60,top+10,120,40,10);x.fill();x.strokeStyle='#6b4423';x.lineWidth=3;x.stroke();
-  x.fillStyle='#2b1d12';x.font='700 18px Fredoka, sans-serif';x.textAlign='center';x.fillText(done?'🏁 ZIEL':`🧰 ${n}/${chests.length}`,gx,top+37);
+  x.fillStyle='#2b1d12';x.font='700 18px Fredoka, sans-serif';x.textAlign='center';x.fillText(done?'🏁 ZIEL':G.bonus?'🔒 Hüpfen!':`${G.hut?'📜':'🧰'} ${n}/${chests.length}`,gx,top+37);
   x.fillStyle='#ffd27a';x.beginPath();x.arc(gx-56,GROUND-110,7,0,7);x.arc(gx+56,GROUND-110,7,0,7);x.fill();
 }
 function drawPlayer(x){
@@ -1275,6 +1415,7 @@ const SEGS={
 SEGS.cave=null;
 
 function buildLevel(id){
+  if(id.startsWith('B:'))return buildBonus(id.slice(2));if(id==='L8')return buildHut();
   const boss=id==='L7',mix=id==='MIX';
   let qs;
   if(boss) qs=shuffle(lvl('L7').q).slice(0,13);
@@ -1323,14 +1464,14 @@ function buildLevel(id){
 }
 
 // ---------- Bewegung ----------
-function zoneBounds(){return G.inCave?[G.CX,G.CX+G.CW]:[0,G.end];}
+function zoneBounds(){return G.inCave?[G.CX,G.CX+G.CW]:G.inSky?[G.SX-100,G.SX+G.SW]:[0,G.end];}
 function step(){
   const p=G.p;G.t++;
   for(const pl of G.movers){const nx=pl.x0+(1-Math.cos(G.t*pl.sp))/2*pl.range;pl.dx=nx-pl.x;pl.x=nx;}
   const target=(KEYS.right?1:0)-(KEYS.left?1:0);
   p.vx+=(target*4.3-p.vx)*.25;if(target)p.face=target;
   if(p.buf>0)p.buf--;if(p.coyote>0)p.coyote--;
-  if(p.buf>0&&(p.on||p.coyote>0)){p.vy=-13.4;p.on=false;p.coyote=0;p.buf=0;beep('jump');}
+  if(p.buf>0&&(p.on||p.coyote>0)){p.vy=S.gm&&S.gm.springs?-14.8:-13.4;p.on=false;p.coyote=0;p.buf=0;beep('jump');}
   if(!KEYS.jump&&p.vy<-6&&!p.boing)p.vy=-6;
   if(p.vy>=0)p.boing=false;
   p.vy=Math.min(p.vy+.62,15);
@@ -1345,6 +1486,7 @@ function step(){
   for(const c of G.ceil){if(nx>c.x0-14&&nx<c.x1+14&&p.y-78<c.y){p.y=c.y+78;if(p.vy<0)p.vy=0;}}
   if(p.on&&p.onPl.t==='bounce'){p.vy=-18.5;p.on=false;p.boing=true;p.onPl.sq=12;beep('boing');for(let i=0;i<8;i++)G.parts.push({x:nx+(Math.random()*30-15),y:p.y,vx:Math.random()*3-1.5,vy:-Math.random()*3,life:24,c:'rgba(150,240,255,.9)',r:3});}
   if(p.on&&!wasOn){p.squash=8;for(let i=0;i<5;i++)G.parts.push({x:nx+(Math.random()*20-10),y:p.y,vx:Math.random()*2-1,vy:-Math.random()*1.5,life:22,c:G.inCave?'rgba(160,200,230,.7)':'rgba(210,190,150,.8)',r:3});}
+  if(p.on&&!wasOn&&p.onPl&&p.onPl.tile)bonusLand(p.onPl);
   if(wasOn&&!p.on&&p.vy>=0)p.coyote=7;
   p.x=nx;
   for(const pl of G.plats)if(pl.sq>0)pl.sq--;
@@ -1354,27 +1496,31 @@ function step(){
   if(wat&&p.y>GROUND+40&&!p.splash){p.splash=true;sfx('splash');for(let i=0;i<16;i++)G.parts.push({x:p.x,y:GROUND+38,vx:Math.random()*6-3,vy:-3-Math.random()*4,g:.3,life:30,c:'rgba(225,242,255,.95)',r:3.5});}
   if(!wat&&p.y>GROUND+70&&!p.fallSnd&&!(G.hole&&!G.inCave&&p.x>G.hole.x-14&&p.x<G.hole.x+G.hole.w+14)){p.fallSnd=true;sfx('fall');}
   if(G.hole&&!G.inCave&&p.y>H+30&&p.x>G.hole.x-14&&p.x<G.hole.x+G.hole.w+14){enterCave();return;}
-  if(p.y>H+(wat?20:120)){if(p.fallSnd)sfx('thud');p.splash=false;p.fallSnd=false;G.fade=40;p.x=G.check.x;p.y=G.check.y;p.vx=0;p.vy=0;G.texts.push({x:p.x,y:p.y-90,s:'Hoppla! 🍃',life:70,c:'#fff'});}
+  if(p.y>H+(wat?20:120)){if(p.fallSnd)sfx('thud');p.splash=false;p.fallSnd=false;G.fade=40;const free=G.inSky||G.bonus;if(!free)loseLife('fall');
+    p.x=G.check.x;p.y=G.check.y;p.vx=0;p.vy=0;G.texts.push({x:p.x,y:p.y-90,s:G.inSky?'Wolkenhüpfer! ☁️':'Hoppla! 🍃',life:70,c:'#fff'});if(!free&&S.lives<=0){goSky();return;}}
   if(G.inCave&&G.exit&&Math.abs(p.x-G.exit.x)<34&&p.on){exitCave();return;}
+  if(G.inSky){if(Math.abs(p.x-G.skyExit.x)<34&&p.on&&S.lives>=1){leaveSky(false);return;}
+    for(const c of G.skyChests){if(c.drop<0){c.drop=Math.min(0,c.drop+3.4);continue;}if(c.state==='closed'&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openSkyChest(c);return;}}}
   // Münzen
   for(const c of G.coins){if(!c.taken&&Math.abs(c.x-p.x)<26&&Math.abs(c.y-(p.y-28))<36){c.taken=true;G.coinsGot++;beep('coin');sparkle(c.x,c.y,'#ffd23f');hud();}}
   // Truhen
-  for(const c of G.chests){if(c.drop<0){c.drop=Math.min(0,c.drop+3.4);continue;}if(c.state==='closed'&&!c.hidden&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openChest(c);break;}}
+  for(const c of G.chests){if(c.cool>0){c.cool--;continue;}if(c.drop<0){c.drop=Math.min(0,c.drop+3.4);continue;}if(c.state==='closed'&&!c.hidden&&Math.abs(c.x-p.x)<36&&Math.abs(c.y-p.y)<44){openChest(c);break;}}
   // Richtungs-Piep: läuft Wicky auf die nächste Fallschirm-Truhe zu?
-  if(G.rescues&&!G.inCave){const open=G.chests.filter(c=>c.para&&c.state==='closed'&&!(c.drop<0));
+  if(G.rescues&&!G.inCave&&!G.inSky){const open=G.chests.filter(c=>c.para&&c.state==='closed'&&!(c.drop<0));
     if(open.length){const tg=open.reduce((a,c)=>Math.abs(c.x-p.x)<Math.abs(a.x-p.x)?c:a),dx=tg.x-p.x,dist=Math.abs(dx);
       G.guideT=(G.guideT||0)-1;
       if(dist>40&&Math.abs(p.vx)>.8&&Math.sign(p.vx)===Math.sign(dx)&&G.guideT<=0){const near=Math.max(0,1-dist/2400);sfx('ping',near);G.guideT=Math.round(10+44*(1-near));}}}
   // Tor
-  const done=G.chests.every(c=>c.state!=='closed');
-  if(!G.inCave&&Math.abs(p.x-G.gate.x)<40){if(done){finishLevel();return;}else if(G.gateHint<=0){G.gateHint=180;const open=G.chests.filter(c=>c.state==='closed');const onlyCave=open.length===1&&open[0].cave;
-    G.texts.push({x:G.gate.x,y:GROUND-280,s:onlyCave?'Eine Truhe ist versteckt – unter der Erde! ⛏️':`Noch ${open.length} Truhe${open.length>1?'n':''} offen! ←`,life:150,c:'#fff3c4'});if(onlyCave)G.gateAsk=true;}}
+  const done=G.bonus?G.bdone:G.chests.every(c=>c.state!=='closed');
+  if(!G.inCave&&!G.inSky&&Math.abs(p.x-G.gate.x)<40){if(done){finishLevel();return;}else if(G.gateHint<=0&&G.bonus){G.gateHint=180;G.texts.push({x:G.gate.x,y:GROUND-280,s:'Erst alle Schilder richtig behüpfen! ⤴',life:150,c:'#fff3c4'});}else if(G.gateHint<=0){G.gateHint=180;const open=G.chests.filter(c=>c.state==='closed');const onlyCave=open.length===1&&open[0].cave;
+    G.texts.push({x:G.gate.x,y:GROUND-280,s:onlyCave?'Eine Truhe ist versteckt – unter der Erde! ⛏️':G.hut?`Noch ${open.length} Zettel einsammeln! ←`:`Noch ${open.length} Truhe${open.length>1?'n':''} offen! ←`,life:150,c:'#fff3c4'});if(onlyCave)G.gateAsk=true;}}
   if(G.gateHint>0)G.gateHint--;
   caveHintCheck();
   // Partikel
   G.parts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.g||0;q.life--;});G.parts=G.parts.filter(q=>q.life>0);
   G.texts.forEach(q=>{q.y-=.6;q.life--;});G.texts=G.texts.filter(q=>q.life>0);
   if(G.fade>0)G.fade--;
+  trailTick(p);petTick();if(G.lifeFlash>0){G.lifeFlash--;if(!G.lifeFlash)hud();}
   const targetCam=Math.max(zx0,Math.min(zx1-W,p.x-W*.38));G.cam+=(targetCam-G.cam)*.12;
 }
 
@@ -1393,7 +1539,7 @@ function exitCave(){
   beep('cave');G.texts.push({x:p.x,y:GROUND-120,s:'Zurück im Schnee! ❄️',life:110,c:'#fff'});
 }
 function caveHintCheck(){
-  if(!G.caveChest||G.caveChest.state!=='closed'||G.inCave||G.hintOn)return;
+  if(!G.caveChest||G.caveChest.state!=='closed'||G.inCave||G.inSky||G.hintOn)return;
   const p=G.p;
   const surfDone=G.chests.every(c=>c.cave||c.state!=='closed');
   if(surfDone&&!G.surfDoneAt)G.surfDoneAt=G.t;
@@ -1509,18 +1655,19 @@ function viewGame(id){
   pendingWalk=null;
   WICKY=makeWicky();
   const L=buildLevel(id);
-  L.qPool=(id==='L7'?lvl('L7').q:id==='MIX'?[]:lvl(id).q).filter(q=>!L.chests.some(c=>c.q===q));
-  app.innerHTML=`<div class="hud"><button class="iconbtn" onclick="quitGame()">✕</button><span class="t">${META[id].icon} ${META[id].name}</span>
-    <span class="pill" id="hCoins">🪙 0</span><span class="pill" id="hChest">🧰 0/${L.chests.length}</span><span class="pill" id="hOk">✅ 0</span>
+  L.qPool=(L.bonus||L.hut)?[]:(id==='L7'?lvl('L7').q:id==='MIX'?[]:lvl(id).q).filter(q=>!L.chests.some(c=>c.q===q));
+  app.innerHTML=`<div class="hud"><button class="iconbtn" onclick="quitGame()">✕</button><span class="t">${(L.meta||META[id]).icon} ${(L.meta||META[id]).name}</span>
+    ${L.bonus?'':`<span class="pill lives" id="hLives"></span>`}<span class="pill" id="hCoins">🪙 0</span>${L.bonus?'':`<span class="pill" id="hChest">🧰 0/${L.chests.length}</span><span class="pill" id="hOk">✅ 0</span>`}
     ${L.boss?'':`<button class="iconbtn" onclick="pauseLex()">📖</button>`}<button class="iconbtn" id="sndBtn" onclick="S.sound=!S.sound;save();this.textContent=S.sound?'🔊':'🔇'">${S.sound?'🔊':'🔇'}</button></div>
    <div class="gamewrap" id="gw"><canvas id="cv"></canvas>
     <div class="touch" id="touch"><div class="grp"><button class="tbtn" data-k="left">◀</button><button class="tbtn" data-k="right">▶</button></div><div class="grp"><button class="tbtn" data-k="jump" style="width:76px;height:76px">⤒</button></div></div>
     <div class="qov" id="qov"><div class="qbox" id="qbox"></div></div></div>
-   <div class="rot">📱↻ Tipp: Halte dein Handy quer, dann ist die Welt größer!</div><div class="help">← → laufen · Leertaste / ↑ springen · Berühre eine Truhe, um sie zu öffnen. Am Baumhaus-Tor endet das Gebiet. Für das nächste Gebiet brauchst du mindestens die Hälfte richtige Antworten.${L.boss?' Auf dem Nebelgipfel ist eine Truhe gut versteckt …':''}</div>`;
+   <div class="rot">📱↻ Tipp: Halte dein Handy quer, dann ist die Welt größer!</div><div class="help">← → laufen · Leertaste / ↑ springen · ${L.bonus?'Hüpf in der richtigen Reihenfolge auf die Schilder – jeder richtige Sprung schaltet Münzen frei. Danach öffnet sich das Tor.':(L.hut?'Berühre einen Zettel und sortiere ihn ins richtige Fach des Regals. Am Tor endet die Hütte.':'Berühre eine Truhe, um sie zu öffnen. Am Baumhaus-Tor endet das Gebiet. Für das nächste Gebiet brauchst du mindestens die Hälfte richtige Antworten.')+' ❤️ Ins Wasser oder in eine Schlucht fallen und falsche Antworten kosten je ein Leben. Ohne Leben geht’s in den Himmel.'}${L.boss?' Auf dem Nebelgipfel ist eine Truhe gut versteckt …':''}</div>`;
   const cv=$('#cv');const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
   G=Object.assign(L,{ctx,running:true,paused:false,t:0,cam:0,
     p:{x:80,y:GROUND,vx:0,vy:0,on:true,onPl:null,face:1,anim:0,squash:0,coyote:0,buf:0},
-    check:{x:80,y:GROUND},amb:makeAmb(THEMES[L.theme].amb),inCave:false,hintOn:false,caveSeen:false,surfDoneAt:0,passedAt:0,gateAsk:false,coinsGot:0,correct:0,streak:0,maxStreak:0,parts:[],texts:[],fade:0,gateHint:0});
+    check:{x:80,y:GROUND},amb:makeAmb(THEMES[L.theme].amb),inCave:false,hintOn:false,caveSeen:false,surfDoneAt:0,passedAt:0,gateAsk:false,coinsGot:0,correct:0,streak:0,maxStreak:0,parts:[],texts:[],fade:0,gateHint:0,lifeFlash:0});
+  hud();if(S.lives<=0&&!G.bonus)setTimeout(()=>{if(G&&G.running)goSky();},60);
   const touchOn=('ontouchstart' in window)||navigator.maxTouchPoints>0||window.matchMedia('(pointer:coarse)').matches||innerWidth<900;
   if(touchOn)$('#touch').classList.add('show');
   document.querySelectorAll('.tbtn').forEach(b=>{const k=b.dataset.k;
@@ -1535,7 +1682,7 @@ function viewGame(id){
   rafId=requestAnimationFrame(loop);
 }
 function quitGame(){if(confirm('Gebiet verlassen? Die Münzen aus diesem Durchgang gehen verloren.'))route('map');}
-function hud(){const a=$('#hCoins'),b=$('#hChest'),c=$('#hOk');if(!a)return;a.textContent='🪙 '+G.coinsGot;b.textContent='🧰 '+G.chests.filter(c=>c.state!=='closed').length+'/'+G.chests.length;c.textContent='✅ '+G.correct;}
+function hud(){if(!G)return;const a=$('#hCoins'),b=$('#hChest'),c=$('#hOk'),l=$('#hLives');if(a)a.textContent='🪙 '+G.coinsGot;if(b)b.textContent=(G.hut?'📜 ':'🧰 ')+G.chests.filter(c=>c.state!=='closed').length+'/'+G.chests.length;if(c)c.textContent='✅ '+G.correct;if(l){l.textContent=heartStr(S.lives)+(S.klee?' 🍀'+S.klee:'');l.classList.toggle('flash',G.lifeFlash>0);}}
 addEventListener('keydown',e=>{if(!G||!G.running||G.paused)return;const k=e.key;
   if(k==='ArrowLeft'||k==='a'||k==='A'){KEYS.left=true;e.preventDefault();}
   if(k==='ArrowRight'||k==='d'||k==='D'){KEYS.right=true;e.preventDefault();}
@@ -1549,19 +1696,20 @@ function sparkle(x,y,c){for(let i=0;i<10;i++){const a=Math.random()*Math.PI*2,s=
 
 // ---------- Truhe öffnen → Frage ----------
 function openChest(c){
+  if(c.note){openNote(c);return;}
   G.paused=true;KEYS={left:false,right:false,jump:false};document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
   beep('chest');
   askQuestion(c.q,G.boss,(ok,gain)=>{
     c.state=ok?'right':'wrong';
     G.check={x:c.x+50,y:c.y};
     if(ok){G.correct++;G.coinsGot+=gain;for(let i=0;i<Math.min(gain,10);i++)G.parts.push({x:c.x,y:c.y-40,vx:Math.random()*6-3,vy:-4-Math.random()*4,g:.25,life:40,c:'#ffd23f',r:5});G.texts.push({x:c.x,y:c.y-100,s:`+${gain} 🪙`,life:70,c:'#ffe27a'});beep('coin');}
-    else G.texts.push({x:c.x,y:c.y-100,s:'Weiter geht’s!',life:60,c:'#fff'});
-    hud();G.paused=false;checkRescue();
+    else{G.texts.push({x:c.x,y:c.y-100,s:'Weiter geht’s!',life:60,c:'#fff'});loseLife('wrong');}
+    hud();G.paused=false;checkRescue();if(S.lives<=0)goSky();
   });
 }
 // Weniger als die Hälfte richtig, aber alle Truhen offen → neue Truhen per Fallschirm
 function checkRescue(){
-  if(G.mix||!G.chests.every(c=>c.state!=='closed'))return;
+  if(G.mix||G.hut||G.bonus||!G.chests.every(c=>c.state!=='closed'))return;
   const tot=G.chests.length;if(G.correct/tot>=.5)return;
   const need=Math.max(1,tot-2*G.correct);
   const pool=shuffle(G.qPool),wrongQ=shuffle(G.chests.filter(c=>c.state==='wrong').map(c=>c.q)),qs=[];
@@ -1577,7 +1725,7 @@ function checkRescue(){
 }
 function finishLevel(){
   G.running=false;beep('win');
-  const res={id:G.id,boss:G.boss,mix:G.mix,correct:G.correct,total:G.chests.length,coins:G.coinsGot,maxStreak:G.maxStreak};
+  const res={id:G.id,boss:G.boss,mix:G.mix,correct:G.correct,total:G.chests.length,coins:G.coinsGot,maxStreak:G.maxStreak,perfect:!G.mix&&!G.bonus&&G.chests.length>0&&G.correct===G.chests.length&&!G.rescues,bonus:!!G.bonus,src:G.src,wrong:G.bwrong||0};
   route('result',res);
 }
 
@@ -1644,6 +1792,7 @@ function finishQ(ok,extra){
 
 // ---------- Ergebnis ----------
 function viewResult(r){
+  if(r.bonus)return viewBonusResult(r);
   const pct=r.correct/r.total;const stars=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
   if(r.applied===undefined)r.prevStars=r.mix?0:starsOf(r.id);
   const prev=r.prevStars;const bonus=r.mix?0:stars*5;
@@ -1652,7 +1801,7 @@ function viewResult(r){
   if(!r.mix && prev===0 && stars>0 && worldIndex>=0 && worldIndex<mapOrder.length-1)
     pendingWalk={from:r.id,to:mapOrder[worldIndex+1]};
   const nb=[];const gb=id=>{const b=giveBadge(id);if(b)nb.push(b);};
-  if(!r.mix&&stars>0)gb('first');if(!r.mix&&stars===3)gb('perfect');if(IDS.every(id=>starsOf(id)>0))gb('all');if(totalStars()>=18)gb('stars18');if(r.boss&&stars>0)gb('boss');if(S.earned>=300)gb('rich');
+  if(!r.mix&&stars>0)gb('first');if(!r.mix&&stars===3)gb('perfect');if(IDS.every(id=>starsOf(id)>0))gb('all');if(totalStars()>=18)gb('stars18');if(r.boss&&stars>0)gb('boss');if(r.id==='L8'&&stars>0)gb('hut');if(S.earned>=300)gb('rich');
   if(stars>0)confetti(stars*35);
   const m=META[r.id];const i=IDS.indexOf(r.id);const next=i>=0&&i<5?IDS[i+1]:null;
   const msg=r.mix?`Training geschafft: ${r.correct} von ${r.total} richtig!`:stars===3?'Perfekt! Du kennst dich im Riesenwald richtig gut aus!':stars===2?'Sehr gut! Für 3 Sterne brauchst du mindestens 90 % richtige Antworten.':stars===1?'Geschafft! Der Weg zum nächsten Gebiet ist frei.':'Fast! Für einen Stern brauchst du mindestens die Hälfte richtig. Schau ins Lexikon und versuch es nochmal!';
@@ -1662,9 +1811,11 @@ function viewResult(r){
    <div class="speech" style="text-align:left;justify-content:center"><div class="fig">${fig(stars>0||r.mix?'happy':'sad')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">${msg}</div></div>
    <div class="stats"><div class="stat"><b>${r.correct}/${r.total}</b>richtig</div><div class="stat"><b>🪙 ${r.coins}</b>gesammelt</div>${bonus?`<div class="stat"><b>🪙 +${bonus}</b>Sterne-Bonus</div>`:''}<div class="stat"><b>🔥 ${r.maxStreak}</b>beste Serie</div></div>
    ${nb.map(b=>`<div class="newbadge">${b.e} Neues Abzeichen: <b>${b.n}</b></div>`).join('')}
+   ${r.perfect&&BONUS[r.id]?`<div class="newbadge" style="background:linear-gradient(135deg,#ffe0f0,#fff1c2);font-size:17px">💎 Alles richtig! Du hast den <b>Bonus-Wolkengarten</b> freigeschaltet: Dort hüpfst du auf Schilder in der richtigen Reihenfolge und schaltest Münzen frei.<br><button class="btn" style="margin-top:10px" onclick="route('game','B:${r.id}')">🌈 Zum Bonuslevel</button></div>`:''}
    <div class="row" style="margin-top:8px"><button class="btn ${stars>0&&next?'ghost':''}" onclick="route('game','${r.id}')">🔁 Nochmal</button>
     ${stars>0&&next?`<button class="btn" onclick="route('${pendingWalk?.from===r.id?'map':'intro'}','${next}')">➜ ${META[next].name}</button>`:''}
     ${stars>0&&r.id==='L6'&&unlocked('L7')?`<button class="btn" onclick="route('${pendingWalk?.from===r.id?'map':'intro'}','L7')">🏔️ Zum Nebelgipfel</button>`:''}
+    ${stars>0&&r.id==='L7'?`<button class="btn" onclick="route('${pendingWalk?.from===r.id?'map':'intro'}','L8')">🛖 Zur Waldhütte</button>`:''}
     <button class="btn orange" onclick="route('shop')">🛍️ Shop</button><button class="btn wood" onclick="route('map')">🗺️ Karte</button></div></div>`;
 }
 
@@ -1674,13 +1825,29 @@ function viewShop(){
     const own=S.owned.includes(slot+':'+k),eq=S.eq[slot]===k;const pv=Object.assign({},S.eq,{[slot]:k});
     return `<div class="item ${eq?'equipped':''}"><div class="fig">${nuki('happy',pv)}</div><b>${v.n}</b>
      ${eq?`<button class="on" disabled>Angezogen ✓</button>`:own?`<button class="eq" onclick="equip('${slot}','${k}')">Anziehen</button>`:`<button class="buy" onclick="buy('${slot}','${k}',${v.p})" ${S.coins<v.p?'disabled style="opacity:.5"':''}>🪙 ${v.p} kaufen</button>`}</div>`;}).join('')}</div>`;
+  const gsec=(slot,title,list)=>`<h3 style="margin:6px 0 2px">${title}</h3><div class="items">${Object.entries(list).map(([k,v])=>{
+    const own=S.owned.includes(slot+':'+k),eq=S.eq[slot]===k;
+    return `<div class="item gm ${eq?'equipped':''}"><div class="fig">${v.e}</div><b>${v.n}</b>
+     ${eq?`<button class="on" disabled>Aktiv ✓</button>`:own?`<button class="eq" onclick="equip('${slot}','${k}')">Benutzen</button>`:`<button class="buy" onclick="buy('${slot}','${k}',${v.p})" ${S.coins<v.p?'disabled style="opacity:.5"':''}>🪙 ${v.p} kaufen</button>`}</div>`;}).join('')}</div>`;
+  const dis=p=>S.coins<p?'disabled style="opacity:.5"':'';
+  const gear=`<h3 style="margin:6px 0 2px">🎒 Helfer</h3><div class="items">${Object.entries(GEAR).map(([k,v])=>{let btn;
+    if(k==='heart')btn=S.lives>=MAXL?`<button class="on" disabled>❤️ 7/7 voll</button>`:`<button class="buy" onclick="buyGear('heart')" ${dis(v.p)}>🪙 ${v.p} kaufen</button>`;
+    else if(k==='klee')btn=S.klee>=3?`<button class="on" disabled>🍀 3/3 im Rucksack</button>`:`<button class="buy" onclick="buyGear('klee')" ${dis(v.p)}>🪙 ${v.p} kaufen${S.klee?` (hast ${S.klee})`:''}</button>`;
+    else{const own=S.owned.includes('gear:'+k);btn=own?`<button class="${S.gm[k]?'eq':'on'}" onclick="toggleGear('${k}')">${S.gm[k]?'An ✓ – ausschalten':'Aus – einschalten'}</button>`:`<button class="buy" onclick="buyGear('${k}')" ${dis(v.p)}>🪙 ${v.p} kaufen</button>`;}
+    return `<div class="item gm"><div class="fig">${v.e}</div><b>${v.n}</b><small>${v.d}</small>${btn}</div>`;}).join('')}</div>`;
   app.innerHTML=topbar(`<button class="iconbtn" onclick="route('map')">🗺️ Karte</button>`)+`
    <div class="card"><h2 style="font-size:26px;margin-bottom:10px">🛍️ Wickys Waldladen</h2>
-   <div class="shop"><div class="pv"><div class="fig">${fig('happy')}</div><p style="font-size:18px;margin:6px 0"><b>Dein Guthaben: 🪙 ${S.coins}</b></p><p class="muted">Münzen bekommst du für richtige Antworten in den Wissens-Truhen.</p></div>
-   <div>${sec('hood','🍃 Kapuzen',HOODS)}${sec('hat','🎩 Kopfschmuck',HATS)}${sec('crystal','💎 Stab-Kristalle',CRYS)}</div></div></div>`;
+   <div class="shop"><div class="pv"><div class="fig">${fig('happy')}</div><p style="font-size:18px;margin:6px 0"><b>Dein Guthaben: 🪙 ${S.coins}</b></p><p style="margin:4px 0">${heartStr(S.lives)}${S.klee?` · 🍀 ${S.klee}`:''}</p><p class="muted">Münzen bekommst du für richtige Antworten in den Wissens-Truhen – und im Bonus-Wolkengarten.</p></div>
+   <div>${gear}${sec('hood','🍃 Kapuzen',HOODS)}${sec('hat','🎩 Kopfschmuck',HATS)}${sec('crystal','💎 Stab-Kristalle',CRYS)}${gsec('trail','✨ Glitzerspuren (beim Laufen)',TRAILS)}${gsec('pet','🐞 Begleiter (fliegt mit dir)',PETS)}</div></div></div>`;
 }
 function buy(slot,k,p){if(S.coins<p)return;S.coins-=p;S.owned.push(slot+':'+k);S.eq[slot]=k;save();beep('badge');confetti(30);giveBadge('shopper');viewShop();}
 function equip(slot,k){S.eq[slot]=k;save();beep('click');viewShop();}
+function buyGear(k){const v=GEAR[k];if(S.coins<v.p)return;
+  if(k==='heart'){if(S.lives>=MAXL)return;S.lives++;}
+  else if(k==='klee'){if(S.klee>=3)return;S.klee++;}
+  else{if(S.owned.includes('gear:'+k))return;S.owned.push('gear:'+k);S.gm[k]=true;}
+  S.coins-=v.p;save();beep('badge');confetti(30);giveBadge('shopper');viewShop();}
+function toggleGear(k){S.gm[k]=!S.gm[k];save();beep('click');viewShop();}
 
 // ---------- Unterlagen ----------
 let DOC_URLS=null;
@@ -1763,6 +1930,415 @@ function openLexOverlay(onClose){
   window.ovTab=k=>{lexTab=k;beep('click');draw();};draw();document.body.appendChild(ov);
 }
 function pauseLex(){if(!G||G.paused)return;G.paused=true;KEYS={left:false,right:false,jump:false};openLexOverlay(()=>{if(G)G.paused=false;});}
+
+// ============================================================
+//   ERWEITERUNG: 7 Leben, Himmels-Level, Waldhütte mit Regal,
+//   Bonuslevel und neue Shop-Helfer
+// ============================================================
+META.L8={name:'Waldhütte',sub:'Das Forscherpass-Regal',icon:'🛖',col:'#b5652b',pal:null,
+ intro:'Willkommen in meiner Waldhütte! An der Wand steht unser großes <b>Forscherpass-Regal</b> – aber alle Forscher-Zettel sind durch die Hütte geflattert. Sammle jeden Zettel ein und sortiere ihn ins richtige Fach: <b>Welche Klasse? Welches Merkmal?</b> Am Ende ist dein Forscherpass komplett!'};
+THEME_OF.L8='hut';
+NODES.L8=[390,165];mapOrder.push('L8');
+BADGES2.push({id:'sky',e:'☁️',n:'Himmelsstürmer/in',d:'Verdiene im Himmel ein Leben zurück.'},{id:'bonus',e:'🌈',n:'Bonus-Profi',d:'Schaffe ein Bonuslevel.'},{id:'hut',e:'🛖',n:'Regal-Meister/in',d:'Fülle das Forscherpass-Regal in der Waldhütte.'});
+THEMES.hut={sky:['#3a2414','#4e3019','#5a3a1e'],sun:[0.5,10,'rgba(255,220,150,0)'],ray:'255,226,160',rays:5,rayA:.13,fog:'rgba(50,28,12,.35)',water:null,amb:'dust',fg:'posts'};
+THEMES.sky={sky:['#4fa6ea','#a4d8ff','#eef8ff'],sun:[0.82,55,'rgba(255,255,225,1)'],ray:'255,255,235',rays:4,rayA:.14,fog:'rgba(255,255,255,.55)',water:null,amb:'sparkle',fg:'clouds'};
+THEMES.bonus={sky:['#ff9fc4','#ffd59a','#fff4d6'],sun:[0.5,60,'rgba(255,250,215,1)'],ray:'255,235,190',rays:6,rayA:.2,fog:'rgba(255,240,220,.5)',water:null,amb:'sparkle',fg:'clouds'};
+['hut','sky','bonus'].forEach(k=>GSTYLE[k]={top:'#b07a42',top2:'#8a5a2b',soil:'#5a3519',soil2:'#3e2410'});
+const MAXL=7;
+if(typeof S.lives!=='number')S.lives=MAXL;
+if(typeof S.klee!=='number')S.klee=0;
+if(!S.gm)S.gm={compass:false,springs:false};
+['trail:none','pet:none'].forEach(k=>{if(!S.owned.includes(k))S.owned.push(k);});
+if(!S.eq.trail)S.eq.trail='none';if(!S.eq.pet)S.eq.pet='none';
+const heartStr=n=>'❤️'.repeat(Math.max(0,n))+'🤍'.repeat(Math.max(0,MAXL-n));
+
+// ---------- Leben ----------
+function loseLife(why){
+  if(!G||G.inSky||G.bonus)return;
+  const p=G.p;
+  if(S.klee>0){S.klee--;save();G.texts.push({x:p.x,y:p.y-110,s:'🍀 Glücksklee schützt dich!',life:110,c:'#c8ffb0'});beep('badge');hud();return;}
+  S.lives=Math.max(0,S.lives-1);save();sfx2('hurt');
+  G.texts.push({x:p.x,y:p.y-110,s:'−1 ❤️',life:90,c:'#ff9a9a'});
+  G.lifeFlash=40;hud();
+}
+function gainLife(){
+  if(S.lives>=MAXL)return;S.lives++;save();sfx2('heart');giveBadge('sky');
+  if(G){G.texts.push({x:G.p.x,y:G.p.y-120,s:'+1 ❤️',life:110,c:'#ffb3c7'});for(let i=0;i<14;i++)G.parts.push({x:G.p.x,y:G.p.y-50,vx:Math.random()*6-3,vy:-2-Math.random()*4,g:.12,life:46,c:'#ff6f91',r:4});hud();}
+}
+
+// ---------- Himmels-Level ----------
+function setZone2(z){
+  G.zone=z;G.inCave=z==='cave';G.inSky=z==='sky';
+  G.theme=z==='cave'?'cave':z==='sky'?'sky':G.baseTheme;
+  G.layers=z==='cave'?G.caveLayers:z==='sky'?G.skyLayers:G.baseLayers;
+  G.amb=makeAmb(THEMES[G.theme].amb);
+}
+const SKY_SPOTS=[[2560,0],[890,-110],[1075,-220],[1385,-120],[1600,-210],[1880,-120],[2075,-230],[2380,-130],[760,0],[1260,0],[1800,0],[2300,0]];
+function buildSky(){
+  const base=Math.max(G.end,G.CX?G.CX+G.CW:0);
+  const SX=Math.ceil((base+3000)/100)*100;G.SX=SX;G.SW=2700;
+  const add=(x,y,w,f)=>{const p={t:'cloud',x,y,w,h:22,floor:!!f};G.plats.push(p);return p;};
+  [[-100,620],[620,380],[1100,420],[1640,360],[2120,580]].forEach(([dx,w])=>add(SX+dx,GROUND,w,true));
+  [[300,-110,150],[560,-190,140],[820,-110,160],[1000,-220,150],[1300,-120,170],[1530,-210,140],[1800,-120,160],[2000,-230,150],[2300,-130,160]].forEach(([dx,dy,w])=>add(SX+dx,GROUND+dy,w));
+  G.skyLayers=buildLayers('sky',4242);
+  G.skyExit={x:SX+250};
+  G.skyChests=[];G.skyCnt=0;
+  G.skyPool=shuffle(SKYQ.slice()).concat(shuffle(allQuestions().filter(q=>q.t==='mc'||q.t==='tf')));
+  spawnSkyChests(false);
+  [[620,860,GROUND-70],[1100,1400,GROUND-70],[1640,1900,GROUND-70]].forEach(([a,b,y])=>{for(let i=0;i<6;i++)G.coins.push({x:SX+a+40+(b-a-80)*i/5,y:y-Math.sin(i/5*Math.PI)*30,taken:false});});
+}
+function spawnSkyChests(para){
+  const spots=shuffle(SKY_SPOTS).slice(0,6);
+  spots.forEach(([dx,dy],i)=>{if(!G.skyPool.length)G.skyPool=shuffle(SKYQ.slice());
+    G.skyChests.push({x:G.SX+dx,y:GROUND+dy,q:G.skyPool.shift(),state:'closed',pop:0,sky:true,para,drop:para?-560-i*70:0});});
+  G.skyChests=G.skyChests.filter(c=>c.state==='closed');
+}
+function goSky(){
+  if(!G||G.inSky||G.bonus)return;
+  if(!G.SX)buildSky();
+  G.skyRet={x:G.check.x,y:G.check.y,cave:G.inCave};
+  setZone2('sky');hideHint();
+  const p=G.p;p.x=G.SX+90;p.y=GROUND;p.vx=0;p.vy=0;p.on=true;p.splash=false;p.fallSnd=false;
+  G.cam=G.SX;G.fade=45;G.check={x:G.SX+90,y:GROUND};KEYS={left:false,right:false,jump:false};
+  sfx2('harp');
+  G.texts.push({x:G.SX+420,y:GROUND-250,s:'☁️ Willkommen im Himmel!',life:160,c:'#ffffff'});
+  showSkyInfo();
+}
+function showSkyInfo(){
+  const gw=$('#gw');if(!gw)return;const old=$('#hint');if(old)old.remove();
+  G.paused=true;
+  const d=document.createElement('div');d.id='hint';d.className='hintbox';
+  d.innerHTML=`<div class="fig">${fig('calm')}</div><div><b>Oh nein, keine Leben mehr!</b> Hier im <b>Himmels-Level</b> holst du dir neue Leben: <b>3 richtige Antworten = 1 neues ❤️</b>. Das geht, bis du wieder 7 Leben hast. Mit mindestens einem Leben kannst du durch das <b>Regenbogen-Tor</b> zurück ins Spiel.</div><button class="iconbtn" id="skyOk">Los!</button>`;
+  gw.appendChild(d);$('#skyOk').onclick=()=>{d.remove();if(G)G.paused=false;};
+}
+function leaveSky(full){
+  const r=G.skyRet||{x:80,y:GROUND,cave:false};
+  setZone2(r.cave?'cave':'main');
+  const p=G.p;p.x=r.x;p.y=r.y;p.vx=0;p.vy=0;p.splash=false;p.fallSnd=false;
+  const [zx0,zx1]=zoneBounds();G.cam=Math.max(zx0,Math.min(zx1-W,p.x-W*.38));G.fade=40;G.check={x:r.x,y:r.y};
+  sfx2('harp');G.texts.push({x:p.x,y:p.y-120,s:`${S.lives} ❤️ – weiter geht’s!`,life:130,c:'#fff3c4'});
+  if(full)toast('❤️ Alle 7 Leben sind wieder da! Zurück ins Abenteuer.',3500);
+}
+function openSkyChest(c){
+  G.paused=true;KEYS={left:false,right:false,jump:false};document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));beep('chest');
+  askQuestion(c.q,false,(ok,gain)=>{
+    c.state=ok?'right':'wrong';G.check={x:c.x+50,y:c.y};
+    if(ok){G.coinsGot+=gain;G.skyCnt++;G.texts.push({x:c.x,y:c.y-100,s:`+${gain} 🪙`,life:70,c:'#ffe27a'});
+      if(G.skyCnt>=3){G.skyCnt=0;gainLife();}}
+    else G.texts.push({x:c.x,y:c.y-100,s:'Neuer Versuch bei der nächsten Truhe!',life:80,c:'#fff'});
+    hud();G.paused=false;
+    if(S.lives>=MAXL){setTimeout(()=>{if(G&&G.inSky)leaveSky(true);},700);return;}
+    if(G.skyChests.every(k=>k.state!=='closed')){spawnSkyChests(true);beep('boing');G.texts.push({x:G.p.x,y:G.p.y-140,s:'🪂 Neue Himmels-Truhen!',life:150,c:'#fff3c4'});}
+  });
+}
+function drawSkyParts(x,t){
+  const e=G.skyExit;if(!e)return;const ex=e.x,open=S.lives>=1;
+  const cols=['#ff5a5a','#ffa23a','#ffe14a','#62d36a','#4fb0ff','#8e6bff'];
+  x.save();x.globalAlpha=open?1:.35;
+  cols.forEach((c,i)=>{x.strokeStyle=c;x.lineWidth=9;x.beginPath();x.arc(ex,GROUND,92-i*9,Math.PI,0);x.stroke();});
+  x.restore();
+  if(open){const g=x.createRadialGradient(ex,GROUND-40,5,ex,GROUND-40,90);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(ex-90,GROUND-130,180,130);}
+  drawSign(x,{x:ex+150,text:open?['🌈 Zurück','ins Spiel']:['🔒 Erst ein','❤️ verdienen']});
+}
+function drawSkyBanner(x){
+  const done=G.skyCnt;const txt=`☁️ Himmel · 3 richtige = 1 ❤️   ${'●'.repeat(done)}${'○'.repeat(3-done)}   ${heartStr(S.lives)}`;
+  x.font='700 17px Fredoka, sans-serif';const w=Math.min(W-40,x.measureText(txt).width+40);
+  x.fillStyle='rgba(255,255,255,.88)';rr(x,W/2-w/2,10,w,34,17);x.fill();x.strokeStyle='#7fb6e6';x.lineWidth=2;x.stroke();
+  x.fillStyle='#24476b';x.textAlign='center';x.fillText(txt,W/2,33);
+}
+
+// ---------- Waldhütte ----------
+function buildHut(){
+  const L=mkBuilder();const g=GROUND;const r=rng(8*977);
+  L.ground(-400,1500);
+  L.signs.push({x:150,text:['← → laufen','Leertaste: springen']});
+  const cells=[];for(let ri=0;ri<5;ri++)for(let ci=0;ci<5;ci++){const k=Math.floor(Math.random()*2);cells.push({cell:[ri,ci],text:FP_CELLS[ri][ci][k]});}
+  const qs=shuffle(cells);
+  const SEG=[
+   (x,q)=>{L.ground(x,560);L.plat('plank',x+140,g-100,150);L.plat('plank',x+330,g-200,170);L.arc(x+150,x+280,g-150,4,24);L.chest(x+420,g-200,q);return x+560;},
+   (x,q)=>{L.ground(x,520);L.plat('table',x+150,g-80,200,16);L.arc(x+160,x+340,g-130,5,20);L.chest(x+250,g-80,q);return x+520;},
+   (x,q)=>{L.ground(x,600);L.block(x+150,70,60);L.block(x+260,80,120);L.column(x+300,g-230,3);L.chest(x+300,g-120,q);return x+600;},
+   (x,q)=>{L.ground(x,640);L.plat('plank',x+120,g-95,130);L.plat('plank',x+280,g-185,130);L.plat('beam',x+430,g-270,170,18);L.line(x+300,x+420,g-235,g-235,3);L.chest(x+520,g-270,q);return x+640;},
+   (x,q)=>{L.ground(x,720);L.plat('plank',x+250,g-90,140);L.arc(x+240,x+400,g-150,5,30);L.chest(x+610,g,q);return x+720;},
+   (x,q)=>{L.ground(x,480);L.block(x+300,60,45);L.wave(x+120,x+280,g-60,5,14);L.chest(x+200,g,q);return x+480;},
+   (x,q)=>{L.ground(x,620);L.plat('table',x+110,g-80,170,16);L.plat('plank',x+300,g-170,150);L.column(x+375,g-280,2);L.chest(x+375,g-170,q);return x+620;}
+  ];
+  let x=1050,prev=-1;
+  qs.forEach((q,i)=>{let k=Math.floor(r()*SEG.length);if(k===prev)k=(k+1)%SEG.length;prev=k;const c=SEG[k](x,q);L.chests[L.chests.length-1].note=true;x=c;});
+  L.ground(x,1100);
+  const gate={x:x+700};const end=x+1100;
+  const ferns=[];for(let fx=1200;fx<end;fx+=520+r()*420)ferns.push({x:fx,s:.8+r()*.4,seed:Math.floor(fx*7+13)});
+  const Lv=Object.assign(L,{id:'L8',boss:false,mix:false,hut:true,qs,ferns,caveFG:[],gate,end,theme:'hut',baseTheme:'hut',hole:null,CX:0,CW:0,exit:null,caveChest:null,
+    layers:buildLayers('hut',777),baseLayers:null,caveLayers:null,shelf:{x:250,y:GROUND-350,w:660,h:336},filled:FP_ROWS.map(()=>FP_COLS.map(()=>null))});
+  Lv.baseLayers=Lv.layers;Lv.movers=[];Lv.solids=L.plats.filter(p=>p.solid);Lv.props=makeProps(Lv,r);
+  return Lv;
+}
+function drawShelf(x){
+  const s=G.shelf;if(!s)return;const lw=118,hh=44,cw=(s.w-lw)/5,rh=(s.h-hh)/5;
+  x.fillStyle='rgba(0,0,0,.28)';x.fillRect(s.x+10,s.y+12,s.w,s.h);
+  x.fillStyle='#7a4a24';rr(x,s.x-12,s.y-34,s.w+24,s.h+46,10);x.fill();
+  x.fillStyle='#4a2a12';x.fillRect(s.x,s.y,s.w,s.h);
+  x.fillStyle='#fffaf0';rr(x,s.x+s.w/2-150,s.y-30,300,26,8);x.fill();
+  x.fillStyle='#3a2414';x.font='700 16px Fredoka, sans-serif';x.textAlign='center';x.fillText('📜 FORSCHERPASS-REGAL',s.x+s.w/2,s.y-11);
+  FP_COLS.forEach((c,ci)=>{const cx=s.x+lw+ci*cw;x.fillStyle=getCol(c);rr(x,cx+3,s.y+4,cw-6,hh-8,6);x.fill();x.fillStyle='#fff';x.font='700 13px Fredoka, sans-serif';x.fillText(KL[c].e+' '+c,cx+cw/2,s.y+hh/2+5);});
+  FP_SHORT.forEach((rn,ri)=>{const y=s.y+hh+ri*rh;x.fillStyle='#e9cf9a';rr(x,s.x+4,y+4,lw-8,rh-8,6);x.fill();x.fillStyle='#3a2414';x.font='700 14px Fredoka, sans-serif';x.fillText(rn,s.x+lw/2,y+rh/2+5);
+    x.fillStyle='#8a5a2b';x.fillRect(s.x,y+rh-6,s.w,6);
+    FP_COLS.forEach((c,ci)=>{const cx=s.x+lw+ci*cw;x.fillStyle='#5e3618';x.fillRect(cx,y,3,rh);
+      if(G.filled[ri][ci]){const tilt=((ri*3+ci*5)%5-2)*.06;x.save();x.translate(cx+cw/2,y+rh/2-2);x.rotate(tilt);x.fillStyle='#fff4d6';rr(x,-cw/2+12,-rh/2+10,cw-24,rh-22,4);x.fill();
+        x.fillStyle=getCol(c);x.fillRect(-cw/2+12,-rh/2+10,6,rh-22);x.strokeStyle='rgba(90,60,30,.35)';x.lineWidth=1.5;for(let k=0;k<3;k++){x.beginPath();x.moveTo(-cw/2+24,-rh/2+18+k*7);x.lineTo(cw/2-18,-rh/2+18+k*7);x.stroke();}
+        x.fillStyle='#2e9e4f';x.font='700 14px Fredoka, sans-serif';x.fillText('✓',cw/2-22,rh/2-14);x.restore();}});});
+}
+function getCol(c){return({Fische:'#1f78d1','Vögel':'#e9811c',Reptilien:'#3b9137',Amphibien:'#10958c','Säugetiere':'#d24a46'})[c];}
+function drawNote(x,c,t){
+  if(c.state!=='closed')return;
+  const bob=Math.sin(t/16+c.x)*4,cx=c.x,cy=c.y-34+bob;
+  const g=x.createRadialGradient(cx,cy,3,cx,cy,46);g.addColorStop(0,'rgba(255,236,170,.55)');g.addColorStop(1,'rgba(255,236,170,0)');x.fillStyle=g;x.fillRect(cx-50,cy-50,100,100);
+  x.save();x.translate(cx,cy);x.rotate(Math.sin(t/30+c.x)*.12);
+  x.fillStyle='#fff4d6';rr(x,-18,-14,36,28,4);x.fill();x.strokeStyle='#b48a50';x.lineWidth=2;x.stroke();
+  x.fillStyle='#e7cf9c';x.beginPath();x.ellipse(-18,0,4,14,0,0,7);x.ellipse(18,0,4,14,0,0,7);x.fill();
+  x.strokeStyle='rgba(90,60,30,.5)';x.lineWidth=1.5;for(let k=0;k<3;k++){x.beginPath();x.moveTo(-10,-6+k*6);x.lineTo(10,-6+k*6);x.stroke();}
+  x.fillStyle='#e94f37';x.beginPath();x.arc(0,-14,3.5,0,7);x.fill();x.restore();
+}
+let N=null;
+function openNote(c){
+  if(c.cool>0)return;
+  G.paused=true;KEYS={left:false,right:false,jump:false};document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));beep('chest');
+  N={c,tries:0,done:false};$('#qov').style.display='flex';drawNoteBox();
+}
+function drawNoteBox(msg){
+  const c=N.c;
+  $('#qbox').innerHTML=`<span class="qtype">📜 Forscher-Zettel · Einsortieren</span>
+   <div class="notecard">„${esc(c.q.text)}“</div>
+   <p class="muted" style="margin:6px 0 8px">In welches Fach des Forscherpasses gehört dieser Zettel? Tippe auf das richtige Fach.</p>
+   <div class="scroll"><table class="regal"><colgroup><col style="width:96px"><col><col><col><col><col></colgroup><tr><th></th>${FP_COLS.map(k=>`<th style="background:${getCol(k)}">${KL[k].e}<br>${k}</th>`).join('')}</tr>
+   ${FP_ROWS.map((rn,ri)=>`<tr><th class="rh">${rn}</th>${FP_COLS.map((k,ci)=>{const f=G.filled[ri][ci];return `<td><button class="fach ${f?'full':''}" id="f${ri}_${ci}" onclick="sortNote(${ri},${ci})">${f?esc(f):''}</button></td>`;}).join('')}</tr>`).join('')}</table></div>
+   <div id="fb">${msg||''}</div>`;
+}
+function sortNote(ri,ci){
+  if(!N||N.done)return;const c=N.c,[cr,cc]=c.q.cell,el=$('#f'+ri+'_'+ci);
+  if(ri===cr&&ci===cc){
+    N.done=true;G.filled[ri][ci]=c.q.text;c.state=N.tries===0?'right':'wrong';let gain=0;
+    if(N.tries===0){G.correct++;G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);gain=5+(G.streak>=3?2:0);if(G.streak>=5)giveBadge('combo5');}else G.streak=0;
+    beep('ok');drawNoteBox();const e2=$('#f'+ri+'_'+ci);if(e2)e2.classList.add('right');
+    $('#fb').innerHTML=`<div class="fb ok"><div class="fig">${fig('happy')}</div><div class="txt"><b class="h">${N.tries===0?PRAISE[Math.floor(Math.random()*PRAISE.length)]+` +${gain} 🪙`+(G.streak>=3?` · 🔥 ${G.streak}er-Serie`:''):'Jetzt passt es!'}</b>Der Zettel gehört zu <b>${FP_COLS[cc]}</b> · <b>${FP_ROWS[cr]}</b>.</div></div><div class="actions"><button class="btn" id="qNext">Weiter ➜</button></div>`;
+    const nb=$('#qNext');nb.onclick=()=>{$('#qov').style.display='none';N=null;
+      G.check={x:c.x+50,y:c.y};if(gain){G.coinsGot+=gain;G.texts.push({x:c.x,y:c.y-100,s:`+${gain} 🪙`,life:70,c:'#ffe27a'});beep('coin');}
+      sparkle(c.x,c.y-34,'#fff4d6');hud();G.paused=false;
+      if(G.chests.every(k=>k.state!=='closed'))G.texts.push({x:G.p.x,y:G.p.y-140,s:'Das Regal ist voll! Ab zur Tür →',life:200,c:'#fff3c4'});};
+    setTimeout(()=>{nb.focus();nb.scrollIntoView({block:'nearest'});},60);
+  }else{
+    N.tries++;G.streak=0;beep('bad');loseLife('wrong');
+    const rowOk=ri===cr,colOk=ci===cc;
+    const tip=rowOk?'Die Zeile stimmt – aber die Klasse noch nicht.':colOk?'Die Klasse stimmt – aber die Zeile (das Merkmal) noch nicht.':'Weder Klasse noch Merkmal stimmen. Lies den Zettel noch einmal genau.';
+    if(S.lives<=0){
+      drawNoteBox(`<div class="fb bad"><div class="fig">${fig('sad')}</div><div class="txt"><b class="h">Keine Leben mehr!</b>${tip} Im Himmels-Level kannst du dir neue Leben holen. Der Zettel wartet hier auf dich.</div></div><div class="actions"><button class="btn" id="qNext">☁️ Ab in den Himmel</button></div>`);
+      $('#fb').scrollIntoView({block:'nearest'});
+      $('#qNext').onclick=()=>{$('#qov').style.display='none';N=null;c.cool=150;G.check={x:c.x-90,y:GROUND};G.paused=false;goSky();};
+      return;}
+    drawNoteBox(`<div class="fb bad"><div class="fig">${fig('sad')}</div><div class="txt"><b class="h">Noch nicht richtig (−1 ❤️)</b>${tip} Versuch es noch einmal!</div></div>`);
+    const e2=$('#f'+ri+'_'+ci);if(e2){e2.classList.add('wrong');setTimeout(()=>e2&&e2.classList.remove('wrong'),600);}
+    $('#fb').scrollIntoView({block:'nearest'});
+  }
+}
+
+// ---------- Bonuslevel ----------
+function buildBonus(src){
+  const task=BONUS[src];const L=mkBuilder();
+  L.plat('cloud',-400,GROUND,3400,22,{floor:true});
+  let tiles;
+  if(task.t==='pairs')tiles=task.pairs.flatMap((pr,i)=>[{label:pr[0],kind:'sym',pi:i},{label:pr[1],kind:'ans',pi:i}]);
+  else tiles=task.items.map((t,i)=>({label:t,kind:'ord',oi:i}));
+  tiles=shuffle(tiles);
+  const step=160,tw=172;
+  tiles.forEach((tl,k)=>{const x0=420+k*step,p=L.plat('tile',x0,GROUND-(k%2?215:105),tw,58);Object.assign(p,tl,{tile:true,st:'idle',flash:0});
+    if(k%2)L.plat('cloud',x0+34,GROUND-100,104,22);});
+  const last=420+(tiles.length-1)*step+tw;
+  const gate={x:last+520};const end=last+900;
+  L.signs.push({x:170,text:['Hüpf auf die','Schilder! ⤴']});
+  const ferns=[];for(let fx=300;fx<end;fx+=420)ferns.push({x:fx,s:.8,seed:fx});
+  const Lv=Object.assign(L,{id:'B:'+src,src,boss:false,mix:false,bonus:true,task,qs:[],ferns,caveFG:[],gate,end,theme:'bonus',baseTheme:'bonus',hole:null,CX:0,CW:0,exit:null,caveChest:null,
+    layers:buildLayers('bonus',515),baseLayers:null,caveLayers:null,meta:{name:'Bonus-Wolkengarten',icon:'🌈'},bsel:null,bstep:0,bdone:false,bwrong:0});
+  Lv.baseLayers=Lv.layers;Lv.movers=[];Lv.solids=[];Lv.props=[];
+  return Lv;
+}
+function unlockCoins(p){const n=5;for(let i=0;i<n;i++){const t=i/(n-1);G.coins.push({x:p.x+20+(p.w-40)*t,y:p.y-46-Math.sin(t*Math.PI)*26,taken:false});}sparkle(p.x+p.w/2,p.y-20,'#ffd23f');}
+function bonusLand(p){
+  if(G.bdone||p.st==='done')return;
+  const tiles=G.plats.filter(q=>q.tile);
+  if(G.task.t==='order'){
+    if(p.oi===G.bstep){p.st='done';p.num=G.bstep+1;G.bstep++;beep('coin');unlockCoins(p);G.texts.push({x:p.x+p.w/2,y:p.y-70,s:`${p.num}. ✓`,life:60,c:'#bff7c6'});}
+    else{p.flash=30;G.bwrong++;beep('bad');G.texts.push({x:p.x+p.w/2,y:p.y-70,s:'Noch nicht dran!',life:60,c:'#ffd0d0'});}
+  }else{
+    if(p.kind==='sym'){tiles.forEach(q=>{if(q.st==='sel')q.st='idle';});p.st='sel';G.bsel=p;beep('click');G.texts.push({x:p.x+p.w/2,y:p.y-70,s:'Und jetzt das Passende!',life:60,c:'#fff3c4'});}
+    else if(!G.bsel){p.flash=20;beep('click');G.texts.push({x:p.x+p.w/2,y:p.y-70,s:'Erst auf ein Symbol hüpfen!',life:70,c:'#fff3c4'});}
+    else if(G.bsel.pi===p.pi){G.bsel.st='done';p.st='done';beep('coin');unlockCoins(G.bsel);unlockCoins(p);G.bsel=null;}
+    else{p.flash=30;G.bsel.flash=30;G.bsel.st='idle';G.bsel=null;G.bwrong++;beep('bad');G.texts.push({x:p.x+p.w/2,y:p.y-70,s:'Passt nicht – nochmal!',life:70,c:'#ffd0d0'});}
+  }
+  if(tiles.every(q=>q.st==='done')){G.bdone=true;beep('win');confetti(60);
+    for(let i=0;i<18;i++){const t=i/17;G.coins.push({x:420+(G.gate.x-560)*t,y:GROUND-60-Math.sin(t*Math.PI*3)*40-(i%2)*30,taken:false});}
+    G.texts.push({x:G.p.x,y:G.p.y-150,s:'Geschafft! Sammle die Münzen 🪙',life:200,c:'#fff3c4'});}
+}
+function drawTile(x,p){
+  const f=p.flash>0;if(p.flash>0)p.flash--;
+  const bg=f?'#ffd6d6':p.st==='done'?'#cdf3d2':p.st==='sel'?'#fff0a6':'#fffaf0';
+  const bd=f?'#e0504a':p.st==='done'?'#2e9e4f':p.st==='sel'?'#e3a21a':'#8a5a2b';
+  x.fillStyle='rgba(0,0,0,.18)';rr(x,p.x+5,p.y+7,p.w,p.h,12);x.fill();
+  x.fillStyle=bg;rr(x,p.x,p.y,p.w,p.h,12);x.fill();x.strokeStyle=bd;x.lineWidth=p.st==='sel'?5:3;x.stroke();
+  x.fillStyle='rgba(255,255,255,.6)';rr(x,p.x+6,p.y+3,p.w-12,6,3);x.fill();
+  const words=String(p.label).split(' ');let lines=[''],fs=15;x.font=`600 ${fs}px Fredoka, sans-serif`;
+  words.forEach(w=>{const tl=lines[lines.length-1];const tr=tl?tl+' '+w:w;if(x.measureText(tr).width>p.w-18&&tl)lines.push(w);else lines[lines.length-1]=tr;});
+  if(lines.length>3){fs=13;x.font=`600 ${fs}px Fredoka, sans-serif`;}
+  x.fillStyle='#2b1d12';x.textAlign='center';const y0=p.y+p.h/2-(lines.length-1)*fs*.6+5;
+  lines.slice(0,3).forEach((l,i)=>x.fillText(l,p.x+p.w/2,y0+i*fs*1.15));
+  if(p.st==='done'&&p.num){x.fillStyle='#2e9e4f';x.beginPath();x.arc(p.x+p.w-6,p.y+4,13,0,7);x.fill();x.fillStyle='#fff';x.font='700 14px Fredoka, sans-serif';x.fillText(p.num,p.x+p.w-6,p.y+9);}
+  if(p.st==='done'&&!p.num){x.fillStyle='#2e9e4f';x.beginPath();x.arc(p.x+p.w-6,p.y+4,12,0,7);x.fill();x.fillStyle='#fff';x.font='700 14px Fredoka, sans-serif';x.fillText('✓',p.x+p.w-6,p.y+9);}
+}
+function drawBonusBanner(x){
+  const tiles=G.plats.filter(q=>q.tile),d=tiles.filter(q=>q.st==='done').length;
+  const txt=G.bdone?'🌈 Geschafft! Sammle die Münzen und lauf zum Tor.':G.task.title;
+  x.font='700 16px Fredoka, sans-serif';const w=Math.min(W-30,x.measureText(txt).width+120);
+  x.fillStyle='rgba(255,250,240,.92)';rr(x,W/2-w/2,10,w,36,18);x.fill();x.strokeStyle='#e3a21a';x.lineWidth=2;x.stroke();
+  x.fillStyle='#5a3a00';x.textAlign='center';x.fillText(txt+(G.bdone?'':`   ${d}/${tiles.length}`),W/2,34);
+}
+
+// ---------- Plattformen, Hintergründe, Deko der neuen Welten ----------
+function drawPlat3(x,p){
+  const th=G.theme;
+  if(p.t==='tile'){drawTile(x,p);return true;}
+  if(p.t==='cloud'){
+    if(p.floor){x.fillStyle='rgba(255,255,255,.96)';x.fillRect(p.x,p.y+10,p.w,H-p.y);for(let i=p.x+20;i<p.x+p.w;i+=46){blob(x,i,p.y+8,32,16,'#ffffff');}x.fillStyle='rgba(170,205,235,.35)';x.fillRect(p.x,p.y+30,p.w,H);return true;}
+    x.fillStyle='rgba(120,160,200,.22)';x.beginPath();x.ellipse(p.x+p.w/2,p.y+22,p.w/2,9,0,0,7);x.fill();
+    for(let i=0;i<=4;i++)blob(x,p.x+10+(p.w-20)*i/4,p.y+8+(i%2)*3,26,15,'#ffffff');blob(x,p.x+p.w/2,p.y-2,p.w*.28,13,'#ffffff');
+    x.fillStyle='rgba(200,225,250,.7)';x.beginPath();x.ellipse(p.x+p.w/2,p.y+16,p.w/2-6,6,0,0,Math.PI);x.fill();return true;}
+  if(th!=='hut')return false;
+  if(p.t==='ground'){x.fillStyle='#3e2410';x.fillRect(p.x,p.y,p.w,H-p.y+60);x.fillStyle='#a8723f';x.fillRect(p.x,p.y-2,p.w,14);x.fillStyle='#c8955c';x.fillRect(p.x,p.y-2,p.w,3);
+    x.strokeStyle='rgba(40,20,8,.55)';x.lineWidth=2;for(let i=p.x+30;i<p.x+p.w;i+=96){x.beginPath();x.moveTo(i,p.y-2);x.lineTo(i,p.y+12);x.stroke();}
+    x.fillStyle='#5e3a1e';for(let y=p.y+26;y<H;y+=28)x.fillRect(p.x,y,p.w,3);return true;}
+  if(p.t==='plank'||p.t==='beam'){const beam=p.t==='beam';
+    if(beam){x.fillStyle='#4a2a12';x.fillRect(p.x+p.w/2-9,0,18,p.y);}
+    else{x.fillStyle='#5a3519';[p.x+16,p.x+p.w-24].forEach(bx=>{x.beginPath();x.moveTo(bx,p.y+10);x.lineTo(bx+8,p.y+10);x.lineTo(bx+8,p.y+40);x.closePath();x.fill();});}
+    x.fillStyle=beam?'#6b4220':'#b07a42';rr(x,p.x,p.y,p.w,beam?18:13,3);x.fill();x.fillStyle='rgba(255,230,190,.35)';x.fillRect(p.x+3,p.y+1,p.w-6,3);
+    if(!beam){const rr2=rng(Math.floor(p.x));for(let i=0;i<3;i++){const bx=p.x+10+i*14;if(bx>p.x+p.w*.35)break;x.fillStyle=['#7a3d6a','#2f6b8a','#a8452f'][i];x.fillRect(bx,p.y-22+Math.floor(rr2()*5),11,22-Math.floor(rr2()*5));}
+      x.fillStyle='#d9e8f0';x.beginPath();x.ellipse(p.x+p.w-20,p.y-9,7,9,0,0,7);x.fill();x.fillStyle='#9a5a2a';x.fillRect(p.x+p.w-25,p.y-21,10,4);}
+    return true;}
+  if(p.t==='table'){x.fillStyle='#5a3519';x.fillRect(p.x+12,p.y+10,10,GROUND-p.y-8);x.fillRect(p.x+p.w-22,p.y+10,10,GROUND-p.y-8);
+    x.fillStyle='#9a6a3a';rr(x,p.x,p.y,p.w,14,4);x.fill();x.fillStyle='#e9e2c8';x.beginPath();x.moveTo(p.x+20,p.y+2);x.lineTo(p.x+p.w-20,p.y+2);x.lineTo(p.x+p.w-34,p.y+22);x.lineTo(p.x+34,p.y+22);x.closePath();x.fill();
+    x.fillStyle='#d24a46';for(let i=p.x+30;i<p.x+p.w-30;i+=24)x.fillRect(i,p.y+4,10,4);return true;}
+  if(p.t==='block'){const h=GROUND-p.y+10;x.fillStyle='#8a5a2b';rr(x,p.x,p.y,p.w,h,4);x.fill();x.strokeStyle='#5a3519';x.lineWidth=3;x.strokeRect(p.x+4,p.y+4,p.w-8,h-8);
+    x.beginPath();x.moveTo(p.x+6,p.y+6);x.lineTo(p.x+p.w-6,p.y+h-6);x.moveTo(p.x+p.w-6,p.y+6);x.lineTo(p.x+6,p.y+h-6);x.stroke();x.fillStyle='rgba(255,230,190,.3)';x.fillRect(p.x+2,p.y+1,p.w-4,3);return true;}
+  return false;
+}
+function buildLayers3(th,r,a,b,fc,mc,seed){
+  if(th==='hut'){
+    fc.push(o=>{a.fillStyle='#6b4628';a.fillRect(o,0,TILE,H);
+      for(let i=0;i<TILE;i+=44){a.fillStyle=(i/44)%2?'#70492a':'#664224';a.fillRect(o+i,0,42,H);a.fillStyle='rgba(30,15,5,.45)';a.fillRect(o+i+42,0,2,H);
+        a.fillStyle='rgba(30,15,5,.35)';a.beginPath();a.arc(o+i+12,60+((i*7)%300),3,0,7);a.fill();}
+      for(let k=0;k<4;k++){const wx=o+120+k*400,wy=110;
+        const g=a.createLinearGradient(0,wy,0,wy+150);g.addColorStop(0,'#bfe3c4');g.addColorStop(1,'#7fb88a');a.fillStyle=g;a.fillRect(wx,wy,150,150);
+        a.fillStyle='#3f7a48';for(let t=0;t<5;t++){a.beginPath();a.moveTo(wx+10+t*30,wy+150);a.lineTo(wx+25+t*30,wy+60+((t*37)%40));a.lineTo(wx+40+t*30,wy+150);a.fill();}
+        a.fillStyle='#4a2a12';a.fillRect(wx-10,wy-10,170,10);a.fillRect(wx-10,wy+150,170,14);a.fillRect(wx-10,wy,10,150);a.fillRect(wx+150,wy,10,150);a.fillRect(wx+70,wy,10,150);a.fillRect(wx,wy+70,150,8);
+        const lg=a.createRadialGradient(wx+75,wy+75,20,wx+75,wy+75,200);lg.addColorStop(0,'rgba(255,240,190,.25)');lg.addColorStop(1,'rgba(255,240,190,0)');a.fillStyle=lg;a.fillRect(wx-150,wy-120,450,420);}});
+    mc.push(o=>{b.fillStyle='#3a2210';b.fillRect(o,0,TILE,34);b.fillStyle='#4e2e14';b.fillRect(o,26,TILE,10);
+      for(let k=0;k<5;k++){const px=o+k*320+60;b.fillStyle='#4a2a12';b.fillRect(px,0,30,H);b.fillStyle='rgba(255,220,170,.12)';b.fillRect(px+4,0,5,H);
+        b.strokeStyle='#4a2a12';b.lineWidth=14;b.beginPath();b.moveTo(px+15,90);b.lineTo(px+90,30);b.moveTo(px+15,90);b.lineTo(px-60,30);b.stroke();}
+      for(let k=0;k<5;k++){const lx=o+k*320+220;b.strokeStyle='#2a1a0e';b.lineWidth=2;b.beginPath();b.moveTo(lx,34);b.lineTo(lx,92);b.stroke();
+        const g=b.createRadialGradient(lx,108,4,lx,108,90);g.addColorStop(0,'rgba(255,200,110,.55)');g.addColorStop(1,'rgba(255,200,110,0)');b.fillStyle=g;b.fillRect(lx-90,18,180,180);
+        b.fillStyle='#2a1a0e';b.fillRect(lx-12,92,24,6);b.fillStyle='#ffd27a';b.fillRect(lx-9,98,18,22);b.fillStyle='#2a1a0e';b.fillRect(lx-12,120,24,5);}
+      for(let k=0;k<8;k++){const hx=o+k*200+120;for(let j=0;j<3;j++){b.strokeStyle=['#5f8a36','#7a9a3a','#a0763a'][j];b.lineWidth=3;b.beginPath();b.moveTo(hx+j*6,34);b.quadraticCurveTo(hx+j*6-4,60,hx+j*6+((j-1)*6),82);b.stroke();}}
+      for(let k=0;k<3;k++){const bx=o+k*540+380;b.fillStyle='#4a2a12';b.fillRect(bx,H-200,150,200);for(let s=0;s<4;s++){b.fillStyle='#2e1a0a';b.fillRect(bx+8,H-192+s*48,134,40);
+        let cx2=bx+12;let q=k*17+s*5;while(cx2<bx+130){const w=8+((q*13)%9);b.fillStyle=['#7a3d6a','#2f6b8a','#a8452f','#4f7a3a','#c99a3a'][q%5];b.fillRect(cx2,H-186+s*48+((q*7)%8),w,34-((q*7)%8));cx2+=w+2;q++;}}}});
+    return true;}
+  if(th==='sky'||th==='bonus'){
+    fc.push(o=>{if(th==='sky'){a.save();a.globalAlpha=.32;['#ff5a5a','#ffa23a','#ffe14a','#62d36a','#4fb0ff','#8e6bff'].forEach((c,i)=>{a.strokeStyle=c;a.lineWidth=12;a.beginPath();a.arc(o+800,H+60,420-i*12,Math.PI,0);a.stroke();});a.restore();}
+      for(let i=0;i<26;i++){const cx=o+((i*163)%TILE),cy=330+((i*71)%140);blob(a,cx,cy,90+((i*37)%60),26+((i*13)%14),'rgba(255,255,255,.85)');}});
+    mc.push(o=>{for(let i=0;i<7;i++){const cx=o+i*230+((i*91)%80),cy=150+((i*67)%170);for(let k=0;k<5;k++)blob(b,cx+(k-2)*34,cy+((k*7)%3)*6-(k===2?14:0),46,26,'rgba(255,255,255,.92)');b.fillStyle='rgba(180,210,240,.35)';b.beginPath();b.ellipse(cx,cy+18,90,8,0,0,7);b.fill();}});
+    return true;}
+  return false;
+}
+function drawFG3(x,f,th){
+  if(th==='posts'){x.fillStyle='rgba(28,14,4,.93)';x.fillRect(f.x-22*f.s,0,44*f.s,H);x.fillStyle='rgba(255,210,150,.08)';x.fillRect(f.x-14*f.s,0,6,H);return true;}
+  if(th==='clouds'){x.save();x.globalAlpha=.85;for(let k=0;k<4;k++)blob(x,f.x+(k-1.5)*46*f.s,H-6-(k%2)*10,52*f.s,30*f.s,'#ffffff');x.restore();return true;}
+  return false;
+}
+function drawAmb3(x,t,m,k){
+  if(k!=='sparkle')return false;
+  m.y-=m.v*.15;m.x+=Math.sin(t/70+m.p)*.3;if(m.y<-5){m.y=H;m.x=Math.random()*W;}
+  const al=.4+.5*Math.max(0,Math.sin(t/25+m.p*3));x.fillStyle=`rgba(255,250,200,${al})`;const s=m.s*1.3;
+  x.beginPath();x.moveTo(m.x,m.y-s*2);x.lineTo(m.x+s*.5,m.y-s*.5);x.lineTo(m.x+s*2,m.y);x.lineTo(m.x+s*.5,m.y+s*.5);x.lineTo(m.x,m.y+s*2);x.lineTo(m.x-s*.5,m.y+s*.5);x.lineTo(m.x-s*2,m.y);x.lineTo(m.x-s*.5,m.y-s*.5);x.closePath();x.fill();
+  return true;
+}
+function drawProp3(x,o){
+  const px=o.x,py=o.y,s=o.s;
+  if(o.t==='barrel'){x.fillStyle='#7a4a24';rr(x,px-18*s,py-44*s,36*s,44*s,10);x.fill();x.fillStyle='#3a2414';x.fillRect(px-19*s,py-36*s,38*s,4);x.fillRect(px-19*s,py-12*s,38*s,4);x.fillStyle='rgba(255,220,170,.2)';x.fillRect(px-10*s,py-42*s,4,40*s);return true;}
+  if(o.t==='books'){const cols=['#7a3d6a','#2f6b8a','#a8452f','#4f7a3a'];for(let k=0;k<4;k++){x.fillStyle=cols[(k+o.seed)%4];rr(x,px-20+(k%2)*4,py-(k+1)*9,40-(k%2)*6,8,2);x.fill();}return true;}
+  if(o.t==='basket'){x.fillStyle='#b07a42';x.beginPath();x.moveTo(px-20*s,py-20*s);x.lineTo(px+20*s,py-20*s);x.lineTo(px+15*s,py);x.lineTo(px-15*s,py);x.closePath();x.fill();
+    x.strokeStyle='#7a4a24';x.lineWidth=2;for(let k=-14;k<15;k+=7){x.beginPath();x.moveTo(px+k*s,py-20*s);x.lineTo(px+k*.75*s,py);x.stroke();}
+    [[-8,'#c0583a'],[4,'#d98a3a'],[12,'#f1e6cc']].forEach(([dx,c])=>{x.fillStyle=c;x.beginPath();x.ellipse(px+dx*s,py-22*s,7*s,5*s,0,Math.PI,0);x.fill();});return true;}
+  return false;
+}
+
+// ---------- Shop-Helfer im Spiel: Spur, Begleiter, Kompass ----------
+const TRAILS={none:{n:'Keine Spur',e:'➖',p:0},gold:{n:'Goldglitzer',e:'✨',p:60},leaf:{n:'Blätterwirbel',e:'🍂',p:60},bubble:{n:'Seifenblasen',e:'🫧',p:80},rainbow:{n:'Regenbogen',e:'🌈',p:180}};
+const PETS={none:{n:'Kein Begleiter',e:'➖',p:0},firefly:{n:'Glühwürmchen',e:'🌟',p:90},butterfly:{n:'Schmetterling',e:'🦋',p:110},ladybug:{n:'Marienkäfer',e:'🐞',p:120},bird:{n:'Piepmatz',e:'🐤',p:150}};
+const GEAR={heart:{n:'Extra-Leben',e:'❤️',p:30,d:'+1 Leben (höchstens 7)'},klee:{n:'Glücksklee',e:'🍀',p:25,d:'Schützt einmal vor dem Verlust eines Lebens'},compass:{n:'Truhen-Kompass',e:'🧭',p:120,d:'Zeigt dir, wo die nächste Truhe ist'},springs:{n:'Sprungfedern',e:'🦘',p:150,d:'Wicky springt ein Stück höher'}};
+function trailTick(p){
+  const tr=S.eq.trail;if(!tr||tr==='none'||Math.abs(p.vx)<.8||G.t%3)return;
+  const bx=p.x-p.face*14,by=p.y-12-Math.random()*20;
+  if(tr==='gold')G.parts.push({x:bx,y:by,vx:-p.face*.4,vy:-.3,life:30,c:Math.random()<.5?'#ffd23f':'#fff3b0',r:2.5});
+  if(tr==='leaf')G.parts.push({x:bx,y:by,vx:-p.face*.6,vy:.4,g:.02,life:40,c:['#e07b2c','#c0583a','#86b04a','#e3b522'][Math.floor(Math.random()*4)],r:3.5,leaf:true});
+  if(tr==='bubble'&&G.t%6===0)G.parts.push({x:bx,y:by-10,vx:-p.face*.3,vy:-.8,life:60,c:'rgba(190,235,255,.9)',r:5+Math.random()*4,ring:true});
+  if(tr==='rainbow')G.parts.push({x:bx,y:p.y-30+Math.sin(G.t/6)*8,vx:-p.face*.2,vy:0,life:34,c:`hsl(${(G.t*8)%360},90%,60%)`,r:4});
+}
+function petTick(){
+  if(!S.eq.pet||S.eq.pet==='none')return;const p=G.p;
+  if(!G.pet)G.pet={x:p.x-50,y:p.y-110};
+  const tx=p.x-p.face*48,ty=p.y-112+Math.sin(G.t/18)*10;G.pet.x+=(tx-G.pet.x)*.07;G.pet.y+=(ty-G.pet.y)*.07;
+  if(Math.abs(G.pet.x-tx)>600||Math.abs(G.pet.y-ty)>500){G.pet.x=tx;G.pet.y=ty;}
+}
+function drawPet(x){
+  const k=S.eq.pet;if(!k||k==='none'||!G.pet)return;const {x:px,y:py}=G.pet,t=G.t,f=G.p.face;
+  x.save();x.translate(px,py);x.scale(f,1);
+  if(k==='firefly'){const g=x.createRadialGradient(0,0,1,0,0,22);g.addColorStop(0,'rgba(240,255,150,.95)');g.addColorStop(1,'rgba(240,255,150,0)');x.fillStyle=g;x.fillRect(-22,-22,44,44);x.fillStyle='#3a3a2a';x.beginPath();x.ellipse(-4,-1,5,3,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.ellipse(-4,-6,4,2+Math.abs(Math.sin(t/2))*2,-.4,0,7);x.fill();}
+  if(k==='butterfly'){const w=Math.abs(Math.sin(t/5));x.fillStyle='#ff7ac8';x.beginPath();x.ellipse(-6*w,-4,9*w+1,7,-.3,0,7);x.ellipse(6*w,-4,9*w+1,7,.3,0,7);x.fill();x.fillStyle='#ffd23f';x.beginPath();x.ellipse(-5*w,5,6*w+1,5,.3,0,7);x.ellipse(5*w,5,6*w+1,5,-.3,0,7);x.fill();x.fillStyle='#3a2414';x.fillRect(-1.5,-8,3,16);}
+  if(k==='ladybug'){const w=Math.abs(Math.sin(t/3));x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.ellipse(-8,-8,8,3+w*3,-.6,0,7);x.ellipse(8,-8,8,3+w*3,.6,0,7);x.fill();x.fillStyle='#e0302a';x.beginPath();x.arc(0,0,9,0,7);x.fill();x.fillStyle='#1a1a1a';x.beginPath();x.arc(8,0,5,0,7);x.fill();[[-3,-4],[-4,4],[2,3]].forEach(([dx,dy])=>{x.beginPath();x.arc(dx,dy,2,0,7);x.fill();});x.fillRect(-.8,-9,1.6,18);}
+  if(k==='bird'){const w=Math.sin(t/4)*6;x.fillStyle='#ffd23f';x.beginPath();x.arc(0,0,10,0,7);x.fill();x.fillStyle='#f2b51c';x.beginPath();x.moveTo(-2,0);x.lineTo(-14,-4-w);x.lineTo(-8,4);x.closePath();x.fill();x.fillStyle='#e07b2c';x.beginPath();x.moveTo(9,-2);x.lineTo(15,0);x.lineTo(9,2);x.fill();x.fillStyle='#2b1d12';x.beginPath();x.arc(4,-3,1.8,0,7);x.fill();}
+  x.restore();
+}
+function drawCompass(x){
+  if(!S.gm.compass||G.bonus)return;
+  let list=G.inSky?(G.skyChests||[]):G.chests.filter(c=>!c.hidden&&!(c.drop<0)&&!!c.cave===!!G.inCave);
+  list=list.filter(c=>c.state==='closed'&&!(c.drop<0));
+  let tx=null;if(list.length)tx=list.reduce((a,c)=>Math.abs(c.x-G.p.x)<Math.abs(a.x-G.p.x)?c:a).x;
+  else if(!G.inSky&&!G.inCave&&!G.hut&&G.gate)tx=G.gate.x;
+  else if(G.hut&&G.gate&&!list.length)tx=G.gate.x;
+  if(tx===null)return;const sx=tx-G.cam;if(sx>40&&sx<W-40)return;
+  const right=sx>=W-40,ax=right?W-36:36,ay=G.inSky||G.bonus?72:40;
+  x.save();x.fillStyle='rgba(255,250,240,.9)';x.beginPath();x.arc(ax,ay,22,0,7);x.fill();x.strokeStyle='#8a5a2b';x.lineWidth=3;x.stroke();
+  x.fillStyle='#e94f37';x.beginPath();if(right){x.moveTo(ax+12,ay);x.lineTo(ax-6,ay-10);x.lineTo(ax-6,ay+10);}else{x.moveTo(ax-12,ay);x.lineTo(ax+6,ay-10);x.lineTo(ax+6,ay+10);}x.closePath();x.fill();
+  x.font='700 12px Fredoka, sans-serif';x.fillStyle='#fff';x.textAlign='center';x.lineWidth=3;x.strokeStyle='rgba(40,25,10,.7)';const m=Math.round(Math.abs(tx-G.p.x)/40)+' m';x.strokeText(m,ax,ay+36);x.fillText(m,ax,ay+36);x.restore();
+}
+
+// ---------- zusätzliche Töne ----------
+function sfx2(kind){
+  if(!audioOK())return;try{const t=AC.currentTime;
+  const tone=(f,s,d,type,v)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t+s);g.gain.setValueAtTime(v||.1,t+s);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(g);g.connect(AC.destination);o.start(t+s);o.stop(t+s+d+.02);};
+  if(kind==='hurt'){const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(110,t+.35);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.38);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.4);}
+  if(kind==='heart')[659,784,988,1318].forEach((f,i)=>tone(f,i*.09,.22,'triangle',.11));
+  if(kind==='harp')[523,659,784,1046,1318,1568].forEach((f,i)=>tone(f,i*.07,.5,'sine',.07));
+  }catch(e){}
+}
+
+// ---------- Ergebnis eines Bonuslevels ----------
+function viewBonusResult(r){
+  if(!r.applied){r.applied=true;S.coins+=r.coins;S.earned+=r.coins;save();}
+  const b=giveBadge('bonus');confetti(80);
+  app.innerHTML=topbar()+`<div class="card center" style="max-width:720px;margin:0 auto">
+   <div style="font-size:50px">🌈</div><h2 style="font-size:26px">Bonus-Wolkengarten geschafft!</h2>
+   <div class="speech" style="text-align:left;justify-content:center"><div class="fig">${fig('wow')}</div><div class="bubble" style="background:#f4e6c8;box-shadow:none">${r.wrong===0?'Kein einziger Fehlsprung – du bist ein echter Profi!':'Super gehüpft! Alle Schilder sind richtig zugeordnet.'}</div></div>
+   <div class="stats"><div class="stat"><b>🪙 ${r.coins}</b>gesammelt</div><div class="stat"><b>${r.wrong}</b>Fehlsprünge</div></div>
+   ${b?`<div class="newbadge">${b.e} Neues Abzeichen: <b>${b.n}</b></div>`:''}
+   <div class="row" style="margin-top:8px"><button class="btn orange" onclick="route('shop')">🛍️ Shop</button><button class="btn wood" onclick="route('map')">🗺️ Karte</button></div></div>`;
+}
 
 route(S.name?'map':'start');
 </script>
